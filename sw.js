@@ -1,9 +1,20 @@
-const CACHE_NAME = "realfinnish-v5";
+const CACHE_NAME = "realfinnish-v2-guest-1";
 const APP_ASSETS = [
   "./",
   "./index.html",
   "./style.css",
+  "./practice.css",
   "./app.js",
+  "./practice.js",
+  "./practice-store.js",
+  "./practice-content.js",
+  "./reading-catalogue.js",
+  "./practice-language.js",
+  "./firebase-config.js",
+  "./data/puhekieli.json",
+  "./data/puhekieli_2.json",
+  "./data/helsinki_slang.json",
+  "./data/language-notes.json",
   "./manifest.json",
   "./pic/facebook-share.png",
   "./pic/linkedin-share.png",
@@ -30,7 +41,7 @@ self.addEventListener("activate", (event) => {
       .then((cacheNames) =>
         Promise.all(
           cacheNames
-            .filter((cacheName) => cacheName !== CACHE_NAME)
+            .filter((cacheName) => cacheName.startsWith("realfinnish-") && cacheName !== CACHE_NAME)
             .map((cacheName) => caches.delete(cacheName))
         )
       )
@@ -43,10 +54,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(event.request.url);
 
-  if (url.origin !== self.location.origin || url.pathname.includes("/data/")) {
-    event.respondWith(fetch(event.request));
-    return;
-  }
+  if (url.origin !== self.location.origin) return;
 
   if (url.pathname.endsWith("/") || url.pathname.endsWith(".html") || url.pathname.endsWith(".js") || url.pathname.endsWith(".css")) {
     event.respondWith(
@@ -54,9 +62,7 @@ self.addEventListener("fetch", (event) => {
         .then((networkResponse) => {
           const responseToCache = networkResponse.clone();
 
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
+          if (networkResponse.ok) event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache)));
 
           return networkResponse;
         })
@@ -72,9 +78,7 @@ self.addEventListener("fetch", (event) => {
       return fetch(event.request).then((networkResponse) => {
         const responseToCache = networkResponse.clone();
 
-        caches.open(CACHE_NAME).then((cache) => {
-          cache.put(event.request, responseToCache);
-        });
+        if (networkResponse.ok) event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseToCache)));
 
         return networkResponse;
       });

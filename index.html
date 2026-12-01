@@ -5,9 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="RealFinnish helps beginners learn practical spoken Finnish for everyday life."
+      content="Read short Finnish passages, practise answering aloud, and build your own word library."
     />
-    <meta name="theme-color" content="#f7faf6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RealFinnish" />
+    <meta property="og:title" content="RealFinnish · Finnish for everyday life" />
+    <meta property="og:description" content="Read short Finnish passages, practise answering aloud, and build your own word library. Start at your level, from A1 to C1." />
+    <meta property="og:url" content="https://realfinnish.com/" />
+    <meta property="og:image" content="https://realfinnish.com/pic/realfinnish-share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RealFinnish. Finnish for everyday life. Read, speak, and save words." />
+    <meta name="theme-color" content="#f5f4ee" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="RealFinnish" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -16,6 +25,7 @@
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="practice.css" />
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ785VQYXX"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -31,33 +41,49 @@
           <span aria-hidden="true">‹</span>
         </button>
         <div>
-          <p class="eyebrow">RealFinnish</p>
-          <h1 id="screenTitle" data-screen-title="home">Learn real-life Finnish</h1>
+          <a href="#today" class="wordmark" data-mode="today">Real<span>Finnish</span></a>
+          <p id="screenTitle" class="sr-only" data-screen-title="home">Learn real-life Finnish</p>
         </div>
         <div class="header-actions">
-          <button class="why-button" id="whyButton" type="button" data-i18n="whyButton">Why?</button>
-          <div class="language-menu">
-            <button
-              class="language-button"
-              id="languageButton"
-              type="button"
-              aria-haspopup="true"
-              aria-expanded="false"
-              aria-label="Select language"
-              data-i18n-aria-label="languageSelectLabel"
-            >
-              <span aria-hidden="true">🌐</span>
-            </button>
-            <div class="language-options is-hidden" id="languageOptions" role="menu">
-              <button type="button" data-language-option="en" role="menuitemradio">EN</button>
-              <button type="button" data-language-option="my" role="menuitemradio">မြန်မာ</button>
-            </div>
-          </div>
+          <button class="quiet-button" type="button" id="settingsButton" aria-haspopup="dialog" aria-controls="settingsDialog">Settings</button>
         </div>
       </header>
 
+      <nav class="mode-nav" aria-label="Practice modes">
+        <button type="button" data-mode="today">Today</button>
+        <button type="button" data-mode="read">Read</button>
+        <button type="button" data-mode="speak">Speak</button>
+        <button type="button" data-mode="home">Speech Vocabulary</button>
+        <button type="button" data-mode="library">Library</button>
+      </nav>
+
       <main>
-        <section class="screen is-active" id="homeScreen" aria-labelledby="homeTitle">
+        <section class="screen is-active" id="todayScreen">
+          <div class="today-grid">
+            <div class="today-hero">
+              <span class="today-date" id="todayDate"></span>
+              <h1 id="todayTitle">A little Finnish,<br>every day.</h1>
+              <p>Read for meaning. Practise answering aloud. Build a collection of words you’ll use.</p>
+              <button class="primary-button" type="button" data-mode="read">Start reading</button>
+            </div>
+            <aside class="streak-panel" aria-labelledby="streakTitle">
+              <h2 id="streakTitle">Practice streak</h2>
+              <p class="streak-number" id="streakNumber">0</p>
+              <p class="streak-caption" id="streakCaption"></p>
+              <div class="streak-week" id="streakWeek"></div>
+              <p class="streak-best" id="streakBest"></p>
+            </aside>
+          </div>
+          <div class="mode-grid">
+            <button class="mode-tile" type="button" data-mode="read"><span class="tile-tag">A1–C1</span><strong>Reading</strong><span>Read a short Finnish text, or bring your own.</span></button>
+            <button class="mode-tile" type="button" data-mode="speak"><span class="tile-tag">Timed practice</span><strong>Quick Reply</strong><span>See a question and answer it out loud.</span></button>
+            <button class="mode-tile" type="button" data-mode="home"><span class="tile-tag">Puhekieli</span><strong>Speech Vocabulary</strong><span>Practise everyday spoken Finnish and Helsinki slang.</span></button>
+          </div>
+        </section>
+        <section class="screen" id="readScreen" aria-label="Reading"></section>
+        <section class="screen" id="speakScreen" aria-label="Quick Reply"></section>
+        <section class="screen" id="libraryScreen" aria-label="My Library"></section>
+        <section class="screen" id="homeScreen" aria-labelledby="homeTitle">
           <div class="hero">
             <h2 id="homeTitle" data-i18n="homeTitle">Choose a lesson</h2>
           </div>
@@ -68,6 +94,7 @@
           </div>
 
           <div class="category-list" id="categoryList" aria-label="Learning topics" data-i18n-aria-label="learningTopicsLabel"></div>
+          <button class="quiet-button all-learned-link" type="button" data-mode="library" data-learned-view>View all learned words</button>
 
           <div class="share-actions home-share-actions" aria-label="Share RealFinnish" data-i18n-aria-label="shareAppLabel">
             <p class="share-label" data-i18n="shareTo">Share to</p>
@@ -131,6 +158,7 @@
                 <tbody id="learnedTableBody"></tbody>
               </table>
             </div>
+            <button class="quiet-button all-learned-link" type="button" data-mode="library" data-learned-view>View all learned words</button>
           </section>
         </section>
 
@@ -217,6 +245,42 @@
         </section>
       </main>
 
+      <dialog class="notes-dialog settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+        <div class="dialog-header">
+          <h2 id="settingsTitle">Settings</h2>
+          <form method="dialog"><button class="quiet-button" type="submit" autofocus>Close</button></form>
+        </div>
+        <div class="settings-content">
+          <fieldset class="settings-group">
+            <legend>Language</legend>
+            <div class="settings-options">
+              <label><input type="radio" name="app-language" value="en" checked><span lang="en">English</span></label>
+              <label><input type="radio" name="app-language" value="my"><span lang="my">မြန်မာ</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="settings-group">
+            <legend>App theme</legend>
+            <div class="settings-options">
+              <label><input type="radio" name="app-theme" value="light" checked><span>Light mode</span></label>
+              <label><input type="radio" name="app-theme" value="dark"><span>Dark mode</span></label>
+              <label><input type="radio" name="app-theme" value="device"><span>Use device setting</span></label>
+            </div>
+          </fieldset>
+          <div class="settings-links">
+            <button class="quiet-button" type="button" id="accountButton" aria-haspopup="dialog" aria-controls="accountDialog">Account</button>
+            <button class="quiet-button" type="button" id="whyButton" aria-haspopup="dialog" aria-controls="notesDialog" data-i18n="whyButton" hidden>Why?</button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="notes-dialog" id="accountDialog" aria-labelledby="accountTitle">
+        <div class="dialog-header">
+          <h2 id="accountTitle">Your account</h2>
+          <form method="dialog"><button class="quiet-button" aria-label="Close" type="submit">Close</button></form>
+        </div>
+        <div class="account-content" id="accountContent"></div>
+      </dialog>
+
       <dialog class="notes-dialog" id="notesDialog" aria-labelledby="notesTitle">
         <div class="dialog-header">
           <div>
@@ -235,6 +299,12 @@
       </footer>
     </div>
 
+    <script src="firebase-config.js" defer></script>
+    <script src="practice-store.js" defer></script>
+    <script src="practice-content.js" defer></script>
+    <script src="reading-catalogue.js" defer></script>
+    <script src="practice-language.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="practice.js" defer></script>
   </body>
 </html>

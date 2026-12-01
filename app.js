@@ -76,20 +76,19 @@ const translations = {
     definitionHeader: "Meaning",
     definitionLabel: "Meaning",
     exampleLabel: "Example:",
-    facebookOpening: "Result copied. Facebook is opening.",
+    facebookOpening: "Facebook is opening.",
     footerText: "© 2026 RealFinnish. All rights reserved.",
     goodTry: "Good try. The answer is \"{answer}\".",
     homeScreenTitle: "Learn real-life Finnish",
     homeTitle: "Choose a lesson",
     languageNotes: "Language notes",
-    languageSelectLabel: "Select language",
-    metaDescription: "RealFinnish helps beginners learn practical spoken Finnish for everyday life.",
+    metaDescription: "Read short Finnish passages, practise answering aloud, and build your own word library.",
     learnedWords: "Learned words",
     learningTopicsLabel: "Learning topics",
     lessonLoadBody: "Please open this folder through a local server or GitHub Pages.",
     lessonLoadTitle: "Lesson could not be loaded.",
-    linkedinOpening: "Result copied. LinkedIn is opening.",
-    messengerOpening: "Result copied. Messenger is opening.",
+    linkedinOpening: "LinkedIn is opening.",
+    messengerOpening: "Messenger is opening.",
     noLearnedWords: "No learned words yet.",
     noWordsAvailable: "All words in this lesson are learned. Add more words to the JSON file to continue.",
     notesLoadBody: "Please check data/language-notes.json and refresh the page.",
@@ -113,6 +112,7 @@ const translations = {
     setupBody: "Already learned words are skipped automatically.",
     setupTitle: "How many words today?",
     shareAppLabel: "Share RealFinnish",
+    shareAppText: "Try RealFinnish for reading, speaking, and everyday Finnish vocabulary.",
     shareProgressLabel: "Share progress",
     shareText: "I practiced spoken Finnish on RealFinnish and scored {score}/{total}.",
     shareTo: "Share to",
@@ -160,20 +160,19 @@ const translations = {
     definitionHeader: "မြန်မာ",
     definitionLabel: "မြန်မာ",
     exampleLabel: "ဥပမာ:",
-    facebookOpening: "ရလဒ်ကို ကူးယူပြီး Facebook ဖွင့်နေသည်။",
+    facebookOpening: "Facebook ဖွင့်နေသည်။",
     footerText: "© 2026 RealFinnish. မူပိုင်ခွင့်အားလုံး ထိန်းသိမ်းထားသည်။",
     goodTry: "ကြိုးစားမှု ကောင်းပါတယ်။ အဖြေမှန်မှာ \"{answer}\" ဖြစ်သည်။",
     homeScreenTitle: "လက်တွေ့ Finnish ကို လေ့လာရအောင်",
     homeTitle: "သင်ခန်းစာ ရွေးပါ။",
     languageNotes: "ဘာသာစကား မှတ်စုများ",
-    languageSelectLabel: "ဘာသာစကား ရွေးရန်",
-    metaDescription: "RealFinnish သည် စတင်လေ့လာသူများအတွက် နေ့စဉ်ဘဝတွင် အသုံးဝင်သော စကားပြော Finnish ကို လေ့လာရန် ကူညီသည်။",
+    metaDescription: "ဖင်လန်စာပုဒ်တိုတွေ ဖတ်ပါ၊ အသံထွက် ဖြေဆိုလေ့ကျင့်ပါ၊ ကိုယ်ပိုင် စကားလုံးစာရင်း တည်ဆောက်ပါ။",
     learnedWords: "သင်သိပြီးသော စကားလုံးများ",
     learningTopicsLabel: "သင်ယူရန် ခေါင်းစဉ်များ",
     lessonLoadBody: "ဤ folder ကို local server သို့မဟုတ် GitHub Pages မှတဆင့် ဖွင့်ပါ။",
     lessonLoadTitle: "သင်ခန်းစာကို ဖွင့်မရပါ။",
-    linkedinOpening: "ရလဒ်ကို ကူးယူပြီး LinkedIn ဖွင့်နေသည်။",
-    messengerOpening: "ရလဒ်ကို ကူးယူပြီး Messenger ဖွင့်နေသည်။",
+    linkedinOpening: "LinkedIn ဖွင့်နေသည်။",
+    messengerOpening: "Messenger ဖွင့်နေသည်။",
     noLearnedWords: "သင်ပြီးသော စကားလုံး မရှိသေးပါ။",
     noWordsAvailable: "ဤသင်ခန်းစာရှိ စကားလုံးများအားလုံး သင်ပြီးပါပြီ။",
     notesLoadBody: "data/language-notes.json ကို စစ်ဆေးပြီး စာမျက်နှာကို ပြန်ဖွင့်ပါ။",
@@ -197,6 +196,7 @@ const translations = {
     setupBody: "သင်လေ့ကျင့်ပြီးသော စကားလုံးများကို အလိုအလျောက် ကျော်သွားပါမည်။",
     setupTitle: "ဒီနေ့ စကားလုံး ဘယ်လောက် လေ့လာမလဲ။",
     shareAppLabel: "RealFinnish ကို မျှဝေရန်",
+    shareAppText: "RealFinnish မှာ ဖင်လန်စာဖတ်ခြင်း၊ စကားပြောခြင်းနဲ့ နေ့စဉ်သုံး ဝေါဟာရတွေကို လေ့ကျင့်ကြည့်ပါ။",
     shareProgressLabel: "တိုးတက်မှု မျှဝေရန်",
     shareText: "RealFinnish တွင် စကားပြော Finnish လေ့ကျင့်ပြီး {score}/{total} ရခဲ့သည်။",
     shareTo: "မျှဝေရန်",
@@ -232,10 +232,15 @@ const state = {
   currentIndex: 0,
   score: 0,
   answered: false,
+  answerFeedback: null,
   timerId: null
 };
 
 const screens = {
+  today: document.querySelector("#todayScreen"),
+  read: document.querySelector("#readScreen"),
+  speak: document.querySelector("#speakScreen"),
+  library: document.querySelector("#libraryScreen"),
   home: document.querySelector("#homeScreen"),
   setup: document.querySelector("#setupScreen"),
   study: document.querySelector("#studyScreen"),
@@ -247,9 +252,7 @@ const els = {
   screenTitle: document.querySelector("#screenTitle"),
   backButton: document.querySelector("#backButton"),
   whyButton: document.querySelector("#whyButton"),
-  languageButton: document.querySelector("#languageButton"),
-  languageOptions: document.querySelector("#languageOptions"),
-  languageOptionButtons: document.querySelectorAll("[data-language-option]"),
+  languageInputs: document.querySelectorAll('[name="app-language"]'),
   notesDialog: document.querySelector("#notesDialog"),
   closeNotesButton: document.querySelector("#closeNotesButton"),
   notesList: document.querySelector("#notesList"),
@@ -290,7 +293,7 @@ function init() {
   renderCategories();
   renderBestScore();
   bindEvents();
-  showScreen("home");
+  showScreen("today");
   loadCategoriesFromSheet()
     .then((sheetCategories) => {
       if (!sheetCategories.length) return;
@@ -306,12 +309,9 @@ function init() {
 function bindEvents() {
   els.backButton.addEventListener("click", handleBack);
   els.whyButton.addEventListener("click", openLanguageNotes);
-  els.languageButton.addEventListener("click", toggleLanguageMenu);
-  els.languageOptionButtons.forEach((button) => {
-    button.addEventListener("click", () => setLanguage(button.dataset.languageOption));
+  els.languageInputs.forEach((input) => {
+    input.addEventListener("change", () => setLanguage(input.value));
   });
-  document.addEventListener("click", handleDocumentClick);
-  document.addEventListener("keydown", handleDocumentKeydown);
   els.closeNotesButton.addEventListener("click", () => els.notesDialog.close());
   els.notesDialog.addEventListener("click", handleDialogBackdropClick);
   els.shareButtons.forEach((button) => {
@@ -484,14 +484,13 @@ function applyTranslations() {
     element.setAttribute("placeholder", t(element.dataset.i18nPlaceholder));
   });
 
-  updateLanguageMenuState();
+  els.languageInputs.forEach((input) => {
+    input.checked = input.value === state.language;
+  });
 }
 
 function setLanguage(language) {
-  if (!supportedLanguages.includes(language) || language === state.language) {
-    closeLanguageMenu();
-    return;
-  }
+  if (!supportedLanguages.includes(language) || language === state.language) return;
 
   state.language = language;
   try {
@@ -503,41 +502,7 @@ function setLanguage(language) {
   renderCategories();
   renderBestScore();
   renderCurrentScreenText();
-  closeLanguageMenu();
-}
-
-function toggleLanguageMenu(event) {
-  event.stopPropagation();
-  const isOpen = !els.languageOptions.classList.contains("is-hidden");
-
-  if (isOpen) {
-    closeLanguageMenu();
-    return;
-  }
-
-  els.languageOptions.classList.remove("is-hidden");
-  els.languageButton.setAttribute("aria-expanded", "true");
-}
-
-function closeLanguageMenu() {
-  els.languageOptions.classList.add("is-hidden");
-  els.languageButton.setAttribute("aria-expanded", "false");
-}
-
-function updateLanguageMenuState() {
-  els.languageOptionButtons.forEach((button) => {
-    button.setAttribute("aria-checked", String(button.dataset.languageOption === state.language));
-  });
-}
-
-function handleDocumentClick(event) {
-  if (!els.languageOptions.contains(event.target) && event.target !== els.languageButton) {
-    closeLanguageMenu();
-  }
-}
-
-function handleDocumentKeydown(event) {
-  if (event.key === "Escape") closeLanguageMenu();
+  document.dispatchEvent(new Event("realfinnish:language"));
 }
 
 function renderCurrentScreenText() {
@@ -545,7 +510,12 @@ function renderCurrentScreenText() {
 
   if (activeScreen === "setup" && state.activeCategory) renderSetup();
   if (activeScreen === "study" && state.words.length) renderStudyList();
-  if (activeScreen === "practice" && state.words.length) renderCurrentWord({ keepAnswer: true });
+  if (activeScreen === "practice" && state.words.length) {
+    renderCurrentWord({ keepAnswer: true });
+    if (state.answerFeedback) {
+      els.feedbackText.textContent = t(state.answerFeedback.key, state.answerFeedback.values);
+    }
+  }
   if (activeScreen === "result") {
     const total = state.words.length;
     const percent = total ? Math.round((state.score / total) * 100) : 0;
@@ -556,7 +526,7 @@ function renderCurrentScreenText() {
     renderLanguageNotes(state.languageNotes);
   }
 
-  showScreen(activeScreen || "home");
+  updateScreenTitle(activeScreen || "home");
 }
 
 async function openLanguageNotes() {
@@ -900,6 +870,7 @@ function renderCurrentWord(options = {}) {
   els.answerInput.className = "";
   els.feedbackText.textContent = "";
   els.feedbackText.className = "feedback";
+  state.answerFeedback = null;
   els.submitButton.classList.remove("is-hidden");
   els.nextButton.classList.add("is-hidden");
   state.answered = false;
@@ -915,7 +886,7 @@ function handleSubmit(event) {
   const userAnswer = els.answerInput.value;
 
   if (!userAnswer.trim()) {
-    showFeedback(t("typeAnswerFirst"), "wrong");
+    showFeedback("typeAnswerFirst", "wrong");
     shakeInput();
     return;
   }
@@ -929,13 +900,13 @@ function handleSubmit(event) {
     els.scoreText.textContent = t("score", { score: state.score });
     els.answerInput.classList.add("is-correct");
     els.answerInput.disabled = true;
-    showFeedback(t("nice"), "correct");
+    showFeedback("nice", "correct");
     state.timerId = setTimeout(goToNextWord, correctAnswerDelayMs);
   } else {
     state.answered = true;
     els.answerInput.classList.add("is-wrong");
     els.answerInput.disabled = true;
-    showFeedback(t("goodTry", { answer: correctAnswer }), "wrong");
+    showFeedback("goodTry", "wrong", { answer: correctAnswer });
     shakeInput();
     els.submitButton.classList.add("is-hidden");
     els.nextButton.classList.remove("is-hidden");
@@ -956,6 +927,7 @@ function endPractice() {
   els.finalScore.textContent = `${state.score}/${total}`;
   els.resultMessage.textContent = getResultMessage(percent);
   saveBestScore(state.activeCategory.id, state.score, total);
+  window.realFinnishPractice?.record("vocabulary", total);
   renderBestScore();
   showScreen("result");
 }
@@ -967,8 +939,9 @@ function getResultMessage(percent) {
   return t("resultDefault");
 }
 
-function showFeedback(message, type) {
-  els.feedbackText.textContent = message;
+function showFeedback(key, type, values) {
+  state.answerFeedback = { key, values };
+  els.feedbackText.textContent = t(key, values);
   els.feedbackText.className = `feedback is-${type}`;
 }
 
@@ -1025,13 +998,12 @@ function saveLearnedWord(categoryId, word) {
     learnedAt: new Date().toISOString()
   });
 
-  localStorage.setItem(getLearnedWordsKey(categoryId), JSON.stringify(learnedWords));
+  practiceStore.saveLegacy(getLearnedWordsKey(categoryId), learnedWords);
 }
 
 function readLearnedWords(categoryId = "puhekieli") {
   try {
-    const saved = localStorage.getItem(getLearnedWordsKey(categoryId));
-    const parsed = saved ? JSON.parse(saved) : [];
+    const parsed = practiceStore.readLegacy(getLearnedWordsKey(categoryId));
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -1140,22 +1112,21 @@ function saveBestScore(categoryId, score, total) {
   const percent = total ? score / total : 0;
 
   if (!currentBest || percent > currentBest.percent) {
-    localStorage.setItem(
+    practiceStore.saveLegacy(
       key,
-      JSON.stringify({
+      {
         score,
         total,
         percent,
         updatedAt: new Date().toISOString()
-      })
+      }
     );
   }
 }
 
 function readBestScore(categoryId = "puhekieli") {
   try {
-    const saved = localStorage.getItem(getBestScoreKey(categoryId));
-    return saved ? JSON.parse(saved) : null;
+    return practiceStore.readLegacy(getBestScoreKey(categoryId));
   } catch {
     return null;
   }
@@ -1199,7 +1170,7 @@ function shareToFacebook(shareBlock) {
   openShareWindow(
     `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getShareUrl())}`
   );
-  setShareFeedback(t("facebookOpening"), "", shareBlock);
+  setShareFeedback("facebookOpening", "", shareBlock);
 }
 
 async function shareToMessenger(shareBlock) {
@@ -1208,7 +1179,7 @@ async function shareToMessenger(shareBlock) {
   if (navigator.share) {
     try {
       await navigator.share(shareData);
-      setShareFeedback(t("shared"), "", shareBlock);
+      setShareFeedback("shared", "", shareBlock);
       return;
     } catch (error) {
       if (error.name === "AbortError") return;
@@ -1218,7 +1189,7 @@ async function shareToMessenger(shareBlock) {
 
   await copyShareResult({ silent: true });
   openShareWindow("https://www.facebook.com/messages/");
-  setShareFeedback(t("messengerOpening"), "", shareBlock);
+  setShareFeedback("messengerOpening", "", shareBlock);
 }
 
 function shareToLinkedIn(shareBlock) {
@@ -1226,17 +1197,17 @@ function shareToLinkedIn(shareBlock) {
   openShareWindow(
     `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(getShareUrl())}`
   );
-  setShareFeedback(t("linkedinOpening"), "", shareBlock);
+  setShareFeedback("linkedinOpening", "", shareBlock);
 }
 
 async function copyShareResult(options = {}) {
-  const text = getShareText();
+  const text = `${getShareText()}\n${getShareUrl()}`;
 
   try {
     await navigator.clipboard.writeText(text);
-    if (!options.silent) setShareFeedback(t("copiedResult"));
+    if (!options.silent) setShareFeedback("copiedResult");
   } catch {
-    if (!options.silent) setShareFeedback(t("copyFailed"), "wrong");
+    if (!options.silent) setShareFeedback("copyFailed", "wrong");
   }
 }
 
@@ -1253,25 +1224,28 @@ function getShareData() {
 }
 
 function getShareText() {
+  if (getActiveScreenName() !== "result") return t("shareAppText");
   const total = state.words.length;
   return t("shareText", { score: state.score, total });
 }
 
 function getShareUrl() {
-  return window.location.href;
+  return new URL("./", window.location.href).href;
 }
 
-function setShareFeedback(message, type = "", shareBlock = document) {
+function setShareFeedback(key, type = "", shareBlock = document) {
   const feedback = shareBlock.querySelector("[data-share-feedback]");
   if (!feedback) return;
 
-  feedback.textContent = message;
+  feedback.dataset.i18n = key;
+  feedback.textContent = t(key);
   feedback.className = type ? `feedback is-${type}` : "feedback is-correct";
 }
 
 function clearShareFeedbacks() {
   els.shareFeedbacks.forEach((feedback) => {
     feedback.textContent = "";
+    delete feedback.dataset.i18n;
     feedback.className = "feedback";
   });
 }
@@ -1281,10 +1255,25 @@ function showScreen(screenName) {
     screen.classList.toggle("is-active", name === screenName);
   });
 
-  els.backButton.classList.toggle("is-hidden", screenName === "home");
+  const mainModes = ["today", "read", "speak", "home", "library"];
+  els.backButton.classList.toggle("is-hidden", mainModes.includes(screenName));
+  const activeMode = mainModes.includes(screenName) ? screenName : "home";
+  els.whyButton.hidden = activeMode !== "home";
+  document.querySelectorAll(".mode-nav [data-mode]").forEach((button) => {
+    if (button.dataset.mode === activeMode) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  updateScreenTitle(screenName);
+  document.dispatchEvent(new CustomEvent("realfinnish:screen", { detail: screenName }));
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
 
+function updateScreenTitle(screenName) {
+  if (["today", "read", "speak", "library"].includes(screenName)) {
+    els.screenTitle.textContent = document.querySelector(`.mode-nav [data-mode="${screenName}"]`).textContent;
+  }
   if (screenName === "home") {
-    els.screenTitle.textContent = t("homeScreenTitle");
+    els.screenTitle.textContent = document.querySelector('.mode-nav [data-mode="home"]').textContent;
   }
 
   if (screenName === "setup" && state.activeCategory) {
@@ -1303,7 +1292,6 @@ function showScreen(screenName) {
     els.screenTitle.textContent = t("results");
   }
 
-  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 function handleBack() {
