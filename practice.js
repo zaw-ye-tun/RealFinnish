@@ -189,7 +189,7 @@
       <div class="section-bar"><h2>Pick a passage</h2><span class="muted" id="passageCount" role="status"></span></div>
       <div class="content-list passage-grid" id="passageList"></div>
       <details class="form-panel" id="pastePanel"><summary>Paste your own text</summary>
-        <form id="pasteForm"><label>Title <input name="title" maxlength="100" placeholder="Optional"></label>
+        <form id="pasteForm"><label>Title <input name="title" maxlength="100"></label>
           <label>Finnish text <textarea name="text" required maxlength="12000" rows="6"></textarea></label>
           <button class="primary-button" type="submit">Save and read</button></form>
       </details>

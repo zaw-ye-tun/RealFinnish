@@ -48,7 +48,6 @@ const practiceMyanmar = {
   "Level": "အဆင့်",
   "Paste your own text": "ကိုယ်ပိုင်စာသား ထည့်ရန်",
   "Title": "ခေါင်းစဉ်",
-  "Optional": "ထည့်ရန် မလိုအပ်ပါ",
   "Finnish text": "ဖင်လန်စာသား",
   "Save and read": "သိမ်းပြီး ဖတ်မည်",
   "My texts": "ကိုယ်ပိုင် စာပုဒ်များ",
