@@ -87,15 +87,15 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 }
 .primary-button { min-height: 44px; padding: .7rem 1.05rem; box-shadow: none; border-radius: 6px; }
 .dialog-header { background: var(--surface); }
-.category-card:disabled .pill { background: var(--subtle); }
-.setup-form input:focus, .answer-form input:focus { box-shadow: 0 0 0 3px var(--primary-soft); }
 .screen :where(h1, h2, h3) { overflow-wrap: anywhere; }
-.hero { padding: .6rem 0 1rem; }
-.hero h2, .screen-intro h2, .result-card h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
-.progress-track, .progress-bar { background: var(--primary-soft); }
-.progress-fill, #progressBar { background: var(--primary); }
-.category-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
-.category-card { background: var(--card); }
+.category-card:not(:disabled):hover { border-color: var(--accent-border); }
+#practiceScreen .reply-card { margin-bottom: 1rem; }
+#englishHint { color: var(--muted); }
+:is(.setup-form, .answer-form) .feedback:empty, .share-actions .feedback:empty { min-height: 0; margin-top: -.5rem; }
+:is(.setup-form, .answer-form, .bottom-action, .action-stack) :is(.primary-button, .secondary-button) {
+  width: auto;
+  justify-self: start;
+}
 
 .today-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(16rem, 1fr); gap: 1rem; }
 .today-hero, .streak-panel {
@@ -285,7 +285,8 @@ input, textarea, select { font: inherit; }
 .original-text { white-space: pre-wrap; }
 .answer-options { display: flex; flex-wrap: wrap; gap: .55rem; }
 .word-card { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-.word-card h3, .word-card p { margin: 0 0 .35rem; overflow-wrap: anywhere; }
+.word-card h2, .word-card h3, .word-card p { margin: 0 0 .35rem; overflow-wrap: anywhere; }
+.word-card h2 { font-size: 1.17rem; }
 .word-lemma { color: var(--muted); }
 .word-card .word-context { padding-left: .65rem; border-left: 2px solid #95acb8; margin-block: .7rem; }
 .word-card .action-row { margin-top: .55rem; }

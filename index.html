@@ -84,8 +84,9 @@
         <section class="screen" id="speakScreen" aria-label="Quick Reply"></section>
         <section class="screen" id="libraryScreen" aria-label="My Library"></section>
         <section class="screen" id="homeScreen" aria-labelledby="homeTitle">
-          <div class="hero">
-            <h2 id="homeTitle" data-i18n="homeTitle">Choose a lesson</h2>
+          <div class="practice-heading">
+            <h1 id="homeTitle">Speech Vocabulary</h1>
+            <p data-i18n="homeTitle">Choose a lesson</p>
           </div>
 
           <div class="stats-card" id="bestScoreCard" hidden>
@@ -93,7 +94,7 @@
             <strong id="bestScoreText">0/0</strong>
           </div>
 
-          <div class="category-list" id="categoryList" aria-label="Learning topics" data-i18n-aria-label="learningTopicsLabel"></div>
+          <div class="content-list passage-grid" id="categoryList" aria-label="Learning topics" data-i18n-aria-label="learningTopicsLabel"></div>
           <button class="quiet-button all-learned-link" type="button" data-mode="library" data-learned-view>View all learned words</button>
 
           <div class="share-actions home-share-actions" aria-label="Share RealFinnish" data-i18n-aria-label="shareAppLabel">
@@ -115,9 +116,9 @@
         </section>
 
         <section class="screen" id="setupScreen" aria-labelledby="setupTitle">
-          <div class="screen-intro">
+          <div class="practice-heading">
             <p class="eyebrow" id="availableCount">0 words available</p>
-            <h2 id="setupTitle" data-i18n="setupTitle">How many words today?</h2>
+            <h1 id="setupTitle" data-i18n="setupTitle">How many words today?</h1>
             <p data-i18n="setupBody">Already learned words are skipped automatically.</p>
           </div>
 
@@ -142,7 +143,7 @@
             <div class="section-heading">
               <div>
                 <p class="eyebrow" data-i18n="savedProgress">Saved progress</p>
-                <h3 id="learnedTitle" data-i18n="learnedWords">Learned words</h3>
+                <h2 id="learnedTitle" data-i18n="learnedWords">Learned words</h2>
               </div>
               <span id="learnedCount">0</span>
             </div>
@@ -163,13 +164,13 @@
         </section>
 
         <section class="screen" id="studyScreen" aria-labelledby="studyTitle">
-          <div class="screen-intro">
+          <div class="practice-heading">
             <p class="eyebrow" id="studyCount">100 words</p>
-            <h2 id="studyTitle" data-i18n="studyTitle">Study first, then practice.</h2>
+            <h1 id="studyTitle" data-i18n="studyTitle">Study first, then practice.</h1>
             <p data-i18n="studyBody">Read through the list at your own pace. Start when you feel ready.</p>
           </div>
 
-          <div class="word-list" id="wordList"></div>
+          <div class="content-list" id="wordList"></div>
 
           <div class="bottom-action">
             <button class="primary-button" id="startPracticeButton" type="button">
@@ -189,9 +190,9 @@
             </div>
           </div>
 
-          <article class="flashcard">
+          <article class="reply-card">
             <p class="eyebrow" id="practicePrompt" data-i18n="writeSpokenFinnish">Write the spoken Finnish</p>
-            <h2 id="practiceTitle">koti</h2>
+            <h1 id="practiceTitle">koti</h1>
             <p id="englishHint">home</p>
           </article>
 
@@ -215,9 +216,9 @@
         </section>
 
         <section class="screen" id="resultScreen" aria-labelledby="resultTitle">
-          <div class="result-card">
+          <div class="result-card practice-heading">
             <p class="eyebrow" data-i18n="practiceComplete">Practice complete</p>
-            <h2 id="resultTitle" data-i18n="resultTitle">You finished the set.</h2>
+            <h1 id="resultTitle" data-i18n="resultTitle">You finished the set.</h1>
             <strong id="finalScore">0/100</strong>
             <p id="resultMessage">Every round makes the words more familiar.</p>
           </div>
@@ -240,7 +241,7 @@
               </button>
               <p class="feedback" data-share-feedback aria-live="polite"></p>
             </div>
-            <button class="text-button" id="homeButton" type="button" data-i18n="backHome">Back Home</button>
+            <button class="quiet-button" id="homeButton" type="button" data-i18n="backHome">Back Home</button>
           </div>
         </section>
       </main>

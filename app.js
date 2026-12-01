@@ -594,14 +594,19 @@ function renderCategories() {
     button.type = "button";
     button.disabled = !category.enabled;
 
-    const title = document.createElement("h3");
+    const title = document.createElement("strong");
     title.textContent = getCategoryTitle(category);
-    const description = document.createElement("p");
+    const description = document.createElement("span");
+    description.className = "category-description";
     description.textContent = getCategoryDescription(category);
-    const badge = document.createElement("span");
-    badge.className = "pill";
-    badge.textContent = getCategoryBadge(category);
-    button.append(title, description, badge);
+    button.append(title, description);
+    const badgeLabel = getCategoryBadge(category);
+    if (badgeLabel && (!category.enabled || badgeLabel !== t("activeLesson"))) {
+      const badge = document.createElement("span");
+      badge.className = "category-status";
+      badge.textContent = badgeLabel;
+      button.append(badge);
+    }
 
     if (category.enabled) {
       button.addEventListener("click", () => loadCategory(category.id));
@@ -809,12 +814,13 @@ function renderStudyList() {
   els.studyCount.textContent = t("words", { count: state.words.length });
   els.wordList.innerHTML = "";
 
-  state.words.forEach((word, index) => {
+  state.words.forEach((word) => {
     const item = document.createElement("article");
     item.className = "word-card";
 
-    const title = document.createElement("strong");
-    title.textContent = `${index + 1}. ${getFinnishTarget(word)}`;
+    const title = document.createElement("h2");
+    title.lang = "fi";
+    title.textContent = getFinnishTarget(word);
     item.append(title);
 
     if (hasRegisterDifference(word)) {
