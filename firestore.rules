@@ -8,5 +8,14 @@ service cloud.firestore {
         && request.resource.data.updatedAt is int;
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
+    match /dictionary/{docId} {
+      allow read, write: if false;
+    }
+    match /ai_quotas/{document=**} {
+      allow read, write: if false;
+    }
+    match /ai_meta/{docId} {
+      allow read, write: if false;
+    }
   }
 }

@@ -1,11 +1,18 @@
-const CACHE_NAME = "realfinnish-v2-guest-3";
+const CACHE_NAME = "realfinnish-v2-routes-16";
 const APP_ASSETS = [
   "./",
   "./index.html",
+  "./navigation.js",
+  "./ai-meaning.js",
+  "./icons/realfinnish-3d.svg",
   "./style.css",
   "./practice.css",
   "./app.js",
   "./practice.js",
+  "./practice-time.js",
+  "./yki.js",
+  "./data/languages.json",
+  "./data/yki/index.json",
   "./practice-store.js",
   "./practice-content.js",
   "./reading-catalogue.js",
@@ -56,7 +63,18 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.endsWith("/") || url.pathname.endsWith(".html") || url.pathname.endsWith(".js") || url.pathname.endsWith(".css")) {
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request).then(response => {
+        // A static host may return its 404 document for a client-side route.
+        if (!response.ok) return caches.match('./index.html');
+        return response;
+      }).catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
+
+  if (url.pathname.endsWith("/") || url.pathname.endsWith(".html") || url.pathname.endsWith(".js") || url.pathname.endsWith(".css") || url.pathname.endsWith(".json")) {
     event.respondWith(
       fetch(event.request)
         .then((networkResponse) => {

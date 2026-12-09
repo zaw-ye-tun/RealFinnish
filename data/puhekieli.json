@@ -5,7 +5,8 @@
     "english": "home",
     "definitions": {
       "my": "အိမ်"
-    }
+    },
+    "example": "Mä meen nyt himaan."
   },
   {
     "puhekieli": "kämppä",
@@ -13,7 +14,8 @@
     "english": "apartment / flat",
     "definitions": {
       "my": "တိုက်ခန်း / အခန်း"
-    }
+    },
+    "example": "Meillä on kiva kämppä Kalliossa."
   },
   {
     "puhekieli": "kämppis / kämppäkaveri",
@@ -21,7 +23,8 @@
     "english": "roommate / flatmate",
     "definitions": {
       "my": "အခန်းဖော် / အိမ်ဖော်"
-    }
+    },
+    "example": "Mun kämppis tekee tänään ruokaa."
   },
   {
     "puhekieli": "veski",
@@ -29,7 +32,8 @@
     "english": "toilet / WC",
     "definitions": {
       "my": "အိမ်သာ / WC"
-    }
+    },
+    "example": "Missä täällä on veski?"
   },
   {
     "puhekieli": "olkkari",
@@ -37,7 +41,8 @@
     "english": "living room",
     "definitions": {
       "my": "ဧည့်ခန်း"
-    }
+    },
+    "example": "Istutaan olkkarissa ja katotaan leffaa."
   },
   {
     "puhekieli": "makkari",
@@ -45,7 +50,8 @@
     "english": "bedroom",
     "definitions": {
       "my": "အိပ်ခန်း"
-    }
+    },
+    "example": "Mun makkari on aika pieni."
   },
   {
     "puhekieli": "telkkari",
@@ -53,7 +59,8 @@
     "english": "television",
     "definitions": {
       "my": "ရုပ်မြင်သံကြား"
-    }
+    },
+    "example": "Mä katon telkkaria illalla."
   },
   {
     "puhekieli": "kylppäri",
@@ -61,7 +68,8 @@
     "english": "bathroom",
     "definitions": {
       "my": "ရေချိုးခန်း"
-    }
+    },
+    "example": "Kylppäri on nyt varattu."
   },
   {
     "puhekieli": "roskis",
@@ -69,7 +77,8 @@
     "english": "trashcan / recycle bin",
     "definitions": {
       "my": "အမှိုက်ပုံး / ပြန်လည်သုံးစွဲရန် ပုံး"
-    }
+    },
+    "example": "Heitä toi tyhjä pullo roskikseen."
   },
   {
     "puhekieli": "remppa",
@@ -77,7 +86,8 @@
     "english": "renovation",
     "definitions": {
       "my": "ပြုပြင်မွမ်းမံခြင်း"
-    }
+    },
+    "example": "Meillä alkaa keittiön remppa ens viikolla."
   },
   {
     "puhekieli": "mesta",
@@ -85,7 +95,8 @@
     "english": "place",
     "definitions": {
       "my": "နေရာ"
-    }
+    },
+    "example": "Tää kahvila on tosi kiva mesta."
   },
   {
     "puhekieli": "safka",
@@ -93,7 +104,8 @@
     "english": "food",
     "definitions": {
       "my": "အစားအစာ"
-    }
+    },
+    "example": "Täällä on tosi hyvää safkaa."
   },
   {
     "puhekieli": "rafla",
@@ -101,7 +113,8 @@
     "english": "restaurant",
     "definitions": {
       "my": "စားသောက်ဆိုင်"
-    }
+    },
+    "example": "Mennään illalla uuteen raflaan syömään."
   },
   {
     "puhekieli": "kokata",
@@ -109,7 +122,8 @@
     "english": "to cook",
     "definitions": {
       "my": "ချက်ပြုတ်ရန်"
-    }
+    },
+    "example": "Mä tykkään kokata kavereille."
   },
   {
     "puhekieli": "hamppari",
@@ -117,7 +131,8 @@
     "english": "hamburger",
     "definitions": {
       "my": "ဟမ်ဘာဂါ"
-    }
+    },
+    "example": "Haluatko syödä hampparin tänään?"
   },
   {
     "puhekieli": "jälkkäri",
@@ -125,7 +140,8 @@
     "english": "dessert",
     "definitions": {
       "my": "အချိုပွဲ"
-    }
+    },
+    "example": "Otetaanko vielä jälkkäriä?"
   },
   {
     "puhekieli": "jätski",
@@ -133,7 +149,8 @@
     "english": "ice cream",
     "definitions": {
       "my": "ရေခဲမုန့်"
-    }
+    },
+    "example": "Ostetaan kesällä jätskiä kioskilta."
   },
   {
     "puhekieli": "karkki",
@@ -141,7 +158,8 @@
     "english": "candy / sweet",
     "definitions": {
       "my": "သကြားလုံး / အချို"
-    }
+    },
+    "example": "Syötiin illalla liikaa karkkia."
   },
   {
     "puhekieli": "purkka",
@@ -149,7 +167,8 @@
     "english": "chewing gum",
     "definitions": {
       "my": "ပီကေ"
-    }
+    },
+    "example": "Haluatko purkan?"
   },
   {
     "puhekieli": "limu",
@@ -157,7 +176,8 @@
     "english": "soft drink / soda",
     "definitions": {
       "my": "အချိုရည် / ဆိုဒါ"
-    }
+    },
+    "example": "Mä juon mieluummin vettä ku limua."
   },
   {
     "puhekieli": "bisse",
@@ -165,7 +185,8 @@
     "english": "beer",
     "definitions": {
       "my": "ဘီယာ"
-    }
+    },
+    "example": "Mennäänkö yhdelle bisselle töiden jälkeen?"
   },
   {
     "puhekieli": "ryypätä",
@@ -173,7 +194,8 @@
     "english": "to drink alcohol",
     "definitions": {
       "my": "အရက်သောက်ရန်"
-    }
+    },
+    "example": "Viikonloppuna ei tarvii aina ryypätä."
   },
   {
     "puhekieli": "känni",
@@ -181,7 +203,8 @@
     "english": "drunkenness",
     "definitions": {
       "my": "မူးယစ်နေခြင်း"
-    }
+    },
+    "example": "Hän oli eilen aika pahassa kännissä."
   },
   {
     "puhekieli": "snägäri",
@@ -189,7 +212,8 @@
     "english": "food kiosk",
     "definitions": {
       "my": "အစားအစာ kiosk ဆိုင်"
-    }
+    },
+    "example": "Haetaan yöllä burgerit snägäriltä."
   },
   {
     "puhekieli": "matsi",
@@ -197,7 +221,8 @@
     "english": "match",
     "definitions": {
       "my": "ပြိုင်ပွဲ"
-    }
+    },
+    "example": "Katottiin eilen hyvä matsi."
   },
   {
     "puhekieli": "futis",
@@ -205,7 +230,8 @@
     "english": "football",
     "definitions": {
       "my": "ဘောလုံး"
-    }
+    },
+    "example": "Pelataan viikonloppuna futista puistossa."
   },
   {
     "puhekieli": "lätkä",
@@ -213,7 +239,8 @@
     "english": "ice hockey",
     "definitions": {
       "my": "ရေခဲဟော်ကီ"
-    }
+    },
+    "example": "Suomessa melkein kaikki seuraa lätkää."
   },
   {
     "puhekieli": "koris",
@@ -221,7 +248,8 @@
     "english": "basketball",
     "definitions": {
       "my": "ဘတ်စကက်ဘော"
-    }
+    },
+    "example": "Mä pelaan korista kerran viikossa."
   },
   {
     "puhekieli": "fillari",
@@ -229,7 +257,8 @@
     "english": "bicycle",
     "definitions": {
       "my": "စက်ဘီး"
-    }
+    },
+    "example": "Mä tuun töihin fillarilla."
   },
   {
     "puhekieli": "snoukka",
@@ -237,7 +266,8 @@
     "english": "snowboard",
     "definitions": {
       "my": "နှင်းစီးဘုတ်"
-    }
+    },
+    "example": "Mulla on uus snoukka talveksi."
   },
   {
     "puhekieli": "lenkkarit",
@@ -245,7 +275,8 @@
     "english": "sneakers / trainers",
     "definitions": {
       "my": "အားကစားဖိနပ်"
-    }
+    },
+    "example": "Nää uudet lenkkarit on tosi mukavat."
   },
   {
     "puhekieli": "treeni",
@@ -253,7 +284,8 @@
     "english": "training",
     "definitions": {
       "my": "လေ့ကျင့်မှု"
-    }
+    },
+    "example": "Mulla oli tänään rankka treeni."
   },
   {
     "puhekieli": "kilsa",
@@ -261,7 +293,8 @@
     "english": "kilometer",
     "definitions": {
       "my": "ကီလိုမီတာ"
-    }
+    },
+    "example": "Kouluun on täältä kaks kilsaa."
   },
   {
     "puhekieli": "jengi",
@@ -269,7 +302,8 @@
     "english": "team / group / people",
     "definitions": {
       "my": "အသင်း / အုပ်စု / လူများ"
-    }
+    },
+    "example": "Meidän jengi voitti pelin."
   },
   {
     "puhekieli": "kisa",
@@ -277,7 +311,8 @@
     "english": "competition",
     "definitions": {
       "my": "ပြိုင်ပွဲ"
-    }
+    },
+    "example": "Lauantaina on tärkeä kisa."
   },
   {
     "puhekieli": "duuni",
@@ -285,7 +320,8 @@
     "english": "work / job",
     "definitions": {
       "my": "အလုပ်"
-    }
+    },
+    "example": "Mulla on huomenna pitkä päivä duunissa."
   },
   {
     "puhekieli": "firma",
@@ -293,7 +329,8 @@
     "english": "company",
     "definitions": {
       "my": "ကုမ္ပဏီ"
-    }
+    },
+    "example": "Hän on töissä isossa firmassa."
   },
   {
     "puhekieli": "ruokkis",
@@ -301,7 +338,8 @@
     "english": "meal break",
     "definitions": {
       "my": "အစားစားနားချိန်"
-    }
+    },
+    "example": "Mennään lounaalle, kun ruokkis alkaa."
   },
   {
     "puhekieli": "pomo",
@@ -309,7 +347,8 @@
     "english": "boss / manager",
     "definitions": {
       "my": "အထက်လူကြီး / မန်နေဂျာ"
-    }
+    },
+    "example": "Mun pomo on tosi mukava ja reilu."
   },
   {
     "puhekieli": "paltsu",
@@ -317,7 +356,8 @@
     "english": "meeting",
     "definitions": {
       "my": "အစည်းအဝေး"
-    }
+    },
+    "example": "Meillä on paltsu kello kymmenen."
   },
   {
     "puhekieli": "neukkari",
@@ -325,7 +365,8 @@
     "english": "meeting room",
     "definitions": {
       "my": "အစည်းအဝေးခန်း"
-    }
+    },
+    "example": "Varasin neukkarin meidän kokoukselle."
   },
   {
     "puhekieli": "soppari",
@@ -333,7 +374,8 @@
     "english": "contract / agreement",
     "definitions": {
       "my": "စာချုပ် / သဘောတူညီချက်"
-    }
+    },
+    "example": "Allekirjoitin uuden sopparin tänään."
   },
   {
     "puhekieli": "diili",
@@ -341,7 +383,8 @@
     "english": "deal / agreement",
     "definitions": {
       "my": "အပေးအယူ / သဘောတူညီချက်"
-    }
+    },
+    "example": "Se oli meille tosi hyvä diili."
   },
   {
     "puhekieli": "vakkari",
@@ -349,7 +392,8 @@
     "english": "permanent employee",
     "definitions": {
       "my": "အမြဲတမ်း ဝန်ထမ်း"
-    }
+    },
+    "example": "Musta tuli vihdoin vakkari tässä firmassa."
   },
   {
     "puhekieli": "saikku",
@@ -357,7 +401,8 @@
     "english": "sick leave",
     "definitions": {
       "my": "နာမကျန်းခွင့်"
-    }
+    },
+    "example": "Mä oon kuumeessa ja jään saikulle."
   },
   {
     "puhekieli": "läppäri",
@@ -365,7 +410,8 @@
     "english": "laptop",
     "definitions": {
       "my": "လက်ပ်တော့"
-    }
+    },
+    "example": "Mä otan läppärin mukaan kahvilaan."
   },
   {
     "puhekieli": "näppis",
@@ -373,7 +419,8 @@
     "english": "keyboard",
     "definitions": {
       "my": "ကီးဘုတ်"
-    }
+    },
+    "example": "Mun läppärin näppis on vähän rikki."
   },
   {
     "puhekieli": "bändi",
@@ -381,7 +428,8 @@
     "english": "band",
     "definitions": {
       "my": "တေးဂီတအဖွဲ့"
-    }
+    },
+    "example": "Mun kaveri soittaa kitaraa yhdessä bändissä."
   },
   {
     "puhekieli": "biisi",
@@ -389,7 +437,8 @@
     "english": "song",
     "definitions": {
       "my": "သီချင်း"
-    }
+    },
+    "example": "Tää biisi soi mulla koko ajan päässä."
   },
   {
     "puhekieli": "mikki",
@@ -397,7 +446,8 @@
     "english": "microphone",
     "definitions": {
       "my": "မိုက်ခရိုဖုန်း"
-    }
+    },
+    "example": "Ota mikki käteen ja laula!"
   },
   {
     "puhekieli": "bileet",
@@ -405,7 +455,8 @@
     "english": "party",
     "definitions": {
       "my": "ပါတီ / ပွဲ"
-    }
+    },
+    "example": "Meillä on perjantaina isot bileet."
   },
   {
     "puhekieli": "festarit",
@@ -413,7 +464,8 @@
     "english": "festival",
     "definitions": {
       "my": "ပွဲတော်"
-    }
+    },
+    "example": "Mennään kesällä yhdessä festareille!"
   },
   {
     "puhekieli": "leffa",
@@ -421,7 +473,8 @@
     "english": "movie",
     "definitions": {
       "my": "ရုပ်ရှင်"
-    }
+    },
+    "example": "Katottiin eilen tosi hyvä leffa."
   },
   {
     "puhekieli": "pölliä",
@@ -429,7 +482,8 @@
     "english": "to steal",
     "definitions": {
       "my": "ခိုးရန်"
-    }
+    },
+    "example": "Joku pölli mun pyörän asemalta."
   },
   {
     "puhekieli": "sytkäri",
@@ -437,7 +491,8 @@
     "english": "lighter",
     "definitions": {
       "my": "မီးခြစ်"
-    }
+    },
+    "example": "Onko sulla sytkäriä mukana?"
   },
   {
     "puhekieli": "rööki",
@@ -445,7 +500,8 @@
     "english": "cigarette",
     "definitions": {
       "my": "စီးကရက်"
-    }
+    },
+    "example": "Hän kävi ulkona röökillä."
   },
   {
     "puhekieli": "kiska",
@@ -453,7 +509,8 @@
     "english": "kiosk",
     "definitions": {
       "my": "kiosk ဆိုင်"
-    }
+    },
+    "example": "Käyn nopeasti kiskalla ostamassa lipun."
   },
   {
     "puhekieli": "bussi",
@@ -461,7 +518,8 @@
     "english": "bus",
     "definitions": {
       "my": "ဘတ်စ်ကား"
-    }
+    },
+    "example": "Bussi tulee viiden minuutin päästä."
   },
   {
     "puhekieli": "paatti",
@@ -469,7 +527,8 @@
     "english": "boat / ship",
     "definitions": {
       "my": "လှေ / သင်္ဘော"
-    }
+    },
+    "example": "Meillä on kesämökillä pieni paatti."
   },
   {
     "puhekieli": "moka",
@@ -477,7 +536,8 @@
     "english": "mistake",
     "definitions": {
       "my": "အမှား"
-    }
+    },
+    "example": "Sori, se oli täysin mun moka."
   },
   {
     "puhekieli": "venata",
@@ -485,7 +545,8 @@
     "english": "to wait",
     "definitions": {
       "my": "စောင့်ရန်"
-    }
+    },
+    "example": "Voitko venata mua pari minuuttia?"
   },
   {
     "puhekieli": "sekka",
@@ -493,7 +554,8 @@
     "english": "second",
     "definitions": {
       "my": "စက္ကန့်"
-    }
+    },
+    "example": "Oota yks sekka, mä tuun heti!"
   },
   {
     "puhekieli": "minsa",
@@ -501,7 +563,8 @@
     "english": "minute",
     "definitions": {
       "my": "မိနစ်"
-    }
+    },
+    "example": "Tuun kotiin kymmenen minsan päästä."
   },
   {
     "puhekieli": "kiitti",
@@ -509,7 +572,8 @@
     "english": "thanks",
     "definitions": {
       "my": "ကျေးဇူးတင်ပါတယ်"
-    }
+    },
+    "example": "Kiitti tosi paljon avusta!"
   },
   {
     "puhekieli": "sori",
@@ -517,7 +581,8 @@
     "english": "sorry",
     "definitions": {
       "my": "တောင်းပန်ပါတယ်"
-    }
+    },
+    "example": "Sori, mä oon vähän myöhässä."
   },
   {
     "puhekieli": "piuha",
@@ -525,7 +590,8 @@
     "english": "wire / cable",
     "definitions": {
       "my": "ဝါယာကြိုး / ကေဘယ်ကြိုး"
-    }
+    },
+    "example": "Missä mun laturin piuha on?"
   },
   {
     "puhekieli": "appi / äppi",
@@ -533,7 +599,8 @@
     "english": "app / application",
     "definitions": {
       "my": "app / အက်ပ်"
-    }
+    },
+    "example": "Lataa tää uus äppi puhelimeen."
   },
   {
     "puhekieli": "keli",
@@ -541,7 +608,8 @@
     "english": "weather",
     "definitions": {
       "my": "ရာသီဥတု"
-    }
+    },
+    "example": "Tänään on tosi kiva keli ulkona."
   },
   {
     "puhekieli": "skipata",
@@ -549,7 +617,8 @@
     "english": "to skip",
     "definitions": {
       "my": "ကျော်ရန်"
-    }
+    },
+    "example": "Mä taidan skipata tän illan treenit."
   },
   {
     "puhekieli": "synttärit",
@@ -557,7 +626,8 @@
     "english": "birthday",
     "definitions": {
       "my": "မွေးနေ့"
-    }
+    },
+    "example": "Me juhlitaan mun synttäreitä lauantaina."
   },
   {
     "puhekieli": "päikkärit",
@@ -565,7 +635,8 @@
     "english": "nap",
     "definitions": {
       "my": "နေ့ခင်းအိပ်စက်ခြင်း"
-    }
+    },
+    "example": "Nukuin töiden jälkeen lyhyet päikkärit."
   },
   {
     "puhekieli": "vika",
@@ -573,7 +644,8 @@
     "english": "last",
     "definitions": {
       "my": "နောက်ဆုံး"
-    }
+    },
+    "example": "Tää on bussin vika pysäkki."
   },
   {
     "puhekieli": "messissä",
@@ -581,7 +653,8 @@
     "english": "with / along",
     "definitions": {
       "my": "အတူ / ပါဝင်၍"
-    }
+    },
+    "example": "Ootko sä messissä, jos mennään kahville?"
   },
   {
     "puhekieli": "läppä",
@@ -589,7 +662,8 @@
     "english": "joke",
     "definitions": {
       "my": "ဟာသ"
-    }
+    },
+    "example": "Älä suutu, se oli vaan läppä!"
   },
   {
     "puhekieli": "ostari",
@@ -597,7 +671,8 @@
     "english": "shopping mall",
     "definitions": {
       "my": "ဈေးဝယ်စင်တာ"
-    }
+    },
+    "example": "Nähdään ostarin edessä kello neljä."
   },
   {
     "puhekieli": "mutsi",
@@ -605,7 +680,8 @@
     "english": "mother / mum",
     "definitions": {
       "my": "အမေ"
-    }
+    },
+    "example": "Mun mutsi asuu Tampereella."
   },
   {
     "puhekieli": "faija",
@@ -613,7 +689,8 @@
     "english": "father / dad",
     "definitions": {
       "my": "အဖေ"
-    }
+    },
+    "example": "Faija hakee mut asemalta autolla."
   },
   {
     "puhekieli": "intti",
@@ -621,7 +698,8 @@
     "english": "army / military",
     "definitions": {
       "my": "စစ်တပ်"
-    }
+    },
+    "example": "Mun veli menee tammikuussa inttiin."
   },
   {
     "puhekieli": "tsekata",
@@ -629,7 +707,8 @@
     "english": "to check / look",
     "definitions": {
       "my": "စစ်ရန် / ကြည့်ရန်"
-    }
+    },
+    "example": "Voitko tsekata, onko ovi lukossa?"
   },
   {
     "puhekieli": "moikata",
@@ -637,7 +716,8 @@
     "english": "to greet",
     "definitions": {
       "my": "နှုတ်ဆက်ရန်"
-    }
+    },
+    "example": "Muista moikata naapureita rappukäytävässä."
   },
   {
     "puhekieli": "terkkuja",
@@ -645,7 +725,8 @@
     "english": "greetings / regards",
     "definitions": {
       "my": "နှုတ်ဆက်စကား"
-    }
+    },
+    "example": "Sano mun puolesta terkkuja kotiin!"
   },
   {
     "puhekieli": "alkkarit",
@@ -653,7 +734,8 @@
     "english": "underpants",
     "definitions": {
       "my": "အတွင်းခံဘောင်းဘီ"
-    }
+    },
+    "example": "Pakkaa matkalaukkuun puhtaita alkkareita."
   },
   {
     "puhekieli": "kumpparit",
@@ -661,7 +743,8 @@
     "english": "rubber boots",
     "definitions": {
       "my": "ရော်ဘာဘွတ်ဖိနပ်"
-    }
+    },
+    "example": "Ulkona sataa, joten laita kumpparit jalkaan."
   },
   {
     "puhekieli": "hengata",
@@ -669,7 +752,8 @@
     "english": "to hang out",
     "definitions": {
       "my": "အတူတူ အချိန်ဖြုန်းရန်"
-    }
+    },
+    "example": "Mennään tänään illalla vaan hengaamaan puistoon."
   },
   {
     "puhekieli": "itsari",
@@ -677,7 +761,8 @@
     "english": "suicide",
     "definitions": {
       "my": "ကိုယ့်ကိုယ်ကို သတ်သေခြင်း"
-    }
+    },
+    "example": "Itsari on vakava aihe, ja apua pitää aina hakea."
   },
   {
     "puhekieli": "fiilis",
@@ -685,7 +770,8 @@
     "english": "feeling / vibe",
     "definitions": {
       "my": "ခံစားချက် / အငွေ့အသက်"
-    }
+    },
+    "example": "Mulla on tänään tosi hyvä fiilis."
   },
   {
     "puhekieli": "meininki",
@@ -693,7 +779,8 @@
     "english": "atmosphere / vibe",
     "definitions": {
       "my": "ပတ်ဝန်းကျင်အငွေ့အသက်"
-    }
+    },
+    "example": "Täällä on tosi rento meininki."
   },
   {
     "puhekieli": "meinata",
@@ -701,7 +788,8 @@
     "english": "to intend / mean",
     "definitions": {
       "my": "ရည်ရွယ်ရန် / ဆိုလိုရန်"
-    }
+    },
+    "example": "Mitä sä meinaat tehdä viikonloppuna?"
   },
   {
     "puhekieli": "naama",
@@ -709,7 +797,8 @@
     "english": "face",
     "definitions": {
       "my": "မျက်နှာ"
-    }
+    },
+    "example": "Pese naama kylmällä vedellä aamulla."
   },
   {
     "puhekieli": "maha",
@@ -717,7 +806,8 @@
     "english": "stomach / belly",
     "definitions": {
       "my": "ဝမ်းဗိုက်"
-    }
+    },
+    "example": "Mun maha on ihan täynnä ruokaa."
   },
   {
     "puhekieli": "mahis",
@@ -725,7 +815,8 @@
     "english": "opportunity / chance",
     "definitions": {
       "my": "အခွင့်အရေး"
-    }
+    },
+    "example": "Onko meillä vielä mahis ehtiä junaan?"
   },
   {
     "puhekieli": "simppeli",
@@ -733,7 +824,8 @@
     "english": "simple",
     "definitions": {
       "my": "ရိုးရှင်းသော"
-    }
+    },
+    "example": "Tää tehtävä on itse asiassa aika simppeli."
   },
   {
     "puhekieli": "voda",
@@ -741,7 +833,8 @@
     "english": "water",
     "definitions": {
       "my": "ရေ"
-    }
+    },
+    "example": "Ota lasi kylmää vodaa."
   },
   {
     "puhekieli": "notski",
@@ -749,7 +842,8 @@
     "english": "campfire",
     "definitions": {
       "my": "campfire/ တောတွင်းစခန်းမီးပုံ"
-    }
+    },
+    "example": "Paistetaan makkaraa notskilla illalla."
   },
   {
     "puhekieli": "hedari",
@@ -757,7 +851,8 @@
     "english": "headache",
     "definitions": {
       "my": "ခေါင်းကိုက်ခြင်း"
-    }
+    },
+    "example": "Mulla on paha hedari, tarviin vettä."
   },
   {
     "puhekieli": "sydäri",
@@ -765,7 +860,8 @@
     "english": "heart attack",
     "definitions": {
       "my": "နှလုံးရုတ်တရက်ဖောက်ခြင်း"
-    }
+    },
+    "example": "Mä sain melkein sydärin, kun sä säikäytit mut!"
   },
   {
     "puhekieli": "hauva",
@@ -773,7 +869,8 @@
     "english": "dog",
     "definitions": {
       "my": "ခွေး"
-    }
+    },
+    "example": "Naapurilla on tosi söpö pieni hauva."
   },
   {
     "puhekieli": "katti",
@@ -781,7 +878,8 @@
     "english": "cat",
     "definitions": {
       "my": "ကြောင်"
-    }
+    },
+    "example": "Meidän katti nukkuu aina sohvalla."
   },
   {
     "puhekieli": "pupu",
@@ -789,7 +887,8 @@
     "english": "rabbit / bunny",
     "definitions": {
       "my": "ယုန်"
-    }
+    },
+    "example": "Katso, tuolla nurmikolla hyppii pupu!"
   },
   {
     "puhekieli": "amppari",
@@ -797,6 +896,7 @@
     "english": "bee / wasp",
     "definitions": {
       "my": "ပျား / နကျယ်ကောင်"
-    }
+    },
+    "example": "Varo, pöydän ympärillä lentää amppari."
   }
 ]

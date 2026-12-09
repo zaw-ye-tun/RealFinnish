@@ -36,7 +36,18 @@ const practiceStore = (() => {
   }
 
   function persist(uid = user?.uid || guest) {
-    diskWrite(prefix + uid, bucket(uid));
+    const data = bucket(uid);
+    if (uid === guest) mergeGuestPracticeTime(diskRead(prefix + guest, {}).records);
+    diskWrite(prefix + uid, data);
+  }
+
+  function mergeGuestPracticeTime(records) {
+    const local = bucket(guest).records;
+    for (const [key, record] of Object.entries(records || {})) {
+      if (key.startsWith("practice-time:") && (!local[key] || record.updatedAt > local[key].updatedAt)) {
+        local[key] = record;
+      }
+    }
   }
 
   function save(key, value) {
@@ -157,6 +168,7 @@ const practiceStore = (() => {
       cloud = { auth, fs, authClient: auth.getAuth(instance), db: fs.getFirestore(instance) };
       auth.onAuthStateChanged(cloud.authClient, (next) => {
         const previous = user?.uid;
+        if (previous !== next?.uid) document.dispatchEvent(new Event("realfinnish:before-identity"));
         unsubscribe?.();
         user = next;
         status = next ? "loading" : "guest";
@@ -202,6 +214,10 @@ const practiceStore = (() => {
     await cloud.auth.signOut(cloud.authClient);
   }
 
+  async function getIdToken() {
+    return cloud?.authClient?.currentUser ? cloud.authClient.currentUser.getIdToken() : null;
+  }
+
   function canImport() {
     return user && status === "ready" && !bucket(guest).records["imported-by"] && Object.keys(guestRecords()).length > 0;
   }
@@ -219,8 +235,13 @@ const practiceStore = (() => {
   }
 
   window.addEventListener("online", retry);
+  window.addEventListener("storage", (event) => {
+    if (event.key !== prefix + guest) return;
+    mergeGuestPracticeTime(diskRead(prefix + guest, {}).records);
+    if (!user) changed();
+  });
   return {
-    connect, signIn, signOut, canImport, importGuest, get, entries, save, readLegacy, saveLegacy, learnedVocabulary,
+    connect, signIn, signOut, getIdToken, canImport, importGuest, get, entries, save, readLegacy, saveLegacy, learnedVocabulary,
     account: () => ({ user, status, configured: Boolean(window.realFinnishFirebaseConfig), available: Boolean(cloud), pending: Object.keys(bucket().pending).length })
   };
 })();

@@ -1,2 +1,5 @@
 /.preview-site/
 /.playwright-mcp/
+/functions/node_modules/
+/debug.log
+/data/yki-drafts.json

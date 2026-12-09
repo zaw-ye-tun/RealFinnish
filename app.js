@@ -237,6 +237,9 @@ const state = {
 };
 
 const screens = {
+  notFound: document.querySelector("#notFoundScreen"),
+  main: document.querySelector("#mainScreen"),
+  yki: document.querySelector("#ykiScreen"),
   today: document.querySelector("#todayScreen"),
   read: document.querySelector("#readScreen"),
   speak: document.querySelector("#speakScreen"),
@@ -293,7 +296,16 @@ function init() {
   renderCategories();
   renderBestScore();
   bindEvents();
-  showScreen("today");
+  showScreen("main");
+  if (state.language !== defaultLanguage && window.realFinnishI18n) {
+    window.realFinnishI18n.loadLocale(state.language).then(() => {
+      applyTranslations();
+      renderCategories();
+      renderBestScore();
+      renderCurrentScreenText();
+      document.dispatchEvent(new Event("realfinnish:language"));
+    });
+  }
   loadCategoriesFromSheet()
     .then((sheetCategories) => {
       if (!sheetCategories.length) return;
@@ -498,11 +510,18 @@ function setLanguage(language) {
   } catch {
     // Ignore storage errors; the language still updates for this session.
   }
-  applyTranslations();
-  renderCategories();
-  renderBestScore();
-  renderCurrentScreenText();
-  document.dispatchEvent(new Event("realfinnish:language"));
+  const apply = () => {
+    applyTranslations();
+    renderCategories();
+    renderBestScore();
+    renderCurrentScreenText();
+    document.dispatchEvent(new Event("realfinnish:language"));
+  };
+  if (language !== defaultLanguage && window.realFinnishI18n) {
+    window.realFinnishI18n.loadLocale(language).then(apply);
+  } else {
+    apply();
+  }
 }
 
 function renderCurrentScreenText() {
@@ -628,7 +647,8 @@ function getCategoryBadge(category) {
   return getLocalizedValue(category.badge, category.badgeKey);
 }
 
-async function loadCategory(categoryId) {
+async function loadCategory(categoryId, isCurrent = () => true) {
+  if (realFinnishNavigation.ready && !realFinnishNavigation.applying) return realFinnishNavigation.go(realFinnishNavigation.vocabularyPath(categoryId));
   const category = categories.find((item) => item.id === categoryId);
   if (!category || !category.enabled) return;
 
@@ -636,11 +656,14 @@ async function loadCategory(categoryId) {
   els.screenTitle.textContent = getCategoryTitle(category);
 
   try {
-    state.allWords = await loadCategoryWords(category);
+    const words = await loadCategoryWords(category);
+    if (!isCurrent()) return;
+    state.allWords = words;
     state.words = [];
     renderSetup();
     showScreen("setup");
   } catch (error) {
+    if (!isCurrent()) return;
     els.wordList.innerHTML = `
       <div class="word-card">
         <strong>${t("lessonLoadTitle")}</strong>
@@ -711,6 +734,7 @@ function sheetRowsToWords(rows) {
       };
 
       if (row.category?.trim()) word.category = row.category.trim();
+      if (row.example?.trim()) word.example = row.example.trim();
       return word;
     });
 }
@@ -838,6 +862,14 @@ function renderStudyList() {
     definitionValue.textContent = getWordDefinition(word);
     definition.append(definitionValue);
     item.append(definition);
+
+    if (word.example) {
+      const exampleEl = document.createElement("p");
+      exampleEl.className = "word-example";
+      exampleEl.lang = "fi";
+      exampleEl.textContent = word.example;
+      item.append(exampleEl);
+    }
 
     els.wordList.append(item);
   });
@@ -1001,6 +1033,7 @@ function saveLearnedWord(categoryId, word) {
     kirjakieli: word.kirjakieli,
     english: word.english,
     definitions: word.definitions || {},
+    ...(word.example ? { example: word.example } : {}),
     learnedAt: new Date().toISOString()
   });
 
@@ -1236,7 +1269,7 @@ function getShareText() {
 }
 
 function getShareUrl() {
-  return new URL("./", window.location.href).href;
+  return new URL("/", window.location.href).href;
 }
 
 function setShareFeedback(key, type = "", shareBlock = document) {
@@ -1257,15 +1290,16 @@ function clearShareFeedbacks() {
 }
 
 function showScreen(screenName) {
+  if (realFinnishNavigation.ready && !realFinnishNavigation.applying) return realFinnishNavigation.go(realFinnishNavigation.screenPath(screenName));
   Object.entries(screens).forEach(([name, screen]) => {
     screen.classList.toggle("is-active", name === screenName);
   });
 
-  const mainModes = ["today", "read", "speak", "home", "library"];
+  const mainModes = ["main", "yki", "today", "read", "speak", "home", "library"];
   els.backButton.classList.toggle("is-hidden", mainModes.includes(screenName));
   const activeMode = mainModes.includes(screenName) ? screenName : "home";
   els.whyButton.hidden = activeMode !== "home";
-  document.querySelectorAll(".mode-nav [data-mode]").forEach((button) => {
+  document.querySelectorAll(".header-actions [data-mode]").forEach((button) => {
     if (button.dataset.mode === activeMode) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
@@ -1275,11 +1309,12 @@ function showScreen(screenName) {
 }
 
 function updateScreenTitle(screenName) {
-  if (["today", "read", "speak", "library"].includes(screenName)) {
-    els.screenTitle.textContent = document.querySelector(`.mode-nav [data-mode="${screenName}"]`).textContent;
+  if (["main", "yki", "today", "read", "speak", "library"].includes(screenName)) {
+    const title = { main: "RealFinnish", yki: "YKI Training", today: "Learning", read: "Reading", speak: "Quick Reply", library: "My Library" }[screenName];
+    els.screenTitle.textContent = window.realFinnishI18n ? window.realFinnishI18n.translate(state.language, title) : title;
   }
   if (screenName === "home") {
-    els.screenTitle.textContent = document.querySelector('.mode-nav [data-mode="home"]').textContent;
+    els.screenTitle.textContent = window.realFinnishI18n ? window.realFinnishI18n.translate(state.language, "Speech Vocabulary") : "Speech Vocabulary";
   }
 
   if (screenName === "setup" && state.activeCategory) {
@@ -1301,6 +1336,7 @@ function updateScreenTitle(screenName) {
 }
 
 function handleBack() {
+  if (realFinnishNavigation.ready) return realFinnishNavigation.back('/learning/vocabulary');
   const activeScreen = getActiveScreenName();
 
   if (activeScreen === "practice") {
@@ -1334,5 +1370,43 @@ function registerServiceWorker() {
   });
 }
 
+window.realFinnishVocabulary = {
+  captureRoute: () => ({
+    categoryId:state.activeCategory?.id,
+    allWords:state.allWords, words:state.words, practiceLimit:state.practiceLimit,
+    currentIndex:state.currentIndex, score:state.score, answered:state.answered,
+    answerFeedback:state.answerFeedback, input:els.answerInput.value,
+    amount:els.wordAmountInput.value
+  }),
+  async restoreRoute(route, saved, isCurrent) {
+    if (!categories.some(c => c.id === route.categoryId && c.enabled)) { showScreen('notFound'); return; }
+    clearTimeout(state.timerId);
+    if (saved?.categoryId === route.categoryId && saved.allWords?.length) {
+      state.activeCategory = categories.find(c => c.id === route.categoryId);
+      for (const name of ['allWords','words','practiceLimit','currentIndex','score','answered','answerFeedback']) state[name] = saved[name];
+    } else if (state.activeCategory?.id === route.categoryId && state.allWords.length && (route.mode === 'setup' || state.words.length)) {
+      // Preserve the live session (chosen word count, shuffled words, and score) during forward navigation.
+    } else {
+      await loadCategory(route.categoryId,isCurrent);
+      if (!isCurrent()) return;
+      state.words = getAvailableWords().slice(0,10);
+      state.currentIndex = 0; state.score = 0; state.answered = false;
+    }
+    if (!isCurrent()) return;
+    if (route.mode === 'setup' || !state.words.length) {
+      renderSetup();
+      if (saved?.amount) els.wordAmountInput.value = saved.amount;
+      showScreen('setup');
+    } else if (route.mode === 'study') { renderStudyList(); showScreen('study'); }
+    else if (route.mode === 'practice') {
+      showScreen('practice'); renderCurrentWord();
+      els.answerInput.value = saved?.input || '';
+    } else {
+      els.finalScore.textContent = `${state.score}/${state.words.length}`;
+      els.resultMessage.textContent = getResultMessage(Math.round(state.score/state.words.length*100));
+      showScreen('result');
+    }
+  }
+};
 init();
 registerServiceWorker();

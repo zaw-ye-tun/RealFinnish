@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>RealFinnish</title>
+    <script>
+      // GitHub Pages serves this file for a direct clean-URL request.
+      // Load the app shell, then let its router restore the original address.
+      const target = location.pathname + location.search + location.hash;
+      location.replace('/?route=' + encodeURIComponent(target));
+    </script>
+  </head>
+  <body><p>Opening RealFinnish… <a href="/">Home</a></p></body>
+</html>

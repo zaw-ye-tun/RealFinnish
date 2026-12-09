@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <base href="/" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
@@ -41,39 +42,113 @@
           <span aria-hidden="true">‹</span>
         </button>
         <div>
-          <a href="#today" class="wordmark" data-mode="today">Real<span>Finnish</span></a>
+          <a href="#main" class="wordmark" data-mode="main" title="Home"><img class="brand-3d-icon" src="icons/realfinnish-3d.svg" width="40" height="40" alt="" aria-hidden="true"><span class="wordmark-name">Real<span>Finnish</span></span></a>
           <p id="screenTitle" class="sr-only" data-screen-title="home">Learn real-life Finnish</p>
         </div>
         <div class="header-actions">
-          <button class="quiet-button" type="button" id="settingsButton" aria-haspopup="dialog" aria-controls="settingsDialog">Settings</button>
+          <button class="header-icon-button" type="button" id="headerLibrary" data-mode="library" aria-label="Library" title="Library">
+            <svg class="header-3d-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="booksBlue" x1="11" y1="9" x2="20" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#9edcec"/><stop offset="1" stop-color="#387894"/></linearGradient>
+                <linearGradient id="booksGold" x1="23" y1="8" x2="31" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe3a2"/><stop offset="1" stop-color="#b7823d"/></linearGradient>
+                <linearGradient id="booksTeal" x1="31" y1="13" x2="42" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#b5e3d1"/><stop offset="1" stop-color="#548f83"/></linearGradient>
+                <linearGradient id="shelfFront" x1="6" y1="35" x2="39" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#a2b9c6"/><stop offset="1" stop-color="#496573"/></linearGradient>
+              </defs>
+              <ellipse cx="25" cy="42" rx="19" ry="3" fill="#071b26" opacity=".18"/>
+              <path d="M5 34 37 31 44 35 12 39Z" fill="#d5e0e4"/>
+              <path d="M12 39 44 35V39L12 43Z" fill="url(#shelfFront)"/>
+              <path d="M5 34 12 39V43L5 38Z" fill="#425b6a"/>
+              <path d="M9 10 15 7 22 10 16 13Z" fill="#d8f1f7"/>
+              <path d="M9 10 16 13V36L9 33Z" fill="url(#booksBlue)"/>
+              <path d="M16 13 22 10V33L16 36Z" fill="#32657f"/>
+              <path d="m21 9 6-3 6 3-6 3Z" fill="#fff0c9"/>
+              <path d="m21 9 6 3v23l-6-3Z" fill="url(#booksGold)"/>
+              <path d="m27 12 6-3v23l-6 3Z" fill="#98692f"/>
+              <path d="m31 15 5-4 6 2-5 4Z" fill="#d9f4e8"/>
+              <path d="m31 15 6 2 4 17-6-2Z" fill="url(#booksTeal)"/>
+              <path d="m37 17 5-4 4 17-5 4Z" fill="#41786d"/>
+              <path d="m11 17 3 1m-3 3 3 1m9-7 2 1m10 5 2 .6" stroke="#fff" stroke-opacity=".65" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="header-icon-button" type="button" id="settingsButton" aria-label="Settings" title="Settings" aria-haspopup="dialog" aria-controls="settingsDialog">
+            <svg class="header-3d-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="gearFace" x1="12" y1="7" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#e0edf3"/><stop offset=".45" stop-color="#a5bdcc"/><stop offset="1" stop-color="#63859c"/></linearGradient>
+                <linearGradient id="gearDepth" x1="10" y1="20" x2="36" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#698ba0"/><stop offset="1" stop-color="#29495e"/></linearGradient>
+                <linearGradient id="gearHub" x1="20" y1="17" x2="28" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#29495e"/><stop offset="1" stop-color="#7fa5b7"/></linearGradient>
+                <path id="gearShape" d="m20 5 8 0 1.4 5.2 2.8 1.6 5.2-1.4 4 6.9-3.8 3.8v3.2l3.8 3.8-4 6.9-5.2-1.4-2.8 1.6L28 40h-8l-1.4-5.8-2.8-1.6-5.2 1.4-4-6.9 3.8-3.8v-3.2l-3.8-3.8 4-6.9 5.2 1.4 2.8-1.6Z"/>
+              </defs>
+              <ellipse cx="25" cy="43" rx="18" ry="3" fill="#071b26" opacity=".18"/>
+              <use href="#gearShape" transform="translate(0 3)" fill="url(#gearDepth)"/>
+              <use href="#gearShape" fill="url(#gearFace)" stroke="#f0f8fc" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round"/>
+              <circle cx="24" cy="22" r="9" fill="#e0edf3" fill-opacity=".7"/>
+              <circle cx="24" cy="23" r="7" fill="url(#gearHub)"/>
+              <path d="M18.5 22a5.5 5.5 0 0 1 11 0" stroke="#29495e" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="m21 7 5 .1" stroke="#fff" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
         </div>
       </header>
 
-      <nav class="mode-nav" aria-label="Practice modes">
-        <button type="button" data-mode="today">Today</button>
-        <button type="button" data-mode="read">Read</button>
-        <button type="button" data-mode="speak">Speak</button>
-        <button type="button" data-mode="home">Speech Vocabulary</button>
-        <button type="button" data-mode="library">Library</button>
-      </nav>
-
       <main>
-        <section class="screen is-active" id="todayScreen">
-          <div class="today-grid">
-            <div class="today-hero">
-              <span class="today-date" id="todayDate"></span>
-              <h1 id="todayTitle">A little Finnish,<br>every day.</h1>
-              <p>Read for meaning. Practise answering aloud. Build a collection of words you’ll use.</p>
-              <button class="primary-button" type="button" data-mode="read">Start reading</button>
+        <section class="screen" id="notFoundScreen"><div class="practice-heading"><h1>Page not found</h1><p>This link is unavailable. Choose another practice from Home.</p><button class="primary-button" type="button" data-mode="main">Home</button></div></section>
+        <section class="screen is-active" id="mainScreen" aria-labelledby="todayTitle">
+          <h1 class="sr-only" id="todayTitle">Home</h1>
+          <section class="practice-time-panel" aria-labelledby="practiceTimeTitle">
+            <div class="pt-header">
+              <div class="pt-title-group">
+                <svg class="pt-3d-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="ptClockDepth" x1="10" y1="14" x2="38" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#6c9bb4"/><stop offset="1" stop-color="#25485f"/></linearGradient>
+                    <linearGradient id="ptClockFace" x1="11" y1="6" x2="35" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e9f4f8"/><stop offset="1" stop-color="#afcedd"/></linearGradient>
+                    <linearGradient id="ptClockRim" x1="12" y1="7" x2="36" y2="37" gradientUnits="userSpaceOnUse"><stop stop-color="#4384b0"/><stop offset=".55" stop-color="#23618f"/><stop offset="1" stop-color="#123d65"/></linearGradient>
+                    <linearGradient id="ptClockShine" x1="12" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                  </defs>
+                  <ellipse cx="25" cy="43" rx="16" ry="2.8" fill="#071b26" opacity=".17"/>
+                  <circle cx="25.5" cy="24.5" r="16" fill="url(#ptClockDepth)"/>
+                  <circle cx="24" cy="22" r="16" fill="url(#ptClockFace)" stroke="#e9f7fd" stroke-width="1"/>
+                  <circle cx="24" cy="22" r="13.2" stroke="url(#ptClockRim)" stroke-width="2.4" stroke-opacity=".88"/>
+                  <path d="M12 15a14 14 0 0 1 21-4" fill="url(#ptClockShine)"/>
+                  <path d="M24 13.5V22l5.8 3.6" stroke="url(#ptClockRim)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="24" cy="22" r="2.2" fill="#123d65"/>
+                </svg>
+                <h2 id="practiceTimeTitle">Practice time</h2>
+              </div>
+              <div class="pt-goal-wrap">
+                <label class="pt-goal-label" for="practiceGoalSelect"><span>Daily goal</span><select id="practiceGoalSelect"></select></label>
+              </div>
             </div>
-            <aside class="streak-panel" aria-labelledby="streakTitle">
-              <h2 id="streakTitle">Practice streak</h2>
-              <p class="streak-number" id="streakNumber">0</p>
-              <p class="streak-caption" id="streakCaption"></p>
-              <div class="streak-week" id="streakWeek"></div>
-              <p class="streak-best" id="streakBest"></p>
-            </aside>
+            <form class="pt-custom-goal" id="practiceCustomGoal" hidden>
+              <label><span>Hours</span><input id="practiceGoalHours" type="number" min="0" max="12" step="1" inputmode="numeric" value="0"></label>
+              <label><span>Minutes</span><input id="practiceGoalMinutes" type="number" min="0" max="59" step="5" inputmode="numeric" value="30"></label>
+              <div class="pt-custom-actions">
+                <button class="primary-button" type="submit">Save</button>
+                <button class="quiet-button" type="button" id="practiceGoalCancel">Cancel</button>
+              </div>
+            </form>
+            <div class="pt-hero">
+              <div class="pt-ring-wrap" id="practiceTimeRing"></div>
+              <div class="pt-hero-stats">
+                <p class="pt-hero-kicker"><span id="todayDate"></span></p>
+                <p class="pt-hero-value"><strong id="practiceTimeToday"></strong> <span class="muted" id="practiceTimeGoalText"></span></p>
+                <p class="pt-hero-status" id="practiceTimeStatus"></p>
+                <p class="pt-hero-week"><span id="practiceTimeWeek"></span> · <span id="practiceTimeGoalDays"></span></p>
+                <p class="pt-hero-streak" id="practiceTimeStreak"></p>
+              </div>
+            </div>
+            <div class="pt-section">
+              <div class="pt-section-head"><h3>This week</h3><span class="pt-goal-chip" id="practiceTimeGoalChip"></span></div>
+              <div class="pt-week-chart" id="practiceTimeWeekChart" role="img" aria-label="Weekly practice chart"></div>
+            </div>
+          </section>
+          <div class="mode-grid home-practice-grid">
+            <button type="button" class="mode-tile" data-mode="today"><span class="tile-tag">Everyday Finnish</span><strong>Learning</strong><span>Reading, Quick Reply, and Speech Vocabulary.</span></button>
+            <button type="button" class="mode-tile" data-mode="yki"><span class="tile-tag">Three levels</span><strong>YKI Training</strong><span>Original YKI-style reading passages and comprehension questions.</span></button>
           </div>
+        </section>
+        <section class="screen" id="ykiScreen" aria-label="YKI reading training"></section>
+        <section class="screen" id="todayScreen" aria-labelledby="learningTitle">
+          <div class="practice-heading"><h1 id="learningTitle">Learning</h1></div>
           <div class="mode-grid">
             <button class="mode-tile" type="button" data-mode="read"><span class="tile-tag">A1–C1</span><strong>Reading</strong><span>Read a short Finnish text, or bring your own.</span></button>
             <button class="mode-tile" type="button" data-mode="speak"><span class="tile-tag">Timed practice</span><strong>Quick Reply</strong><span>See a question and answer it out loud.</span></button>
@@ -252,23 +327,94 @@
           <form method="dialog"><button class="quiet-button" type="submit" autofocus>Close</button></form>
         </div>
         <div class="settings-content">
-          <fieldset class="settings-group">
-            <legend>Language</legend>
-            <div class="settings-options">
-              <label><input type="radio" name="app-language" value="en" checked><span lang="en">English</span></label>
-              <label><input type="radio" name="app-language" value="my"><span lang="my">မြန်မာ</span></label>
+          <div class="settings-line" role="radiogroup" aria-labelledby="settingsLangLabel">
+            <span class="settings-label" id="settingsLangLabel">Language</span>
+            <div class="settings-options settings-inline">
+              <label class="settings-pill" title="English">
+                <input type="radio" name="app-language" value="en" checked aria-label="English">
+                <svg class="settings-3d-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <clipPath id="flagEnClip"><rect x="6" y="10" width="36" height="24" rx="5"/></clipPath>
+                    <linearGradient id="flagEnGloss" x1="10" y1="9" x2="36" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#071b26" stop-opacity=".22"/></linearGradient>
+                  </defs>
+                  <ellipse cx="24" cy="41" rx="17" ry="2.8" fill="#071b26" opacity=".18"/>
+                  <rect x="6" y="13" width="36" height="24" rx="5" fill="#172b54"/>
+                  <g clip-path="url(#flagEnClip)">
+                    <rect x="6" y="10" width="36" height="24" fill="#1f4690"/>
+                    <path d="M6 10 42 34M42 10 6 34" stroke="#f7fbff" stroke-width="5.2"/>
+                    <path d="M6 10 42 34M42 10 6 34" stroke="#d43542" stroke-width="2.2"/>
+                    <path d="M24 10v24M6 22h36" stroke="#f7fbff" stroke-width="7.2"/>
+                    <path d="M24 10v24M6 22h36" stroke="#d43542" stroke-width="4"/>
+                    <rect x="6" y="10" width="36" height="24" fill="url(#flagEnGloss)"/>
+                  </g>
+                  <rect x="6.5" y="10.5" width="35" height="23" rx="4.5" stroke="#f0f8fc" stroke-opacity=".55" stroke-width="1"/>
+                </svg>
+                <span lang="en">ENG</span>
+              </label>
+              <label class="settings-pill" title="မြန်မာ">
+                <input type="radio" name="app-language" value="my" aria-label="Myanmar">
+                <svg class="settings-3d-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <clipPath id="flagMmClip"><rect x="6" y="10" width="36" height="24" rx="5"/></clipPath>
+                    <linearGradient id="flagMmGloss" x1="10" y1="9" x2="36" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#071b26" stop-opacity=".22"/></linearGradient>
+                  </defs>
+                  <ellipse cx="24" cy="41" rx="17" ry="2.8" fill="#071b26" opacity=".18"/>
+                  <rect x="6" y="13" width="36" height="24" rx="5" fill="#7c202a"/>
+                  <g clip-path="url(#flagMmClip)">
+                    <rect x="6" y="10" width="36" height="8" fill="#f6c945"/>
+                    <rect x="6" y="18" width="36" height="8" fill="#3da35d"/>
+                    <rect x="6" y="26" width="36" height="8" fill="#d93b48"/>
+                    <path d="m24 13.6 2.15 6.45h6.75l-5.45 3.95 2.08 6.45L24 26.5l-5.53 3.95 2.08-6.45-5.45-3.95h6.75Z" fill="#ffffff"/>
+                    <rect x="6" y="10" width="36" height="24" fill="url(#flagMmGloss)"/>
+                  </g>
+                  <rect x="6.5" y="10.5" width="35" height="23" rx="4.5" stroke="#f0f8fc" stroke-opacity=".55" stroke-width="1"/>
+                </svg>
+                <span lang="en">MM</span>
+              </label>
             </div>
-          </fieldset>
-          <fieldset class="settings-group">
-            <legend>App theme</legend>
-            <div class="settings-options">
-              <label><input type="radio" name="app-theme" value="light" checked><span>Light mode</span></label>
-              <label><input type="radio" name="app-theme" value="dark"><span>Dark mode</span></label>
-              <label><input type="radio" name="app-theme" value="device"><span>Use device setting</span></label>
+          </div>
+          <div class="settings-line" role="radiogroup" aria-labelledby="settingsThemeLabel">
+            <span class="settings-label" id="settingsThemeLabel">App theme</span>
+            <div class="settings-options settings-inline">
+              <label class="settings-pill" title="Light mode">
+                <input type="radio" name="app-theme" value="light" checked aria-label="Light mode">
+                <svg class="settings-3d-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="sunFace" x1="14" y1="10" x2="34" y2="34" gradientUnits="userSpaceOnUse"><stop stop-color="#fff3b8"/><stop offset=".45" stop-color="#f6c750"/><stop offset="1" stop-color="#c97d1d"/></linearGradient>
+                    <linearGradient id="sunDepth" x1="14" y1="18" x2="34" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#c97d1d"/><stop offset="1" stop-color="#874c0c"/></linearGradient>
+                  </defs>
+                  <ellipse cx="24" cy="42" rx="15" ry="2.8" fill="#071b26" opacity=".18"/>
+                  <g stroke="#b8741b" stroke-width="3.4" stroke-linecap="round" transform="translate(0 2)">
+                    <path d="M24 5.5v4.5M24 34v4.5M5.5 22H10M38 22h4.5M10.9 8.9l3.2 3.2M33.9 31.9l3.2 3.2M37.1 8.9l-3.2 3.2M14.1 31.9l-3.2 3.2"/>
+                  </g>
+                  <g stroke="#f6c750" stroke-width="3.2" stroke-linecap="round">
+                    <path d="M24 5.5v4.5M24 34v4.5M5.5 22H10M38 22h4.5M10.9 8.9l3.2 3.2M33.9 31.9l3.2 3.2M37.1 8.9l-3.2 3.2M14.1 31.9l-3.2 3.2"/>
+                  </g>
+                  <circle cx="24" cy="24.5" r="10.5" fill="url(#sunDepth)"/>
+                  <circle cx="24" cy="22" r="10.5" fill="url(#sunFace)" stroke="#fff8dc" stroke-opacity=".75" stroke-width=".9"/>
+                  <path d="M18.5 18a7 7 0 0 1 9.2-2.2" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </label>
+              <label class="settings-pill" title="Dark mode">
+                <input type="radio" name="app-theme" value="dark" aria-label="Dark mode">
+                <svg class="settings-3d-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="moonFace" x1="12" y1="8" x2="36" y2="36" gradientUnits="userSpaceOnUse"><stop stop-color="#eaf4fa"/><stop offset=".45" stop-color="#a5bdcc"/><stop offset="1" stop-color="#53768f"/></linearGradient>
+                    <linearGradient id="moonDepth" x1="12" y1="18" x2="36" y2="41" gradientUnits="userSpaceOnUse"><stop stop-color="#5c7d94"/><stop offset="1" stop-color="#244054"/></linearGradient>
+                    <path id="moonShape" d="M29.8 8.5A14.8 14.8 0 1 0 38.5 31a11.8 11.8 0 0 1-14.6-15.4 11.8 11.8 0 0 1 5.9-7.1Z"/>
+                  </defs>
+                  <ellipse cx="24" cy="42" rx="15" ry="2.8" fill="#071b26" opacity=".18"/>
+                  <use href="#moonShape" transform="translate(0 2.6)" fill="url(#moonDepth)"/>
+                  <use href="#moonShape" fill="url(#moonFace)" stroke="#f0f8fc" stroke-opacity=".65" stroke-width=".9" stroke-linejoin="round"/>
+                  <path d="m35 11.5.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9Z" fill="#ffe3a2"/>
+                  <circle cx="38.5" cy="21" r="1.4" fill="#d8ecf7"/>
+                </svg>
+              </label>
             </div>
-          </fieldset>
+          </div>
           <div class="settings-links">
             <button class="quiet-button" type="button" id="accountButton" aria-haspopup="dialog" aria-controls="accountDialog">Account</button>
+            <button class="quiet-button" type="button" id="aiSettingsButton" aria-haspopup="dialog" aria-controls="aiDialog">API key</button>
             <button class="quiet-button" type="button" id="whyButton" aria-haspopup="dialog" aria-controls="notesDialog" data-i18n="whyButton" hidden>Why?</button>
           </div>
         </div>
@@ -280,6 +426,14 @@
           <form method="dialog"><button class="quiet-button" aria-label="Close" type="submit">Close</button></form>
         </div>
         <div class="account-content" id="accountContent"></div>
+      </dialog>
+
+      <dialog class="notes-dialog" id="aiDialog" aria-labelledby="aiDialogTitle">
+        <div class="dialog-header">
+          <h2 id="aiDialogTitle">AI meaning</h2>
+          <form method="dialog"><button class="quiet-button" aria-label="Close" type="submit">Close</button></form>
+        </div>
+        <div class="ai-dialog-content" id="aiDialogContent"></div>
       </dialog>
 
       <dialog class="notes-dialog" id="notesDialog" aria-labelledby="notesTitle">
@@ -305,7 +459,11 @@
     <script src="practice-content.js" defer></script>
     <script src="reading-catalogue.js" defer></script>
     <script src="practice-language.js" defer></script>
+    <script src="navigation.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="ai-meaning.js" defer></script>
+    <script src="practice-time.js" defer></script>
     <script src="practice.js" defer></script>
+    <script src="yki.js" defer></script>
   </body>
 </html>

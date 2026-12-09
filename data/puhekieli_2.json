@@ -6,7 +6,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မီလီမီတာ"
-    }
+    },
+    "example": "Se on vaan pari milliä liian pitkä."
   },
   {
     "puhekieli": "sentti",
@@ -15,7 +16,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "စင်တီမီတာ"
-    }
+    },
+    "example": "Pöytä on kymmenen senttiä liian leveä."
   },
   {
     "puhekieli": "kilo",
@@ -24,7 +26,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ကီလိုဂရမ်"
-    }
+    },
+    "example": "Osta kaupasta kilo perunoita."
   },
   {
     "puhekieli": "tonni",
@@ -33,7 +36,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": " တစ်ထောင်"
-    }
+    },
+    "example": "Uus pyörä maksoi melkein tonnin."
   },
   {
     "puhekieli": "mina",
@@ -42,7 +46,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မိနစ်"
-    }
+    },
+    "example": "Bussi tulee kolmen minan päästä."
   },
   {
     "puhekieli": "vartti",
@@ -51,7 +56,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "တစ်နာရီ၏ လေးပုံတစ်ပုံ"
-    }
+    },
+    "example": "Oon perillä noin vartin päästä."
   },
   {
     "puhekieli": "yhelt",
@@ -60,7 +66,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "တစ်နာရီမှာ"
-    }
+    },
+    "example": "Mä pääsen töistä yhelt."
   },
   {
     "puhekieli": "kahelt",
@@ -69,7 +76,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "နှစ်နာရီမှာ"
-    }
+    },
+    "example": "Nähdään kahvilassa kahelt."
   },
   {
     "puhekieli": "kolmelt",
@@ -78,7 +86,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "သုံးနာရီမှာ"
-    }
+    },
+    "example": "Mun juna lähtee kolmelt."
   },
   {
     "puhekieli": "neljält",
@@ -87,7 +96,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "လေးနာရီမှာ"
-    }
+    },
+    "example": "Tuu meille neljält, niin syödään yhdessä."
   },
   {
     "puhekieli": "viielt",
@@ -96,7 +106,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ငါးနာရီမှာ"
-    }
+    },
+    "example": "Kauppa menee kiinni viielt."
   },
   {
     "puhekieli": "kuuelt",
@@ -105,7 +116,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ခြောက်နာရီမှာ"
-    }
+    },
+    "example": "Aloitetaan treenit kuuelt."
   },
   {
     "puhekieli": "seiskalt",
@@ -114,7 +126,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ခုနစ်နာရီမှာ"
-    }
+    },
+    "example": "Herään yleensä arkena seiskalt."
   },
   {
     "puhekieli": "kasilt",
@@ -123,7 +136,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ရှစ်နာရီမှာ"
-    }
+    },
+    "example": "Koulu alkaa huomenna kasilt."
   },
   {
     "puhekieli": "ysilt",
@@ -132,7 +146,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ကိုးနာရီမှာ"
-    }
+    },
+    "example": "Leffa alkaa ysilt illalla."
   },
   {
     "puhekieli": "kybält",
@@ -141,7 +156,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဆယ်နာရီမှာ"
-    }
+    },
+    "example": "Mä meen nukkumaan kybält."
   },
   {
     "puhekieli": "kymppi",
@@ -150,7 +166,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ယူရို တစ်ဆယ်"
-    }
+    },
+    "example": "Tää lounas maksaa vaan kympin."
   },
   {
     "puhekieli": "satanen",
@@ -159,7 +176,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ယူရို တစ်ရာ"
-    }
+    },
+    "example": "Lippu maksoi melkein satasen."
   },
   {
     "puhekieli": "käppäillä",
@@ -168,7 +186,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "လမ်းလျှောက်ရန် / အေးအေးဆေးဆေး လမ်းလျှောက်ရန်"
-    }
+    },
+    "example": "Käppäiltiin illalla rauhassa keskustassa."
   },
   {
     "puhekieli": "motari",
@@ -177,7 +196,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အမြန်လမ်း"
-    }
+    },
+    "example": "Motarilla oli tänään paljon liikennettä."
   },
   {
     "puhekieli": "lähiö",
@@ -186,7 +206,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မြို့ပြင်ရပ်ကွက်"
-    }
+    },
+    "example": "Mä asun rauhallisessa lähiössä."
   },
   {
     "puhekieli": "enkku",
@@ -195,7 +216,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အင်္ဂလိပ်ဘာသာ"
-    }
+    },
+    "example": "Mä puhun suomea ja enkkua."
   },
   {
     "puhekieli": "matikka",
@@ -204,7 +226,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "သင်္ချာ"
-    }
+    },
+    "example": "Matikka on välillä vähän vaikeaa."
   },
   {
     "puhekieli": "hissa",
@@ -213,7 +236,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "သမိုင်း"
-    }
+    },
+    "example": "Meillä on huomenna hissan koe."
   },
   {
     "puhekieli": "bilsa",
@@ -222,7 +246,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဇီဝဗေဒ"
-    }
+    },
+    "example": "Bilsa oli mun lempiaine koulussa."
   },
   {
     "puhekieli": "kemma",
@@ -231,7 +256,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဓာတုဗေဒ"
-    }
+    },
+    "example": "Tänään meillä on kemman tunti."
   },
   {
     "puhekieli": "köksä",
@@ -240,7 +266,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အိမ်တွင်းစီးပွားရေး / အိမ်မှုသင်ခန်းစာ"
-    }
+    },
+    "example": "Tehtiin köksässä pannukakkua."
   },
   {
     "puhekieli": "filsa",
@@ -249,7 +276,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဒဿနိကဗေဒ"
-    }
+    },
+    "example": "Filsan tunnilla keskusteltiin elämästä."
   },
   {
     "puhekieli": "mantsa",
@@ -258,7 +286,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ပထဝီဝင်"
-    }
+    },
+    "example": "Mantsassa opetellaan Euroopan maita."
   },
   {
     "puhekieli": "äikkä",
@@ -267,7 +296,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မိခင်ဘာသာ / Finnish ဘာသာအတန်း"
-    }
+    },
+    "example": "Meillä on aamulla kaks tuntia äikkää."
   },
   {
     "puhekieli": "liikka",
@@ -276,7 +306,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ကိုယ်ကာယပညာ"
-    }
+    },
+    "example": "Pelattiin liikassa koripalloa."
   },
   {
     "puhekieli": "maikka",
@@ -285,7 +316,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဆရာ / ဆရာမ"
-    }
+    },
+    "example": "Meidän uusi maikka on tosi kiva."
   },
   {
     "puhekieli": "ope",
@@ -294,7 +326,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဆရာ / ဆရာမ"
-    }
+    },
+    "example": "Kysy opelta, jos et ymmärrä."
   },
   {
     "puhekieli": "reksi",
@@ -303,7 +336,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ကျောင်းအုပ်"
-    }
+    },
+    "example": "Reksi piti puheen koulun juhlassa."
   },
   {
     "puhekieli": "lukkari",
@@ -312,7 +346,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အချိန်ဇယား"
-    }
+    },
+    "example": "Mulla on tässä jaksossa helppo lukkari."
   },
   {
     "puhekieli": "välkkä",
@@ -321,7 +356,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "နားချိန်"
-    }
+    },
+    "example": "Välkällä mennään pihalle juttelemaan."
   },
   {
     "puhekieli": "hypäri",
@@ -330,7 +366,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အလွတ်ချိန်"
-    }
+    },
+    "example": "Mulla on yks hypäri ennen lounasta."
   },
   {
     "puhekieli": "ruokis",
@@ -339,7 +376,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "နေ့လယ်စာနားချိန်"
-    }
+    },
+    "example": "Nähdään ruokalassa ruokiksella!"
   },
   {
     "puhekieli": "jenkkifutis",
@@ -348,7 +386,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အမေရိကန်ဘောလုံး"
-    }
+    },
+    "example": "Hän pelaa jenkkifutista viikonloppuisin."
   },
   {
     "puhekieli": "kiekko",
@@ -357,7 +396,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ရေခဲဟော်ကီ"
-    }
+    },
+    "example": "Katotaan illalla yhdessä kiekkoa."
   },
   {
     "puhekieli": "säbä",
@@ -366,7 +406,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "floor hockey အားကစား"
-    }
+    },
+    "example": "Mä käyn pelaamassa säbää tiistaisin."
   },
   {
     "puhekieli": "sulkis",
@@ -375,7 +416,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ကြက်တောင်ရိုက်"
-    }
+    },
+    "example": "Mennäänkö pelaamaan sulkista hallille?"
   },
   {
     "puhekieli": "treenata",
@@ -384,7 +426,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "လေ့ကျင့်ရန် / အားကစားလုပ်ရန်"
-    }
+    },
+    "example": "Mä treenaan kolme kertaa viikossa."
   },
   {
     "puhekieli": "käydä salilla",
@@ -393,7 +436,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "gym သို့ သွားရန်"
-    }
+    },
+    "example": "Mä tykkään käydä salilla aamuisin."
   },
   {
     "puhekieli": "käydä lenkillä",
@@ -402,7 +446,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အပြေးလေ့ကျင့်ရန်"
-    }
+    },
+    "example": "Mennään käymään lenkillä töiden jälkeen."
   },
   {
     "puhekieli": "ihastus",
@@ -411,7 +456,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "crush / စိတ်ဝင်စားနေသူ"
-    }
+    },
+    "example": "Mulla on uus ihastus samalla kurssilla."
   },
   {
     "puhekieli": "treffit",
@@ -420,7 +466,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ချိန်းတွေ့ခြင်း"
-    }
+    },
+    "example": "Mulla on perjantaina ekat treffit."
   },
   {
     "puhekieli": "tuttu",
@@ -429,7 +476,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အသိအကျွမ်း"
-    }
+    },
+    "example": "Törmäsin kaupassa yhteen vanhaan tuttuun."
   },
   {
     "puhekieli": "kaveri",
@@ -438,7 +486,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "သူငယ်ချင်း"
-    }
+    },
+    "example": "Mun kaveri tulee tänään kylään."
   },
   {
     "puhekieli": "kamu",
@@ -447,7 +496,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "သူငယ်ချင်း"
-    }
+    },
+    "example": "Moi kamu, miten sulla menee?"
   },
   {
     "puhekieli": "olla messissä",
@@ -456,7 +506,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အတူပါရန် / ပါဝင်ရန်"
-    }
+    },
+    "example": "Totta kai mä haluan olla messissä!"
   },
   {
     "puhekieli": "tulla messiin",
@@ -465,7 +516,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အတူလိုက်လာရန်"
-    }
+    },
+    "example": "Voitko tulla messiin kauppaan?"
   },
   {
     "puhekieli": "ottaa messiin",
@@ -474,7 +526,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အတူယူလာရန်"
-    }
+    },
+    "example": "Ota sateenvarjo messiin, ulkona sataa."
   },
   {
     "puhekieli": "piipahtaa",
@@ -483,7 +536,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ခဏဝင်သွားရန် / ခဏဝင်လည်ရန်"
-    }
+    },
+    "example": "Mä voin piipahtaa teillä kahvilla illalla."
   },
   {
     "puhekieli": "kimppakämppä",
@@ -492,7 +546,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မျှဝေငှားနေသော တိုက်ခန်း"
-    }
+    },
+    "example": "Opiskelijat asuvat usein kimppakämpässä."
   },
   {
     "puhekieli": "solu",
@@ -501,7 +556,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ကျောင်းသားများ မျှဝေငှားနေသော အခန်း"
-    }
+    },
+    "example": "Mun eka koti Helsingissä oli solu."
   },
   {
     "puhekieli": "vessa",
@@ -510,7 +566,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အိမ်သာ"
-    }
+    },
+    "example": "Oon pahoillani, vessa on nyt varattu."
   },
   {
     "puhekieli": "partsi",
@@ -519,7 +576,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "လသာဆောင်"
-    }
+    },
+    "example": "Kesällä on ihana juoda kahvia partsilla."
   },
   {
     "puhekieli": "porukat",
@@ -528,7 +586,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မိဘများ"
-    }
+    },
+    "example": "Mä meen viikonloppuna käymään porukoilla."
   },
   {
     "puhekieli": "rillit",
@@ -537,7 +596,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မျက်မှန်"
-    }
+    },
+    "example": "Mä en nää lukea ilman rillejä."
   },
   {
     "puhekieli": "luuri",
@@ -546,7 +606,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဖုန်း"
-    }
+    },
+    "example": "Vastaa luuriin, kun mä soitan!"
   },
   {
     "puhekieli": "känny",
@@ -555,7 +616,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မိုဘိုင်းဖုန်း"
-    }
+    },
+    "example": "Mun känny jäi vahingossa kotiin."
   },
   {
     "puhekieli": "kone",
@@ -564,7 +626,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ကွန်ပျူတာ"
-    }
+    },
+    "example": "Mä teen töitä koneella koko päivän."
   },
   {
     "puhekieli": "netti",
@@ -573,7 +636,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အင်တာနက်"
-    }
+    },
+    "example": "Netti ei toimi täällä junassa kunnolla."
   },
   {
     "puhekieli": "olla duunissa",
@@ -582,7 +646,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "တစ်နေရာတွင် အလုပ်လုပ်ရန်"
-    }
+    },
+    "example": "Mä oon duunissa keskustan kahvilassa."
   },
   {
     "puhekieli": "duunikaveri",
@@ -591,7 +656,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "လုပ်ဖော်ကိုင်ဖက်"
-    }
+    },
+    "example": "Käytiin duunikaverin kanssa lounaalla."
   },
   {
     "puhekieli": "toimari",
@@ -600,7 +666,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အမှုဆောင်အရာရှိချုပ်"
-    }
+    },
+    "example": "Firman toimari piti tänään kokouksen."
   },
   {
     "puhekieli": "duunata",
@@ -609,7 +676,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "လုပ်ရန် / ဘာလုပ်နေသည်"
-    }
+    },
+    "example": "Mitä sä duunaat tänään illalla?"
   },
   {
     "puhekieli": "proggis",
@@ -618,7 +686,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ပရောဂျက်"
-    }
+    },
+    "example": "Meillä on töissä menossa iso proggis."
   },
   {
     "puhekieli": "dedis",
@@ -627,7 +696,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "deadline/ နောက်ဆုံးသတ်မှတ်ချိန်"
-    }
+    },
+    "example": "Tän raportin dedis on jo huomenna."
   },
   {
     "puhekieli": "vetää",
@@ -636,7 +706,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "စားရန် / သောက်ရန် / ဖျော်ဖြေရန်"
-    }
+    },
+    "example": "Mennään vetämään pizzat treenien jälkeen."
   },
   {
     "puhekieli": "vetästä",
@@ -645,7 +716,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မြန်မြန်စားရန် / မြန်မြန်သောက်ရန်"
-    }
+    },
+    "example": "Vetästään nopeat kahvit ennen tuntia."
   },
   {
     "puhekieli": "meno",
@@ -654,7 +726,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ပွဲအခြေအနေ / အငွေ့အသက်"
-    }
+    },
+    "example": "Keikalla oli eilen ihan huikea meno!"
   },
   {
     "puhekieli": "keikka",
@@ -663,7 +736,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဂီတဖျော်ဖြေပွဲ"
-    }
+    },
+    "example": "Ostin liput mun lempibändin keikalle."
   },
   {
     "puhekieli": "kalja",
@@ -672,7 +746,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဘီယာ"
-    }
+    },
+    "example": "Otatko yhden kylmän kaljan?"
   },
   {
     "puhekieli": "tuli",
@@ -681,7 +756,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "မီးခြစ် / မီး"
-    }
+    },
+    "example": "Onko sulla tulta tähän kynttilään?"
   },
   {
     "puhekieli": "sammua",
@@ -690,7 +766,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "အရက်မူးပြီး သတိလစ်ရန်"
-    }
+    },
+    "example": "Hän joi liikaa ja sammui sohvalle."
   },
   {
     "puhekieli": "semi",
@@ -699,7 +776,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "semi hyvä = တော်တော်လေး ကောင်းတယ်; semi vaikea = နည်းနည်း ခက်တယ် / အတော်အတန် ခက်တယ်"
-    }
+    },
+    "example": "Tää koe oli itse asiassa semi helppo."
   },
   {
     "puhekieli": "jees",
@@ -708,7 +786,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ကောင်းတယ် / အဆင်ပြေတယ်"
-    }
+    },
+    "example": "Se sopii mulle tosi jees!"
   },
   {
     "puhekieli": "heittää läppää",
@@ -717,7 +796,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ဟာသပြောရန်"
-    }
+    },
+    "example": "Istuttiin kahvilassa ja heitettiin läppää."
   },
   {
     "puhekieli": "liftata",
@@ -726,7 +806,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ကားတားစီးရန်"
-    }
+    },
+    "example": "Ennen vanhaan oli tavallista liftata."
   },
   {
     "puhekieli": "kelata",
@@ -735,7 +816,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "စဉ်းစားရန်"
-    }
+    },
+    "example": "Kelaa, miten nopeasti tää vuosi meni!"
   },
   {
     "puhekieli": "tajuta",
@@ -744,7 +826,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "နားလည်ရန်"
-    }
+    },
+    "example": "Mä en nyt ihan tajunnut tätä ohjetta."
   },
   {
     "puhekieli": "tapittaa",
@@ -753,7 +836,8 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "စိုက်ကြည့်ရန်"
-    }
+    },
+    "example": "Mikä tuolla on, kun kaikki tapittaa sinne?"
   },
   {
     "puhekieli": "heittää",
@@ -762,6 +846,7 @@
     "category": "general_puhekieli_2",
     "definitions": {
       "my": "ချေးပေးရန် / ကမ်းလှမ်းရန် / ခန့်မှန်းရန်"
-    }
+    },
+    "example": "Voitko heittää mulle kympin lainaan?"
   }
 ]

@@ -1,25 +1,66 @@
 (() => {
   const $ = (selector) => document.querySelector(selector);
-  const read = $("#readScreen");
+  let read = $("#readScreen");
   const speak = $("#speakScreen");
   const library = $("#libraryScreen");
   const settingsDialog = $("#settingsDialog");
   const themeInputs = settingsDialog.querySelectorAll('[name="app-theme"]');
   const levels = ["A1", "A2", "B1", "B2", "C1"];
-  const readingLevels = {
-    A1: ["Start here", "New to Finnish? Start here. Read very short sentences with everyday words."],
-    A2: ["Everyday basics", "Read short messages, instructions, and stories about daily life."],
-    B1: ["Familiar topics", "Follow the main point of a story or explanation on a familiar topic."],
-    B2: ["Ideas and viewpoints", "Follow more detailed explanations and compare different viewpoints."],
-    C1: ["Advanced reading", "Read demanding texts and work out what the writer implies."]
-  };
+  const readingLevelInfo = [
+    {
+      level: "A1",
+      slug: "a1",
+      tag: "CEFR A1 · YKI 1",
+      name: "Start here",
+      summary: "Very short sentences with everyday words.",
+      guideTitle: "A1 · Start here (YKI 1)",
+      guideBody: "Beginner level for first steps in Finnish — short greetings, signs, schedules, and simple everyday sentences. Corresponds to YKI 1 (below standard IELTS entry bands, roughly IELTS 2.5)."
+    },
+    {
+      level: "A2",
+      slug: "a2",
+      tag: "CEFR A2 · YKI 2",
+      name: "Everyday basics",
+      summary: "Short messages, instructions, and daily-life stories.",
+      guideTitle: "A2 · Everyday basics (YKI 2)",
+      guideBody: "Elementary level for routine daily situations — short messages, notices, and practical instructions. Corresponds to YKI 2 (roughly comparable to IELTS 3.0–3.5)."
+    },
+    {
+      level: "B1",
+      slug: "b1",
+      tag: "CEFR B1 · YKI 3",
+      name: "Familiar topics",
+      summary: "Main points of stories and explanations on familiar topics.",
+      guideTitle: "B1 · Familiar topics (YKI 3)",
+      guideBody: "Intermediate level for independent everyday reading at work, study, and daily life. Corresponds to YKI 3, the standard level required for Finnish citizenship (roughly comparable to IELTS 4.0–5.0)."
+    },
+    {
+      level: "B2",
+      slug: "b2",
+      tag: "CEFR B2 · YKI 4",
+      name: "Ideas and viewpoints",
+      summary: "Detailed explanations and different viewpoints.",
+      guideTitle: "B2 · Ideas and viewpoints (YKI 4)",
+      guideBody: "Upper-intermediate level for nuanced articles, workplace texts, and comparing viewpoints. Corresponds to YKI 4 (roughly comparable to IELTS 5.5–6.5)."
+    },
+    {
+      level: "C1",
+      slug: "c1",
+      tag: "CEFR C1 · YKI 5",
+      name: "Advanced reading",
+      summary: "Demanding texts and implied meaning.",
+      guideTitle: "C1 · Advanced reading (YKI 5)",
+      guideBody: "Advanced level for demanding essays, subtle tone, and working out what the writer implies. Corresponds to YKI 5 (roughly comparable to IELTS 7.0–8.0)."
+    }
+  ];
+  const readingLevelByName = Object.fromEntries(readingLevelInfo.map((info) => [info.level, info]));
   const readingWords = new Intl.Segmenter("fi", { granularity: "word" });
   const readingSettings = { size: 21, spacing: 1.75, font: "serif", appearance: "light" };
   const darkDevice = matchMedia("(prefers-color-scheme: dark)");
   const thresholds = { vocabulary: 10, speaking: 5 };
   const levelOptions = levels.map((level) => `<option>${level}</option>`).join("");
   const localDate = () => new Date();
-  let readLevel = "A1";
+  let readLevel = null;
   let speakLevel = "A1";
   let previewSeconds = "3";
   let reading = null;
@@ -27,15 +68,21 @@
   let clock;
   let drillClock;
   let vocabulary = new Map();
+  const passageWords = new Map();
+  const passageMeanings = new Map();
+  const passageLoads = new Map();
+  const isYkiPassageId = (id) => /^(perustaso|keskitaso|ylin-taso)-\d+$/.test(String(id || ""));
+  const isReadingPassageId = (id) => Boolean(id) && readingPassages.some((entry) => entry.id === id);
   let resumeFromLibrary = false;
   let libraryView = "saved";
+  let libraryReturnPath = null;
   let libraryPractice = null;
   const undoTimers = new Map();
   const translatedNodes = new WeakMap();
   const wordKey = (word) => word.normalize("NFC").toLocaleLowerCase("fi");
 
   function copy(key, values = {}) {
-    const text = state.language === "my" && Object.hasOwn(practiceMyanmar, key) ? practiceMyanmar[key] : key;
+    const text = window.realFinnishI18n ? window.realFinnishI18n.translate(state.language, key) : key;
     return text.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
   }
 
@@ -59,18 +106,21 @@
   }
 
   function localizeMarkup(root) {
+    if (!root) return;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let node = walker.currentNode; node; node = walker.nextNode()) {
       if (node.nodeType === Node.TEXT_NODE) {
+        if (translatedNodes.get(node)?.has("textContent")) continue;
         const original = node.textContent;
         const key = original.trim();
-        if (Object.hasOwn(practiceMyanmar, key) && !node.parentElement.closest("[data-i18n]")) {
+        if (key && !node.parentElement?.closest('[data-i18n], [lang="fi"], script, style')) {
           bindCopy(node, () => original.replace(key, () => copy(key)));
         }
       } else {
         for (const attribute of ["aria-label", "title", "placeholder"]) {
+          if (translatedNodes.get(node)?.has(attribute)) continue;
           const key = node.getAttribute(attribute);
-          if (key && Object.hasOwn(practiceMyanmar, key) && !node.hasAttribute("data-i18n-" + attribute)) {
+          if (key && !node.hasAttribute("data-i18n-" + attribute)) {
             setCopy(node, key, undefined, attribute);
           }
         }
@@ -84,12 +134,19 @@
   }
 
   function refreshLanguage() {
+    localizeMarkup(document.querySelector(".app-shell"));
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     for (let node = walker.currentNode; node; node = walker.nextNode()) {
       translatedNodes.get(node)?.forEach((update) => update());
     }
     renderToday();
     updateScreenTitle(getActiveScreenName());
+    if (reading?.passage?.id && isReadingPassageId(reading.passage.id)) {
+      loadPassageGlossary(reading.passage.id, state.language);
+    }
+    if (getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
+      renderLibrary($("#librarySearch")?.value);
+    }
   }
 
   function number(value) {
@@ -112,6 +169,32 @@
     node.type = "button";
     node.addEventListener("click", action);
     return node;
+  }
+
+  let trashIconSeq = 0;
+  function trashButton(labelKey, onClick) {
+    const id = ++trashIconSeq;
+    const control = element("button", undefined, "trash-icon-button");
+    control.type = "button";
+    bindCopy(control, () => copy(labelKey), "aria-label");
+    bindCopy(control, () => copy(labelKey), "title");
+    control.innerHTML = `<svg class="action-3d-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="trBody${id}" x1="12" y1="14" x2="36" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#e0edf3"/><stop offset=".48" stop-color="#a5bdcc"/><stop offset="1" stop-color="#63859c"/></linearGradient>
+        <linearGradient id="trDepth${id}" x1="12" y1="22" x2="36" y2="43" gradientUnits="userSpaceOnUse"><stop stop-color="#698ba0"/><stop offset="1" stop-color="#29495e"/></linearGradient>
+        <linearGradient id="trLid${id}" x1="11" y1="8" x2="37" y2="17" gradientUnits="userSpaceOnUse"><stop stop-color="#f2b0ab"/><stop offset=".5" stop-color="#d46868"/><stop offset="1" stop-color="#9e3b40"/></linearGradient>
+      </defs>
+      <ellipse cx="24" cy="43" rx="14" ry="2.6" fill="#071b26" opacity=".18"/>
+      <path d="M13 18h22l-2 20a3.2 3.2 0 0 1-3.2 2.9H18.2A3.2 3.2 0 0 1 15 38Z" transform="translate(0 2.4)" fill="url(#trDepth${id})"/>
+      <path d="M13 17h22l-2 20a3.2 3.2 0 0 1-3.2 2.9H18.2A3.2 3.2 0 0 1 15 37Z" fill="url(#trBody${id})" stroke="#f0f8fc" stroke-opacity=".6" stroke-width=".9" stroke-linejoin="round"/>
+      <path d="M19.5 22v12M24 22v12M28.5 22v12" stroke="#36576c" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+      <path d="M19 11.5a2.5 2.5 0 0 1 2.5-2.5h5a2.5 2.5 0 0 1 2.5 2.5V13h-10Z" fill="#9e3b40"/>
+      <rect x="10" y="13.5" width="28" height="4.8" rx="2.4" fill="#822d32"/>
+      <rect x="10" y="11.5" width="28" height="4.8" rx="2.4" fill="url(#trLid${id})" stroke="#ffe5e3" stroke-opacity=".6" stroke-width=".8"/>
+      <path d="M14 13.1h8" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.3" stroke-linecap="round"/>
+    </svg>`;
+    control.addEventListener("click", onClick);
+    return control;
   }
 
   function localDay(date) {
@@ -144,6 +227,7 @@
   function renderToday() {
     const days = new Set(practiceStore.entries("session:").map(([, session]) => session).filter((session) => session.qualified).map((session) => session.day));
     const today = localDay(localDate());
+    renderPracticeTime(today);
     const todayComplete = days.has(today);
     let latest = todayComplete ? today : addDays(today, -1);
     let current = 0;
@@ -159,63 +243,232 @@
       best = Math.max(best, run);
       last = day;
     });
-    $("#todayDate").textContent = new Intl.DateTimeFormat(state.language, { weekday: "long", month: "long", day: "numeric" }).format(localDate());
-    $("#streakNumber").textContent = number(current);
-    setCopy($("#streakCaption"), todayComplete ? "Today’s practice is complete." : "Complete a practice goal today.");
-    setCopy($("#streakBest"), best === 1 ? "Best streak · {count} day" : "Best streak · {count} days", { count: number(best) });
-    const week = $("#streakWeek");
-    week.replaceChildren();
-    for (let offset = -6; offset <= 0; offset++) {
-      const day = addDays(today, offset);
-      const date = new Date(day + "T12:00:00Z");
-      const name = new Intl.DateTimeFormat(state.language, { weekday: "long", timeZone: "UTC" }).format(date);
-      const narrow = new Intl.DateTimeFormat(state.language, { weekday: "narrow", timeZone: "UTC" }).format(date);
-      const mark = element("span", narrow, days.has(day) ? "week-mark completed" : "week-mark");
-      mark.setAttribute("aria-label", `${name}: ${copy(days.has(day) ? "practised" : "no completed practice")}`);
-      if (day === today) mark.classList.add("current-day");
-      week.append(mark);
+    if ($("#todayDate")) {
+      $("#todayDate").textContent = new Intl.DateTimeFormat(state.language, { weekday: "long", month: "long", day: "numeric" }).format(localDate());
+    }
+    if ($("#practiceTimeStreak")) {
+      const streakText = copy(current === 1 ? "Streak · {count} day" : "Streak · {count} days", { count: number(current) });
+      const bestText = best > 0 ? " · " + copy(best === 1 ? "Best streak · {count} day" : "Best streak · {count} days", { count: number(best) }) : "";
+      $("#practiceTimeStreak").textContent = streakText + bestText;
     }
   }
 
-  function renderReadList() {
+  const PRACTICE_GOAL_PRESETS = [15, 30, 45, 60, 90, 120, 180];
+  let practiceGoalBound = false;
+
+  function formatPracticeDuration(ms, compact = false) {
+    const minutes = Math.floor(ms / 60_000);
+    if (ms > 0 && minutes === 0) return copy("<1 min");
+    if (minutes < 60) {
+      return compact
+        ? copy("{minutes}m", { minutes: number(minutes) })
+        : copy("{minutes} min", { minutes: number(minutes) });
+    }
+    const hours = Math.floor(minutes / 60);
+    const rem = minutes % 60;
+    if (rem === 0) {
+      return compact
+        ? copy("{hours}h", { hours: number(hours) })
+        : copy("{hours} hr", { hours: number(hours) });
+    }
+    return compact
+      ? copy("{hours}h {minutes}m", { hours: number(hours), minutes: number(rem) })
+      : copy("{hours} hr {minutes} min", { hours: number(hours), minutes: number(rem) });
+  }
+
+  function bindPracticeGoalControls() {
+    if (practiceGoalBound) return;
+    practiceGoalBound = true;
+    const goalSelect = $("#practiceGoalSelect");
+    const customForm = $("#practiceCustomGoal");
+    const hoursInput = $("#practiceGoalHours");
+    const minutesInput = $("#practiceGoalMinutes");
+    const cancelBtn = $("#practiceGoalCancel");
+    if (!goalSelect || !customForm) return;
+
+    goalSelect.addEventListener("change", () => {
+      if (goalSelect.value === "custom") {
+        const current = practiceTime.getDailyGoalMinutes();
+        hoursInput.value = String(Math.floor(current / 60));
+        minutesInput.value = String(current % 60);
+        customForm.hidden = false;
+        hoursInput.focus();
+        return;
+      }
+      customForm.hidden = true;
+      practiceTime.setDailyGoalMinutes(Number(goalSelect.value));
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      customForm.hidden = true;
+      renderPracticeTime(localDay(localDate()));
+    });
+
+    customForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const hrs = Math.max(0, Math.min(12, Number.parseInt(hoursInput.value || "0", 10) || 0));
+      const mins = Math.max(0, Math.min(59, Number.parseInt(minutesInput.value || "0", 10) || 0));
+      const total = hrs * 60 + mins;
+      customForm.hidden = true;
+      practiceTime.setDailyGoalMinutes(total > 0 ? total : 5);
+    });
+  }
+
+  function renderPracticeTime(today) {
+    bindPracticeGoalControls();
+    const weekday = new Date(today + "T12:00:00Z").getUTCDay();
+    const monday = addDays(today, -((weekday + 6) % 7));
+    const usage = practiceTime.summary(today, monday);
+    const goalMin = practiceTime.getDailyGoalMinutes();
+    const goalMs = goalMin * 60_000;
+
+    // Populate daily goal presets without disturbing an open custom form.
+    const goalSelect = $("#practiceGoalSelect");
+    const customForm = $("#practiceCustomGoal");
+    const optionValues = PRACTICE_GOAL_PRESETS.includes(goalMin)
+      ? PRACTICE_GOAL_PRESETS
+      : [...PRACTICE_GOAL_PRESETS, goalMin].sort((a, b) => a - b);
+    goalSelect.replaceChildren(
+      ...optionValues.map((mins) => {
+        const opt = element("option", formatPracticeDuration(mins * 60_000));
+        opt.value = String(mins);
+        return opt;
+      }),
+      (() => {
+        const customOpt = element("option", copy("Custom…"));
+        customOpt.value = "custom";
+        return customOpt;
+      })()
+    );
+    goalSelect.value = customForm && !customForm.hidden ? "custom" : String(goalMin);
+
+    // 3D SVG progress ring
+    const ratio = goalMs > 0 ? Math.min(1, usage.todayMs / goalMs) : 0;
+    const visualRatio = usage.todayMs > 0 ? Math.max(0.03, ratio) : 0;
+    const pct = goalMs > 0 ? Math.round(Math.min(999, (usage.todayMs / goalMs) * 100)) : 0;
+    const done = usage.todayMs >= goalMs;
+    const radius = 44;
+    const circumference = 2 * Math.PI * radius;
+    const dashOffset = circumference * (1 - visualRatio);
+    const ringWrap = $("#practiceTimeRing");
+    ringWrap.innerHTML = `<svg class="pt-ring" viewBox="0 0 120 120" fill="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ptRingTrack" x1="18" y1="14" x2="100" y2="104" gradientUnits="userSpaceOnUse"><stop stop-color="#f8fcfe"/><stop offset="1" stop-color="#cfe0ea"/></linearGradient>
+        <linearGradient id="ptRingBlue" x1="18" y1="14" x2="98" y2="102" gradientUnits="userSpaceOnUse"><stop stop-color="#6eb2d9"/><stop offset=".5" stop-color="#23618f"/><stop offset="1" stop-color="#123d65"/></linearGradient>
+        <linearGradient id="ptRingDone" x1="18" y1="14" x2="98" y2="102" gradientUnits="userSpaceOnUse"><stop stop-color="#8de0b8"/><stop offset=".5" stop-color="#2b9468"/><stop offset="1" stop-color="#196144"/></linearGradient>
+      </defs>
+      <ellipse cx="60" cy="113" rx="34" ry="4" fill="#071b26" opacity=".15"/>
+      <circle cx="60" cy="60" r="44" class="pt-ring-track" stroke-width="12"/>
+      ${visualRatio > 0 ? `<circle cx="60" cy="60" r="44" stroke="url(#${done ? "ptRingDone" : "ptRingBlue"})" stroke-width="12" stroke-linecap="round" stroke-dasharray="${circumference.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}" transform="rotate(-90 60 60)"/>` : ""}
+      <text x="60" y="57" text-anchor="middle" class="pt-ring-pct">${number(pct)}%</text>
+      <text x="60" y="75" text-anchor="middle" class="pt-ring-sub">${done ? "✓" : formatPracticeDuration(usage.todayMs, true)}</text>
+    </svg>`;
+
+    // Hero stats
+    $("#practiceTimeToday").textContent = formatPracticeDuration(usage.todayMs);
+    $("#practiceTimeGoalText").textContent = copy("of {goal}", { goal: formatPracticeDuration(goalMs) });
+    const statusEl = $("#practiceTimeStatus");
+    statusEl.classList.toggle("is-done", done);
+    statusEl.textContent = done
+      ? copy("Daily goal complete!")
+      : copy("{time} left today", { time: formatPracticeDuration(Math.max(60_000, goalMs - usage.todayMs)) });
+
+    const daysHit = usage.days.filter((day) => day.totalMs >= goalMs).length;
+    $("#practiceTimeWeek").textContent = copy("This week · {time}", { time: formatPracticeDuration(usage.weekMs) });
+    $("#practiceTimeGoalDays").textContent = copy("{done} / 7 days on goal", { done: number(daysHit) });
+    $("#practiceTimeGoalChip").textContent = copy("Goal · {goal}", { goal: formatPracticeDuration(goalMs, true) });
+
+    // 7-day graphical bar chart
+    const maxMs = Math.max(goalMs * 1.15, ...usage.days.map((day) => day.totalMs));
+    const goalLinePct = Math.min(92, Math.max(12, (goalMs / maxMs) * 100));
+    const chart = $("#practiceTimeWeekChart");
+    const barsWrap = element("div", undefined, "pt-bars");
+    const goalLine = element("div", undefined, "pt-goal-line");
+    goalLine.style.bottom = `calc(1.4rem + ${(goalLinePct * 0.86).toFixed(1)}px)`;
+
+    const dayFmt = new Intl.DateTimeFormat(state.language, { weekday: "short", timeZone: "UTC" });
+    const fullDayFmt = new Intl.DateTimeFormat(state.language, { weekday: "long", timeZone: "UTC" });
+
+    for (const entry of usage.days) {
+      const date = new Date(entry.day + "T12:00:00Z");
+      const col = element("div", undefined, "pt-bar-col");
+      if (entry.day === today) col.classList.add("is-today");
+      const isGoal = entry.totalMs >= goalMs;
+      if (isGoal) col.classList.add("is-goal");
+      col.title = `${fullDayFmt.format(date)}: ${formatPracticeDuration(entry.totalMs)}`;
+
+      const valLabel = element("span", entry.totalMs > 0 ? formatPracticeDuration(entry.totalMs, true) : "", "pt-bar-val");
+      const track = element("div", undefined, "pt-bar-track");
+      if (entry.totalMs > 0) {
+        const fill = element("div", undefined, "pt-bar-fill");
+        const barPct = Math.min(100, Math.max(5, (entry.totalMs / maxMs) * 100));
+        fill.style.height = `${barPct.toFixed(1)}%`;
+        track.append(fill);
+      }
+      const dayLabel = element("span", dayFmt.format(date), "pt-bar-day");
+      col.append(valLabel, track, dayLabel);
+      barsWrap.append(col);
+    }
+    chart.replaceChildren(goalLine, barsWrap);
+  }
+
+  function renderReadList(targetLevel = null) {
+    const info = targetLevel && readingLevelByName[targetLevel] ? readingLevelByName[targetLevel] : null;
+    if (realFinnishNavigation.ready && !realFinnishNavigation.applying) {
+      return realFinnishNavigation.go(info ? '/learning/reading/' + info.slug : '/learning/reading');
+    }
+    if (info) {
+      readLevel = info.level;
+      const available = readingPassages.filter((passage) => passage.level === info.level);
+      html(read, `
+        <div class="yki-level-bar"><button class="quiet-button" type="button" id="readBackLevels">Reading levels</button></div>
+        <div class="practice-heading"><p class="eyebrow" id="readLevelTag"></p><h1 id="readLevelTitle"></h1></div>
+        <div class="section-bar"><h2>Pick a passage</h2><span class="muted" id="passageCount" role="status"></span></div>
+        <div class="content-list passage-grid" id="passageList"></div>`);
+      bindCopy($("#readLevelTag"), () => copy(info.tag));
+      bindCopy($("#readLevelTitle"), () => `${info.level} · ${copy(info.name)}`);
+      bindCopy($("#passageCount"), () => copy("{count} passages", { count: number(available.length) }));
+      $("#readBackLevels").onclick = () => renderReadList(null);
+      $("#passageList").replaceChildren(...available.map((passage) => passageButton(passage)));
+      return;
+    }
+    readLevel = null;
     html(read, `
-      <div class="practice-heading"><h1>Reading</h1><p>Tap unfamiliar words as you go. Review their meanings when you finish.</p></div>
-      <div class="reading-level-panel">
-        <label for="readLevel">Choose a reading level</label>
-        <select id="readLevel" aria-describedby="readingLevelHelp"></select>
-        <p id="readingLevelHelp"></p>
-        <details class="reading-level-guide"><summary>What do these levels mean?</summary><dl id="readingLevelGuide"></dl></details>
+      <div class="practice-heading"><h1>Reading</h1><p>Choose a reading level to see its passages.</p></div>
+      <div class="mode-grid yki-level-grid" id="readLevels"></div>
+      <div class="reading-level-panel yki-level-panel">
+        <details class="reading-level-guide"><summary>What do these levels mean?</summary>
+          <p class="yki-guide-intro">Reading levels follow the European CEFR scale (A1–C1), which aligns directly with Finland’s YKI exam levels (YKI 1–5). Because IELTS measures English rather than Finnish, the IELTS band equivalents below are approximate comparisons.</p>
+          <dl id="readingLevelGuide"></dl>
+        </details>
       </div>
-      <div class="section-bar"><h2>Pick a passage</h2><span class="muted" id="passageCount" role="status"></span></div>
-      <div class="content-list passage-grid" id="passageList"></div>
       <details class="form-panel" id="pastePanel"><summary>Paste your own text</summary>
         <form id="pasteForm"><label>Title <input name="title" maxlength="100"></label>
           <label>Finnish text <textarea name="text" required maxlength="12000" rows="6"></textarea></label>
           <button class="primary-button" type="submit">Save and read</button></form>
       </details>
       <div id="personalTexts"></div>`);
-    const list = $("#passageList");
-    const filter = $("#readLevel");
+    const grid = $("#readLevels");
     const guide = $("#readingLevelGuide");
-    for (const [level, [name, description]] of Object.entries(readingLevels)) {
-      const option = bindCopy(element("option"), () => `${level} · ${copy(name)}`);
-      option.value = level;
-      filter.append(option);
+    for (const item of readingLevelInfo) {
+      const count = readingPassages.filter((passage) => passage.level === item.level).length;
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "mode-tile yki-level-tile";
+      tile.dataset.readLevel = item.slug;
+      tile.innerHTML = `<span class="tile-tag"></span><strong></strong><span class="yki-level-summary"></span><span class="yki-level-count"></span>`;
+      bindCopy(tile.querySelector(".tile-tag"), () => copy(item.tag));
+      bindCopy(tile.querySelector("strong"), () => `${item.level} · ${copy(item.name)}`);
+      bindCopy(tile.querySelector(".yki-level-summary"), () => copy(item.summary));
+      bindCopy(tile.querySelector(".yki-level-count"), () => copy("{count} passages", { count: number(count) }));
+      tile.onclick = () => renderReadList(item.level);
+      grid.append(tile);
+
       guide.append(
-        bindCopy(element("dt"), () => `${level} · ${copy(name)}`),
-        label("dd", description)
+        bindCopy(element("dt"), () => copy(item.guideTitle)),
+        label("dd", item.guideBody)
       );
     }
-    filter.value = readLevel;
-    const fill = () => {
-      readLevel = filter.value;
-      const available = readingPassages.filter((passage) => passage.level === readLevel);
-      setCopy($("#readingLevelHelp"), readingLevels[readLevel][1]);
-      bindCopy($("#passageCount"), () => copy("{count} passages", { count: number(available.length) }));
-      list.replaceChildren(...available.map((passage) => passageButton(passage)));
-    };
-    filter.addEventListener("change", fill);
-    fill();
     const personal = practiceStore.entries("passage:");
     if (personal.length) $("#personalTexts").append(label("h2", "My texts"), ...personal.map(([, passage]) => passageButton(passage, true)));
     $("#pasteForm").addEventListener("submit", (event) => {
@@ -234,7 +487,7 @@
   }
 
   function passageMeta(passage) {
-    return [passage.level, passage.topic && copy(passage.topic), passage.register && copy(passage.register)].filter(Boolean).join(" · ");
+    return [passage.level && copy(passage.level), passage.topic && copy(passage.topic), passage.register && copy(passage.register)].filter(Boolean).join(" · ");
   }
 
   function passageButton(passage, personal = false) {
@@ -253,7 +506,7 @@
     }
     launch.append(group);
     row.append(launch);
-    if (personal) row.append(button("Delete", () => {
+    if (personal) row.append(trashButton("Delete", () => {
       if (!window.confirm(copy("Delete “{title}” from My texts?", { title: passageTitle(passage) }))) return;
       practiceStore.save("passage:" + passage.id, null);
       renderReadList();
@@ -261,9 +514,14 @@
     return row;
   }
 
-  function openPassage(passage) {
-    clearInterval(clock);
-    reading = { passage, elapsed: 0, started: null, saved: new Set() };
+  function openPassage(passage, options = {}) {
+    if (realFinnishNavigation.ready && !realFinnishNavigation.applying && !options.host) return realFinnishNavigation.go(realFinnishNavigation.readPath(passage));
+    const previousHost = read;
+    closeReading();
+    previousHost.replaceChildren();
+    read = options.host || $("#readScreen");
+    reading = { passage, mode: options.mode || "read", elapsed: 0, started: null, saved: new Set() };
+    if (reading.mode !== "yki" && isReadingPassageId(passage.id)) loadPassageGlossary(passage.id);
     html(read, `
       <div class="reader" id="reader">
         <div class="reader-tools">
@@ -300,7 +558,16 @@
     bindCopy($("#readingMeta"), () => passageMeta(passage));
     renderPassageText(passage);
     applyReadingSettings();
-    $("#allTexts").onclick = () => { closeReading(); renderReadList(); };
+    if (options.backLabel) setCopy($("#allTexts"), options.backLabel);
+    $("#allTexts").onclick = () => {
+      const backLevel = reading?.passage?.level || null;
+      if (options.onBack) return options.onBack();
+      if (realFinnishNavigation.ready && !realFinnishNavigation.applying) return renderReadList(backLevel);
+      const host = read;
+      closeReading();
+      host.replaceChildren();
+      renderReadList(backLevel);
+    };
     $("#readerLibrary").onclick = () => {
       if (reading.started !== null) stopReadingTimer();
       resumeFromLibrary = true;
@@ -329,7 +596,12 @@
       saveWord(range.toString().trim(), sentence, $("#saveSelection"));
       getSelection().removeAllRanges();
     };
-    $("#finishReading").onclick = finishReading;
+    if (options.hideFinish) {
+      $("#finishReading").remove();
+    } else {
+      if (options.finishLabel) setCopy($("#finishReading"), options.finishLabel);
+      $("#finishReading").onclick = options.onFinish ? () => { stopReadingTimer(); options.onFinish(); } : finishReading;
+    }
     updateClock();
     updateSavedWords();
     window.scrollTo(0, 0);
@@ -363,7 +635,7 @@
             continue;
           }
           const word = button(segment, (event) => {
-            if (!getReaderSelection()) saveWord(segment, span.dataset.context, event.currentTarget);
+            if (!getReaderSelection()) saveWord(segment, span.dataset.context, event.currentTarget, { toggle: true });
           }, "reader-word", false);
           word.dataset.term = segment;
           setCopy(word, "{word}, save word", { word: segment }, "aria-label");
@@ -386,8 +658,8 @@
   function applyTheme() {
     const root = document.documentElement;
     const { appearance } = settings();
-    themeInputs.forEach((input) => { input.checked = input.value === appearance; });
     const theme = appearance === "dark" || (appearance === "device" && darkDevice.matches) ? "dark" : "light";
+    themeInputs.forEach((input) => { input.checked = input.value === theme; });
     if (root.dataset.theme === theme) return;
     root.dataset.theme = theme;
     $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--bg").trim();
@@ -448,35 +720,144 @@
     undoTimers.clear();
     reading = null;
     resumeFromLibrary = false;
+    read = $("#readScreen");
   }
 
   function itemKey(term, sentence) {
     return "word:" + encodeURIComponent(wordKey(term).slice(0, 80)) + ":" + encodeURIComponent(sentence.slice(0, 180));
   }
 
-  function definition(term, passage) {
-    const key = wordKey(term);
-    const curated = Object.hasOwn(passage?.glossary || {}, key) && passage.glossary[key];
-    if (curated) return { lemma: curated[0], meaning: curated[1], my: curated[2] || practiceMyanmar[curated[1]] };
-    return vocabulary.get(key) || {};
+  function registerPassageGlossary(passageId, words, lang, meanings) {
+    if (words && typeof words === "object") passageWords.set(passageId, words);
+    if (lang && meanings && typeof meanings === "object") {
+      passageMeanings.set(`${passageId}:${lang}`, meanings);
+    }
   }
 
-  function saveWord(rawTerm, sentence, source) {
+  function loadPassageGlossary(passageId, lang = state.language) {
+    const id = String(passageId || "");
+    const code = String(lang || "en").toLowerCase() || "en";
+    const kind = isYkiPassageId(id) ? "yki" : (isReadingPassageId(id) ? "reading" : null);
+    if (!kind) return Promise.resolve();
+    const jobs = [];
+    let loadedAny = false;
+    if (!passageWords.has(id)) {
+      const wKey = `words:${id}`;
+      if (!passageLoads.has(wKey)) {
+        passageLoads.set(wKey, fetch(`./data/${kind}/passages/${encodeURIComponent(id)}.json`)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data?.words) { passageWords.set(id, data.words); loadedAny = true; }
+          })
+          .catch(() => {})
+          .finally(() => { passageLoads.delete(wKey); }));
+      }
+      if (passageLoads.has(wKey)) jobs.push(passageLoads.get(wKey));
+    }
+    for (const trLang of code === "en" ? ["en"] : [code, "en"]) {
+      const mKey = `tr:${id}:${trLang}`;
+      if (!passageMeanings.has(`${id}:${trLang}`)) {
+        if (!passageLoads.has(mKey)) {
+          passageLoads.set(mKey, fetch(`./data/${kind}/translations/${encodeURIComponent(trLang)}/${encodeURIComponent(id)}.json`)
+            .then((res) => (res.ok ? res.json() : null))
+            .then((data) => {
+              passageMeanings.set(`${id}:${trLang}`, data?.meanings || {});
+              if (data?.meanings) loadedAny = true;
+            })
+            .catch(() => {
+              passageMeanings.set(`${id}:${trLang}`, {});
+            })
+            .finally(() => { passageLoads.delete(mKey); }));
+        }
+        if (passageLoads.has(mKey)) jobs.push(passageLoads.get(mKey));
+      }
+    }
+    if (!jobs.length) return Promise.resolve();
+    return Promise.all(jobs).then(() => {
+      if (loadedAny && getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
+        renderLibrary($("#librarySearch")?.value);
+      }
+    });
+  }
+
+  function ensurePassageGlossariesForItems(items) {
+    const ids = new Set();
+    for (const item of items) {
+      const id = String(item?.passageId || "");
+      if (id && (isYkiPassageId(id) || isReadingPassageId(id))) ids.add(id);
+    }
+    for (const id of ids) loadPassageGlossary(id, state.language);
+  }
+
+  function curatedDefinition(term, passageId, passage) {
+    const key = wordKey(term);
+    const legacy = passage?.glossary && Object.hasOwn(passage.glossary, key) && passage.glossary[key];
+    if (legacy) {
+      return {
+        lemma: legacy[0],
+        meaning: legacy[1],
+        my: legacy[2] || (window.realFinnishI18n ? window.realFinnishI18n.translate("my", legacy[1]) : legacy[1]),
+        ...(legacy[3] ? { example: legacy[3] } : {})
+      };
+    }
+    const id = passageId || passage?.id;
+    if (!id) return null;
+    const words = passageWords.get(id);
+    const wordPair = Object.hasOwn(words || {}, key) && words[key];
+    if (!wordPair) return null;
+    const enMeanings = passageMeanings.get(`${id}:en`);
+    const myMeanings = passageMeanings.get(`${id}:my`);
+    const langMeanings = passageMeanings.get(`${id}:${state.language}`);
+    const meaning = (Object.hasOwn(enMeanings || {}, key) ? enMeanings[key] : undefined)
+      || (Object.hasOwn(langMeanings || {}, key) ? langMeanings[key] : undefined);
+    const my = Object.hasOwn(myMeanings || {}, key) ? myMeanings[key] : undefined;
+    const localized = Object.hasOwn(langMeanings || {}, key) ? langMeanings[key] : undefined;
+    return {
+      lemma: wordPair[0],
+      ...(meaning ? { meaning } : {}),
+      ...(my ? { my } : {}),
+      ...(state.language !== "en" && state.language !== "my" && localized ? { localized } : {}),
+      ...(wordPair[1] ? { example: wordPair[1] } : {})
+    };
+  }
+
+  function definition(term, passage) {
+    return curatedDefinition(term, passage?.id, passage) || vocabulary.get(wordKey(term)) || {};
+  }
+
+  function saveWord(rawTerm, sentence, source, { toggle = false } = {}) {
     const term = rawTerm.replace(/\s+/g, " ");
     if (!term || !reading) return;
     const passage = reading.passage;
     const key = itemKey(term, sentence);
     const existing = practiceStore.get(key);
+    const feedback = $("#readerFeedback");
+    const undo = feedback.querySelector("button");
+    if (existing && toggle) {
+      practiceStore.save(key, null);
+      reading.saved.delete(key);
+      updateSavedWords();
+      feedback.hidden = false;
+      setCopy(feedback.querySelector("[role=status]"), "Removed · {word}", { word: term });
+      undo.hidden = false;
+      undo.onclick = () => {
+        practiceStore.save(key, existing);
+        reading.saved.add(key);
+        feedback.hidden = true;
+        updateSavedWords();
+      };
+      clearTimeout(undoTimers.get(feedback));
+      undoTimers.set(feedback, setTimeout(() => { feedback.hidden = true; undoTimers.delete(feedback); }, 3500));
+      return;
+    }
     reading.saved.add(key);
     if (!existing) {
-      practiceStore.save(key, { term, sentence, passageId: passage.id, title: passage.title, ...definition(term, passage) });
+      practiceStore.save(key, { term, sentence, passageId: passage.id, title: passage.title, ...(reading.mode === "yki" ? { source: "YKI", level: passage.level } : {}), ...definition(term, passage) });
       animateSave(term, source);
     }
     updateSavedWords();
-    const feedback = $("#readerFeedback");
     feedback.hidden = false;
     setCopy(feedback.querySelector("[role=status]"), existing ? "Already saved · {word}" : "Saved · {word}", { word: term });
-    const undo = feedback.querySelector("button");
     undo.hidden = Boolean(existing);
     undo.onclick = () => {
       practiceStore.save(key, null);
@@ -517,7 +898,7 @@
   function finishReading() {
     const { passage, saved } = reading;
     const elapsed = stopReadingTimer();
-    const details = { passageId: passage.id, durationMs: Math.round(elapsed) };
+    const details = { passageId: passage.id, durationMs: Math.round(elapsed), practiceTimeTracked: true };
     const sessionId = crypto.randomUUID();
     const previous = practiceStore.entries("session:").map(([, session]) => session)
       .filter((session) => session.passageId === passage.id && session.durationMs > 0)
@@ -566,31 +947,68 @@
     $("#reviewActions").append(
       button("Read again", () => openPassage(passage), "primary-button"),
       button("Open Library", () => go("library")),
-      button("All texts", renderReadList)
+      button("All texts", () => renderReadList(passage.level || null))
     );
     window.scrollTo(0, 0);
   }
 
   function wordCard(key, item) {
     const card = element("article", undefined, "word-card");
-    const { lemma, meaning, my } = wordDetails(item);
+    const { lemma, meaning, my, localized, example } = wordDetails(item);
     const heading = element("h3", item.term);
     heading.lang = "fi";
     card.append(heading);
     if (lemma && wordKey(lemma) !== wordKey(item.term)) card.append(element("p", lemma, "word-lemma"));
-    card.append(bindCopy(element("p", undefined, meaning || my ? "" : "muted"), () => itemMeaning(item) || copy("Meaning needed")));
+    card.append(bindCopy(element("p", undefined, itemMeaning(item) ? "" : "muted"), () => itemMeaning(item) || copy("Meaning needed")));
+    if (example) {
+      const exampleEl = element("p", example, "word-example");
+      exampleEl.lang = "fi";
+      card.append(exampleEl);
+    }
     const context = element("p", item.sentence, "word-context");
     context.lang = "fi";
     card.append(context, bindCopy(element("p", undefined, "muted"), () => item.title || copy("My Finnish text")));
     const actions = element("div", undefined, "action-row");
-    actions.append(button(meaning || my ? "Edit meaning" : "Add meaning", () => {
+    const statusNote = element("p", "", "feedback");
+    statusNote.hidden = true;
+    const aiButton = button("AI meaning", () => fetchAiMeaning());
+    async function fetchAiMeaning() {
+      statusNote.hidden = true;
+      aiButton.disabled = true;
+      setCopy(aiButton, "Getting meaning…");
+      try {
+        const result = await realFinnishAI.lookup({ term: item.term, sentence: item.sentence });
+        const updated = {
+          ...item,
+          ...(result.lemma ? { lemma: result.lemma } : {}),
+          ...(result.en ? { meaning: result.en } : {}),
+          ...(result.my ? { my: result.my } : {}),
+          ai: true
+        };
+        practiceStore.save(key, updated);
+        if (getActiveScreenName() === "library") renderLibrary($("#librarySearch").value);
+        else card.replaceWith(wordCard(key, updated));
+      } catch (error) {
+        aiButton.disabled = false;
+        setCopy(aiButton, "AI meaning");
+        if (["quota_exceeded", "auth_required", "setup_required", "invalid_key"].includes(error?.code)) {
+          openAiDialog({ reason: error.code, limit: error.limit || 20, retry: fetchAiMeaning });
+          return;
+        }
+        setCopy(statusNote, error?.code === "offline"
+          ? "Connect to the internet to fetch an AI meaning."
+          : "Couldn’t fetch AI meaning right now. Try again.");
+        statusNote.hidden = false;
+      }
+    }
+    actions.append(aiButton, button(meaning || my || localized ? "Edit meaning" : "Add meaning", () => {
       if (card.querySelector("form")) return;
       const form = element("form", undefined, "meaning-form");
       const field = label("label", "Meaning");
       const input = element("input");
       input.required = true;
       input.maxLength = 240;
-      input.value = (state.language === "my" ? my : meaning) || "";
+      input.value = (state.language === "en" ? meaning : state.language === "my" ? my : localized || meaning) || "";
       const meaningLanguage = state.language;
       field.append(input);
       const save = label("button", "Save meaning", "primary-button");
@@ -599,38 +1017,50 @@
       form.addEventListener("submit", (event) => {
         event.preventDefault();
         if (!input.value.trim()) return;
-        const updated = { ...item, [meaningLanguage === "my" ? "my" : "meaning"]: input.value.trim() };
+        const fieldKey = meaningLanguage === "en" ? "meaning" : meaningLanguage;
+        const updated = { ...item, [fieldKey]: input.value.trim(), custom: true };
         practiceStore.save(key, updated);
         if (getActiveScreenName() === "library") renderLibrary($("#librarySearch").value);
         else card.replaceWith(wordCard(key, updated));
       });
       card.append(form);
       input.focus();
-    }), button("Remove", () => {
+    }), trashButton("Remove", () => {
       practiceStore.save(key, null);
       if (getActiveScreenName() === "library") renderLibrary($("#librarySearch")?.value);
       else card.remove();
     }));
-    card.append(actions);
+    card.append(actions, statusNote);
     return card;
   }
 
   function wordDetails(item) {
-    const fallback = definition(item.term, readingPassages.find((passage) => passage.id === item.passageId));
+    const passage = readingPassages.find((entry) => entry.id === item.passageId);
+    const curated = curatedDefinition(item.term, item.passageId, passage);
+    if (curated) {
+      return !item.custom && !item.ai ? { ...item, ...curated } : { ...curated, ...item };
+    }
+    const fallback = definition(item.term, passage);
     return { ...fallback, ...item };
   }
 
   function itemMeaning(item) {
-    const { meaning, my } = wordDetails(item);
-    return (state.language === "my" ? my || meaning : meaning || my) || "";
+    const details = wordDetails(item);
+    if (state.language === "en") return details.meaning || details.my || "";
+    if (state.language === "my") return details.my || details.meaning || "";
+    return details[state.language] || details.localized || details.meaning || details.my || "";
   }
 
   function learnedEntries() {
-    const vocabularyEntries = practiceStore.learnedVocabulary().map((word) => ({
-      term: getFinnishTarget(word), lemma: word.kirjakieli || "", meaning: word.english || "",
-      my: word.definitions?.my || "", category: word.category, learnedAt: word.learnedAt,
-      word
-    }));
+    const vocabularyEntries = practiceStore.learnedVocabulary().map((word) => {
+      const target = getFinnishTarget(word);
+      const indexed = vocabulary.get(wordKey(target));
+      return {
+        term: target, lemma: word.kirjakieli || "", meaning: word.english || "",
+        my: word.definitions?.my || "", example: word.example || indexed?.example || "",
+        category: word.category, learnedAt: word.learnedAt, word
+      };
+    });
     return [...practiceStore.entries("word:").filter(([, item]) => item.learnedAt)
       .map(([key, item]) => ({ ...item, key })), ...vocabularyEntries];
   }
@@ -671,6 +1101,11 @@
         row.append(lemma);
       }
       row.append(bindCopy(element("p"), () => itemMeaning(item) || copy("Meaning needed")));
+      if (details.example) {
+        const exampleEl = element("p", details.example, "word-example");
+        exampleEl.lang = "fi";
+        row.append(exampleEl);
+      }
       if (item.sentence) {
         const sentence = element("p", item.sentence, "word-context");
         sentence.lang = "fi";
@@ -719,22 +1154,23 @@
     }
     const saved = savedEntries();
     const known = learnedEntries();
+    ensurePassageGlossariesForItems([...saved.map(([, item]) => item), ...known]);
     const exportControl = button("Export CSV", exportLibrary);
     exportControl.disabled = !saved.length && !known.length;
     $("#libraryActions").append(exportControl);
     if (!learned) {
       const eligible = saved.filter(([, item]) => itemMeaning(item));
       const practice = button("Practice saved words", () => {
-        libraryPractice = { queue: shuffleWords(eligible), index: 0, correct: 0 };
-        renderLibraryPractice();
+        renderLibraryPracticeSetup(eligible);
       }, "primary-button");
       practice.disabled = !eligible.length;
       $("#libraryActions").prepend(practice);
       $("#libraryPracticeNote").hidden = !saved.length || Boolean(eligible.length);
     }
-    if (resumeFromLibrary) library.prepend(button("Back to reading", () => {
+    if (resumeFromLibrary || libraryReturnPath) library.prepend(button("Back to reading", () => {
+      if (libraryReturnPath) return realFinnishNavigation.go(libraryReturnPath);
       resumeFromLibrary = false;
-      go("read");
+      go(reading?.mode || "read");
     }));
     const fill = () => {
       const term = wordKey(search.value.trim());
@@ -793,6 +1229,82 @@
     libraryPractice = null;
     libraryView = view;
     renderLibrary();
+  }
+
+  function renderLibraryPracticeSetup(eligible) {
+    const total = eligible.length;
+    const defaultAmount = Math.min(10, total);
+    html(library, `
+      <div class="section-bar"><button type="button" id="cancelLibrarySetup" class="quiet-button">Back to saved words</button></div>
+      <div class="practice-heading">
+        <p class="eyebrow" id="libraryAvailableCount"></p>
+        <h1>How many words today?</h1>
+      </div>
+      <form class="setup-form" id="librarySetupForm">
+        <label for="libraryWordAmount">Words to practice</label>
+        <input id="libraryWordAmount" name="wordAmount" type="number" min="1" max="${total}" step="1" inputmode="numeric" value="${defaultAmount}" required>
+        <p class="feedback" id="librarySetupFeedback" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Choose Words</button>
+      </form>`);
+    bindCopy($("#libraryAvailableCount"), () => copy("{count} words available", { count: number(total) }));
+    $("#cancelLibrarySetup").onclick = () => showLibraryList();
+    const input = $("#libraryWordAmount");
+    const feedback = $("#librarySetupFeedback");
+    $("#librarySetupForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const requested = Number.parseInt(input.value, 10);
+      if (!Number.isInteger(requested) || requested < 1) {
+        setCopy(feedback, "Choose at least 1 word.");
+        feedback.className = "feedback is-wrong";
+        return;
+      }
+      const amount = Math.min(requested, total);
+      const chosen = shuffleWords(eligible).slice(0, amount);
+      renderLibraryPracticeStudy(chosen, eligible);
+    });
+    input.focus();
+  }
+
+  function renderLibraryPracticeStudy(chosen, eligible) {
+    html(library, `
+      <div class="section-bar"><button type="button" id="backLibrarySetup" class="quiet-button">Back to saved words</button></div>
+      <div class="practice-heading">
+        <p class="eyebrow" id="libraryStudyCount"></p>
+        <h1>Study first, then practice.</h1>
+        <p>Read through the list at your own pace. Start when you feel ready.</p>
+      </div>
+      <div class="content-list" id="libraryStudyList"></div>
+      <div class="bottom-action">
+        <button class="primary-button" type="button" id="startLibraryPracticeBtn">Start Practice</button>
+      </div>`);
+    bindCopy($("#libraryStudyCount"), () => copy("{count} words", { count: number(chosen.length) }));
+    $("#backLibrarySetup").onclick = () => renderLibraryPracticeSetup(eligible);
+    const list = $("#libraryStudyList");
+    for (const [, item] of chosen) {
+      const { lemma, meaning, my, localized, example } = wordDetails(item);
+      const card = element("article", undefined, "word-card");
+      const heading = element("h3", item.term);
+      heading.lang = "fi";
+      card.append(heading);
+      if (lemma && wordKey(lemma) !== wordKey(item.term)) card.append(element("p", lemma, "word-lemma"));
+      card.append(bindCopy(element("p"), () => itemMeaning(item)));
+      if (example) {
+        const exampleEl = element("p", example, "word-example");
+        exampleEl.lang = "fi";
+        card.append(exampleEl);
+      }
+      if (item.sentence) {
+        const context = element("p", item.sentence, "word-context");
+        context.lang = "fi";
+        card.append(context);
+      }
+      list.append(card);
+    }
+    $("#startLibraryPracticeBtn").onclick = () => {
+      libraryPractice = { queue: shuffleWords(chosen), index: 0, correct: 0 };
+      renderLibraryPractice();
+    };
+    window.scrollTo(0, 0);
   }
 
   function renderLibraryPractice() {
@@ -871,13 +1383,13 @@
   }
 
   function renderSpeak() {
+    if (realFinnishNavigation.ready && !realFinnishNavigation.applying) return realFinnishNavigation.go('/learning/speaking');
     html(speak, `
       <div class="practice-heading"><h1>Quick Reply</h1><p>Read the question and start answering aloud before the card turns. Take the remaining time to finish your thought.</p></div>
       <div class="speak-setup"><form id="drillSetup">
         <label>Level <select name="level">${levelOptions}</select></label>
         <label>Time to start <select name="preview"><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="0">Untimed</option></select></label>
         <button class="primary-button" type="submit">Start five cards</button></form>
-        <p class="muted">Choose how well you answered after each card. Five attempts count toward your streak.</p>
       </div>
       <details class="form-panel"><summary>Add your own card</summary>
         <form id="addCard"><label>Question <input name="prompt" required maxlength="250"></label>
@@ -897,7 +1409,7 @@
         const row = element("div", undefined, "custom-card-row");
         const prompt = element("strong", card.prompt);
         prompt.lang = "fi";
-        row.append(prompt, button("Remove", () => {
+        row.append(prompt, trashButton("Remove", () => {
           practiceStore.save("card:" + card.id, null);
           if (ownCards.length === 1 && speakLevel === "personal") speakLevel = "A1";
           renderSpeak();
@@ -915,6 +1427,7 @@
       if (!cardPool.length) return;
       const shuffled = shuffleWords(cardPool);
       drill = { cards: Array.from({ length: 5 }, (_, index) => shuffled[index % shuffled.length]), index: 0, attempts: [], preview: Number(previewSeconds) };
+      if (realFinnishNavigation.ready && !realFinnishNavigation.applying) return realFinnishNavigation.go('/learning/speaking/practice');
       renderDrill();
     };
     $("#addCard").onsubmit = (event) => {
@@ -943,7 +1456,10 @@
         <p id="replyResult" role="status" class="sr-only"></p>
       </div>
       <div id="replyActions" class="action-row"></div>`);
-    $("#leaveDrill").onclick = () => { closeDrill(); renderSpeak(); };
+    $("#leaveDrill").onclick = () => {
+      if (realFinnishNavigation.ready) return realFinnishNavigation.go('/learning/speaking');
+      closeDrill(); renderSpeak();
+    };
     bindCopy($("#cardProgress"), () => {
       const progress = copy("Card {current} of {total}", { current: number(drill.index + 1), total: number(drill.cards.length) });
       return card.level ? progress + " · " + card.level : progress;
@@ -1038,6 +1554,7 @@
     panel.replaceChildren();
     if (!configured) {
       panel.append(label("p", "No account needed. Your saved words and practice progress stay in this browser."));
+      panel.append(label("p", "Google account sync will be added later to store your progress and saved words across devices.", "muted"));
       panel.append(label("p", "You can export your word list from the Library.", "muted"));
       return;
     }
@@ -1077,6 +1594,10 @@
     const control = event.target.closest("[data-mode]");
     if (!control) return;
     event.preventDefault();
+    if (control.dataset.mode === "library" && reading) {
+      if (reading.started !== null) stopReadingTimer();
+      resumeFromLibrary = true;
+    }
     if (control.hasAttribute("data-learned-view")) {
       libraryView = "learned";
       libraryPractice = null;
@@ -1086,9 +1607,10 @@
 
   document.addEventListener("realfinnish:screen", (event) => {
     const screen = event.detail;
-    if (screen !== "read" && !(screen === "library" && resumeFromLibrary)) {
+    if (screen !== (reading?.mode || "read") && !(screen === "library" && resumeFromLibrary)) {
+      const host = read;
       closeReading();
-      read.replaceChildren();
+      host.replaceChildren();
     }
     if (screen !== "speak") {
       closeDrill();
@@ -1101,7 +1623,7 @@
     if (screen === "read" && !reading) renderReadList();
     if (screen === "speak" && !drill) renderSpeak();
     if (screen === "library" && !libraryPractice) renderLibrary();
-    if (screen === "today") renderToday();
+    if (screen === "main") renderToday();
   });
 
   document.addEventListener("realfinnish:data", () => {
@@ -1120,7 +1642,7 @@
     state.activeCategory = null;
     state.allWords = [];
     libraryView = "saved";
-    go("today");
+    renderToday();
     applyTheme();
     renderBestScore();
     library.replaceChildren();
@@ -1138,12 +1660,196 @@
       $(".app-header").after(notice);
     }
   });
+  let pendingAiRetry = null;
+
+  function renderAiDialog(options = {}) {
+    const panel = $("#aiDialogContent");
+    const saved = realFinnishAI.getConfig();
+    const { reason = "", limit = 20 } = options;
+    const provider = saved?.provider || "openrouter";
+    const account = practiceStore.account();
+    html(panel, `
+      <p class="ai-status" id="aiDialogStatus"></p>
+      <div id="aiDialogAuth"></div>
+      <form class="ai-key-form" id="aiKeyForm" autocomplete="off">
+        <label>AI provider
+          <select name="provider" id="aiProvider">
+            <option value="openrouter">OpenRouter</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI</option>
+            <option value="anthropic">Anthropic Claude</option>
+            <option value="custom">Custom (OpenAI-compatible)</option>
+          </select>
+        </label>
+        <label>API key
+          <input name="apiKey" id="aiApiKey" type="password" autocomplete="off" spellcheck="false" required>
+        </label>
+        <label id="aiModelSelectWrap">Model
+          <select name="modelPreset" id="aiModelSelect"></select>
+        </label>
+        <label id="aiModelWrap" hidden>Custom model
+          <input name="model" id="aiModel" type="text" autocomplete="off" spellcheck="false">
+        </label>
+        <label id="aiBaseUrlWrap" hidden>Base URL
+          <input name="baseUrl" id="aiBaseUrl" type="url" autocomplete="off" spellcheck="false">
+        </label>
+        <p class="muted ai-privacy-note">Saved only in this browser. Never sent to RealFinnish servers.</p>
+        <div class="action-row">
+          <button class="primary-button" type="submit">Save key</button>
+          <button class="quiet-button" type="button" id="aiRemoveKey" hidden>Remove key</button>
+        </div>
+        <p class="feedback" id="aiKeyFeedback" role="status"></p>
+      </form>
+      <details class="reading-level-guide ai-key-guide" id="aiKeyGuide"${reason === "quota_exceeded" ? " open" : ""}>
+        <summary>How to get a free API key</summary>
+        <dl>
+          <dt>OpenRouter (works in Myanmar &amp; Finland)</dt>
+          <dd>1. Open openrouter.ai/keys and sign in. 2. Click Create Key and copy it. 3. Choose OpenRouter above and paste your key.</dd>
+          <dt>Google Gemini (Finland &amp; supported regions)</dt>
+          <dd>1. Open aistudio.google.com/apikey and sign in with Google. 2. Click Create API key and copy it. 3. Choose Google Gemini above and paste your key. Note: Google AI Studio is not directly available in Myanmar.</dd>
+          <dt>OpenAI, Claude, or Custom (DeepSeek / Groq)</dt>
+          <dd>Create an API key in your provider dashboard (platform.openai.com, console.anthropic.com, or platform.deepseek.com), pick the provider above, and paste your key.</dd>
+        </dl>
+      </details>`);
+
+    const status = $("#aiDialogStatus");
+    if (reason === "quota_exceeded") {
+      bindCopy(status, () => copy("You’ve reached today’s free limit ({limit} new AI lookups). Cached words stay free, and your quota resets tomorrow. Add your own AI API key below to continue now.", { limit: number(limit) }));
+      status.classList.add("is-alert");
+    } else if (reason === "invalid_key") {
+      setCopy(status, "Your saved API key was rejected by the provider. Check the key or model below.");
+      status.classList.add("is-alert");
+    } else if (reason === "auth_required") {
+      setCopy(status, "Sign in with Google for 20 free AI lookups per day, or add your own AI API key below.");
+      if (account.configured && account.available) {
+        $("#aiDialogAuth").append(button("Continue with Google", async () => {
+          await changeAccount(practiceStore.signIn);
+          if (practiceStore.account().user) {
+            $("#aiDialog").close();
+            if (pendingAiRetry) { const fn = pendingAiRetry; pendingAiRetry = null; fn(); }
+          }
+        }, "primary-button"));
+      }
+    } else if (reason === "setup_required") {
+      setCopy(status, "Google account AI sync will be added later. You can use AI meanings right now by adding your own AI API key below.");
+    } else if (saved?.apiKey) {
+      const providerName = realFinnishAI.PROVIDERS[saved.provider]?.name || saved.provider;
+      bindCopy(status, () => copy("Using your own {provider} API key (saved in this browser).", { provider: providerName }));
+    } else {
+      setCopy(status, "Signed-in Google users get 20 free new AI lookups per day. Power users can add any AI API key below for unlimited personal use.");
+    }
+
+    const providerSelect = $("#aiProvider");
+    const keyInput = $("#aiApiKey");
+    const modelSelectWrap = $("#aiModelSelectWrap");
+    const modelSelect = $("#aiModelSelect");
+    const modelWrap = $("#aiModelWrap");
+    const modelInput = $("#aiModel");
+    const baseWrap = $("#aiBaseUrlWrap");
+    const baseInput = $("#aiBaseUrl");
+    const removeBtn = $("#aiRemoveKey");
+    const feedback = $("#aiKeyFeedback");
+
+    providerSelect.value = provider;
+    keyInput.value = saved?.apiKey || "";
+    modelInput.value = saved?.model || "";
+    baseInput.value = saved?.baseUrl || "";
+    removeBtn.hidden = !saved?.apiKey;
+
+    const syncModelInput = () => {
+      const isCustomProvider = providerSelect.value === "custom";
+      const isCustomModel = isCustomProvider || modelSelect.value === "__custom__";
+      modelSelectWrap.hidden = isCustomProvider;
+      modelWrap.hidden = !isCustomModel;
+      if (!isCustomModel) modelInput.value = modelSelect.value;
+    };
+
+    const syncProviderFields = (initial = false) => {
+      const meta = realFinnishAI.PROVIDERS[providerSelect.value] || realFinnishAI.PROVIDERS.openrouter;
+      keyInput.placeholder = meta.keyPlaceholder;
+      modelInput.placeholder = meta.defaultModel;
+      baseWrap.hidden = providerSelect.value !== "custom";
+      if (providerSelect.value === "custom") baseInput.placeholder = meta.defaultBaseUrl;
+
+      modelSelect.replaceChildren();
+      const presets = meta.models || [];
+      for (const preset of presets) {
+        const opt = element("option", preset.label);
+        opt.value = preset.value;
+        modelSelect.append(opt);
+      }
+      if (presets.length) {
+        const customOpt = element("option");
+        setCopy(customOpt, "Custom model…");
+        customOpt.value = "__custom__";
+        modelSelect.append(customOpt);
+      }
+
+      const currentModel = initial ? (saved?.model || "") : "";
+      if (providerSelect.value === "custom") {
+        modelInput.value = currentModel;
+      } else if (presets.some((preset) => preset.value === currentModel)) {
+        modelSelect.value = currentModel;
+        modelInput.value = currentModel;
+      } else if (currentModel) {
+        modelSelect.value = "__custom__";
+        modelInput.value = currentModel;
+      } else {
+        modelSelect.value = "";
+        modelInput.value = "";
+      }
+      syncModelInput();
+    };
+    providerSelect.onchange = () => syncProviderFields(false);
+    modelSelect.onchange = () => {
+      if (modelSelect.value === "__custom__") { modelInput.value = ""; modelWrap.hidden = false; modelInput.focus(); }
+      else syncModelInput();
+    };
+    syncProviderFields(true);
+
+    removeBtn.onclick = () => {
+      realFinnishAI.clearConfig();
+      renderAiDialog();
+    };
+
+    $("#aiKeyForm").onsubmit = (event) => {
+      event.preventDefault();
+      const apiKey = keyInput.value.trim();
+      if (!apiKey) return;
+      const chosenModel = providerSelect.value === "custom" || modelSelect.value === "__custom__"
+        ? modelInput.value.trim()
+        : modelSelect.value;
+      realFinnishAI.saveConfig({
+        provider: providerSelect.value,
+        apiKey,
+        model: chosenModel,
+        baseUrl: baseInput.value.trim()
+      });
+      setCopy(feedback, "API key saved in this browser.");
+      removeBtn.hidden = false;
+      if (pendingAiRetry) {
+        const fn = pendingAiRetry;
+        pendingAiRetry = null;
+        $("#aiDialog").close();
+        fn();
+      }
+    };
+  }
+
+  function openAiDialog(options = {}) {
+    pendingAiRetry = options.retry || null;
+    renderAiDialog(options);
+    $("#aiDialog").showModal();
+  }
+
   $("#settingsButton").onclick = () => settingsDialog.showModal();
   settingsDialog.addEventListener("click", handleDialogBackdropClick);
+  $("#aiDialog").addEventListener("click", handleDialogBackdropClick);
   themeInputs.forEach((input) => {
     input.addEventListener("change", () => adjustSetting("appearance", input.value));
   });
   $("#accountButton").onclick = () => { renderAccount(); $("#accountDialog").showModal(); };
+  $("#aiSettingsButton").onclick = () => openAiDialog();
 
   async function indexVocabulary() {
     const batches = await Promise.allSettled(fallbackCategories.filter((category) => category.enabled).map(loadCategoryWords));
@@ -1155,6 +1861,7 @@
           if (!vocabulary.has(wordKey(term)) && word.english) {
             const entry = { lemma: word.kirjakieli, meaning: word.english };
             if (word.definitions?.my) entry.my = word.definitions.my;
+            if (word.example) entry.example = word.example;
             vocabulary.set(wordKey(term), entry);
           }
         });
@@ -1179,6 +1886,71 @@
   darkDevice.addEventListener("change", applyTheme);
   applyTheme();
   renderToday();
+  window.addEventListener("focus", () => {
+    if (getActiveScreenName() === "main") renderToday();
+  });
+  practiceTime.start({
+    dayOf: localDay,
+    getActivity() {
+      const mode = getActiveScreenName();
+      if ((mode === "read" || mode === "yki") && reading?.mode === mode && $("#reader")) {
+        return mode === "yki" ? "yki" : "reading";
+      }
+      if (mode === "read" && $("#comprehension .answer-options button:not(:disabled)")) return "reading";
+      if (mode === "speak" && drill && drill.index < drill.cards.length) return "speaking";
+      if (mode === "study" || mode === "practice" || (mode === "library" && $("#libraryPracticeForm"))) {
+        return "vocabulary";
+      }
+      return null;
+    }
+  });
   practiceStore.connect();
   indexVocabulary();
+  // YKI uses the same reader and localization bindings as Learning.
+  function readerRoute() {
+    if (!reading) return null;
+    return reading.mode === 'yki' ? realFinnishNavigation.ykiPath(reading.passage) : realFinnishNavigation.readPath(reading.passage);
+  }
+  function restoreReader(saved) {
+    if (!reading || saved?.reading?.passageId !== reading.passage.id) return;
+    reading.elapsed = saved.reading.elapsed;
+    reading.saved = new Set(saved.reading.saved);
+    if (saved.reading.settingsOpen) { $('#readerSettings').hidden = false; $('#readerType').setAttribute('aria-expanded','true'); }
+    updateClock(); updateSavedWords();
+  }
+  Object.assign(window.realFinnishPractice, {
+    openReader: openPassage, html, bindCopy, copy, number, readerRoute, restoreReader, registerPassageGlossary,
+    closeReader() { const host = read; closeReading(); host.replaceChildren(); },
+    captureRoute: () => ({
+      readLevel,speakLevel,previewSeconds,libraryView,
+      librarySearch:$('#librarySearch')?.value || '',
+      returnPath:readerRoute() || libraryReturnPath,
+      reading:reading ? {passageId:reading.passage.id,elapsed:elapsedReading(),saved:[...reading.saved],settingsOpen:!$('#readerSettings')?.hidden} : null,
+      drill:drill ? structuredClone(drill) : null
+    }),
+    restoreRoute(route,saved) {
+      readLevel = levels.includes(route.level) ? route.level : (route.mode === 'read' ? null : saved?.readLevel || readLevel);
+      speakLevel = saved?.speakLevel || speakLevel;
+      previewSeconds = saved?.previewSeconds || previewSeconds;
+      if (route.mode === 'read') {
+        if (route.passageId) {
+          const passage = readingPassages.find(p => p.id === route.passageId) || practiceStore.get('passage:'+route.passageId);
+          readLevel = passage?.level || null;
+          if (reading?.passage.id !== passage.id || !$('#reader')) openPassage(passage);
+          restoreReader(saved);
+        } else { const host=read; closeReading(); host.replaceChildren(); renderReadList(readLevel); }
+      }
+      if (route.mode === 'library') {
+        libraryView = saved?.libraryView || libraryView;
+        libraryReturnPath = saved?.returnPath || readerRoute();
+        renderLibrary(saved?.librarySearch || '');
+      }
+      if (route.mode === 'speak') {
+        if (route.drill) {
+          drill = saved?.drill || drill || {cards:speakingCards.filter(c=>c.level===speakLevel).slice(0,5),index:0,attempts:[],preview:Number(previewSeconds)};
+          renderDrill();
+        } else { closeDrill(); renderSpeak(); }
+      }
+    }
+  });
 })();

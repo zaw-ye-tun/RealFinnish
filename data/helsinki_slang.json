@@ -6,7 +6,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ငါး ယူရို"
-    }
+    },
+    "example": "Tää kahvi ja pulla maksoi vaan femman."
   },
   {
     "puhekieli": "vitone",
@@ -15,7 +16,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": " ငါး ယူရို"
-    }
+    },
+    "example": "Heitä mulle vitone, niin maksan takaisin huomenna."
   },
   {
     "puhekieli": "kybä",
@@ -24,7 +26,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "တစ်ဆယ် ယူရို"
-    }
+    },
+    "example": "Pääsylippu keikalle maksaa kybän."
   },
   {
     "puhekieli": "kakskybää",
@@ -33,7 +36,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ယူရို နှစ်ဆယ်"
-    }
+    },
+    "example": "Tää paita maksoi kakskybää alennuksessa."
   },
   {
     "puhekieli": "kolmekybää",
@@ -42,7 +46,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ယူရို သုံးဆယ်"
-    }
+    },
+    "example": "Lounas kahdelle maksoi yhteensä kolmekybää."
   },
   {
     "puhekieli": "huntti",
@@ -51,7 +56,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ယူရို တစ်ရာ"
-    }
+    },
+    "example": "Talvitakki maksoi yli huntin."
   },
   {
     "puhekieli": "miltsi",
@@ -60,7 +66,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "တစ်သန်း"
-    }
+    },
+    "example": "Lottovoitosta voi voittaa monta miltsiä."
   },
   {
     "puhekieli": "spora",
@@ -69,7 +76,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "tram ရထား"
-    }
+    },
+    "example": "Otetaan spora keskustasta Kallioon."
   },
   {
     "puhekieli": "dösä",
@@ -78,7 +86,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဘတ်စ်ကား"
-    }
+    },
+    "example": "Dösä meni just ohi, seuraava tulee kohta."
   },
   {
     "puhekieli": "tsygä",
@@ -87,7 +96,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "စက်ဘီး"
-    }
+    },
+    "example": "Mä meen kesällä töihin tsygällä."
   },
   {
     "puhekieli": "dallata",
@@ -96,7 +106,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "လမ်းလျှောက်ရန်"
-    }
+    },
+    "example": "Aurinko paistaa, joten voidaan dallata kotiin."
   },
   {
     "puhekieli": "stoge",
@@ -105,7 +116,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ရထား"
-    }
+    },
+    "example": "Stoge Tampereelle lähtee raiteelta kolme."
   },
   {
     "puhekieli": "kärry",
@@ -114,7 +126,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "မော်တော်ကား"
-    }
+    },
+    "example": "Hän osti viime viikolla uuden kärryn."
   },
   {
     "puhekieli": "botski",
@@ -123,7 +136,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "လှေ / သင်္ဘော"
-    }
+    },
+    "example": "Mennään kesällä botskilla saareen."
   },
   {
     "puhekieli": "dösäri",
@@ -132,7 +146,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဘတ်စ်ကားမှတ်တိုင်"
-    }
+    },
+    "example": "Nähdään dösärillä kello kahdeksan."
   },
   {
     "puhekieli": "stadi",
@@ -141,7 +156,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Helsinki / မြို့လယ်"
-    }
+    },
+    "example": "Mennään viikonloppuna käymään stadissa."
   },
   {
     "puhekieli": "skutsi",
@@ -150,7 +166,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "မြို့ပြင်ဝေးလံနေရာ / သစ်တောဧရိယာ"
-    }
+    },
+    "example": "Mökki on ihan keskellä skutsia."
   },
   {
     "puhekieli": "lande",
@@ -159,7 +176,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကျေးလက်ဒေသ"
-    }
+    },
+    "example": "Kesällä on kiva lähteä pariksi päiväksi landelle."
   },
   {
     "puhekieli": "Steissi",
@@ -168,7 +186,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဗဟိုရထားဘူတာ / ဘူတာကြီး"
-    }
+    },
+    "example": "Treffataan Steissin kellojen alla!"
   },
   {
     "puhekieli": "Kaisis",
@@ -177,7 +196,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Kaisaniemi, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Mennään istumaan aurinkoon Kaisikseen."
   },
   {
     "puhekieli": "Kruna",
@@ -186,7 +206,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Kruunuhaka, Helsinki ရှိ ရပ်ကွက်အမည်"
-    }
+    },
+    "example": "Krunassa on paljon vanhoja kauniita taloja."
   },
   {
     "puhekieli": "Skatta",
@@ -195,7 +216,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Katajanokka, Helsinki ရှိ ရပ်ကွက်အမည်"
-    }
+    },
+    "example": "Laiva lähtee Skatan terminaalista."
   },
   {
     "puhekieli": "Hakis",
@@ -204,7 +226,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Hakaniemi, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Hakiksen torilta saa tuoreita mansikoita."
   },
   {
     "puhekieli": "Sörkka",
@@ -213,7 +236,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Sörnäinen"
-    }
+    },
+    "example": "Metro pysähtyy myös Sörkassa."
   },
   {
     "puhekieli": "Suokki",
@@ -222,7 +246,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Suomenlinna, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Kesällä on ihana tehdä piknikki Suokkiin."
   },
   {
     "puhekieli": "Ruohis",
@@ -231,7 +256,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Ruoholahti, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Ruohiksen kauppakeskuksessa on iso ruokakauppa."
   },
   {
     "puhekieli": "Rööperi",
@@ -240,7 +266,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Punavuori, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Rööperissä on paljon kivoja pieniä kahviloita."
   },
   {
     "puhekieli": "Hertsika",
@@ -249,7 +276,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Herttoniemi, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Mun kaveri muutti just Hertsikaan."
   },
   {
     "puhekieli": "Vuokki",
@@ -258,7 +286,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Vuosaari, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Vuokissa on tosi hieno uimaranta."
   },
   {
     "puhekieli": "Laru",
@@ -267,7 +296,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Lauttasaari, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Larussa asuu paljon perheitä meren lähellä."
   },
   {
     "puhekieli": "Munkka",
@@ -276,7 +306,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Munkkiniemi, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Käveltiin sunnuntaina Munkan rannassa."
   },
   {
     "puhekieli": "Itis",
@@ -285,7 +316,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Itäkeskus, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Itiksessä on tosi paljon erilaisia kauppoja."
   },
   {
     "puhekieli": "Ogeli",
@@ -294,7 +326,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Oulunkylä, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Juna menee Steissiltä Ogeliin kymmenessä minuutissa."
   },
   {
     "puhekieli": "Tiksi",
@@ -303,7 +336,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Tikkurila, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Vaihdan junaa Tiksissä matkalla lentokentälle."
   },
   {
     "puhekieli": "Lepuski",
@@ -312,7 +346,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Leppävaara, Helsinki ရှိ နေရာအမည်"
-    }
+    },
+    "example": "Nähdään Lepuskin asemalla töiden jälkeen."
   },
   {
     "puhekieli": "Espa",
@@ -321,7 +356,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Esplanade ပန်းခြံ"
-    }
+    },
+    "example": "Kesällä Espalla on aina paljon ihmisiä ja musiikkia."
   },
   {
     "puhekieli": "Kaivari",
@@ -330,7 +366,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Kaivopuisto ပန်းခြံ"
-    }
+    },
+    "example": "Vappuna kaikki menevät piknikille Kaivariin."
   },
   {
     "puhekieli": "Koffari",
@@ -339,7 +376,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Sinebrychoff ပန်းခြံ"
-    }
+    },
+    "example": "Kesäiltana Koffarin nurmikko on täynnä nuoria."
   },
   {
     "puhekieli": "Hietsu",
@@ -348,7 +386,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Hietaniemi ကမ်းခြေ"
-    }
+    },
+    "example": "Mennään tänään uimaan ja ottamaan aurinkoa Hietsuun."
   },
   {
     "puhekieli": "Mansku",
@@ -357,7 +396,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Mannerheim လမ်း"
-    }
+    },
+    "example": "Spora numero kymmenen ajaa pitkin Manskua."
   },
   {
     "puhekieli": "Hesari",
@@ -366,7 +406,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Helsinginkatu လမ်း"
-    }
+    },
+    "example": "Hesarilla on monta edullista ravintolaa."
   },
   {
     "puhekieli": "Flemari",
@@ -375,7 +416,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Fleminginkatu လမ်း"
-    }
+    },
+    "example": "Flemari on tunnettu Kallion katu."
   },
   {
     "puhekieli": "Aleksi",
@@ -384,7 +426,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Aleksanterinkatu လမ်း"
-    }
+    },
+    "example": "Joulukatu syttyy aina marraskuussa Aleksilla."
   },
   {
     "puhekieli": "Roba",
@@ -393,7 +436,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Roobertinkatu လမ်း"
-    }
+    },
+    "example": "Käveltiin eilen illalla Robaa pitkin."
   },
   {
     "puhekieli": "Freda",
@@ -402,7 +446,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Fredrikinkatu လမ်း"
-    }
+    },
+    "example": "Fredalla on paljon pieniä putiikkeja."
   },
   {
     "puhekieli": "Lönkka",
@@ -411,7 +456,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Lönnrotinkatu လမ်း"
-    }
+    },
+    "example": "Mun toimisto on Lönkalla lähellä keskustaa."
   },
   {
     "puhekieli": "Tennari",
@@ -420,7 +466,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Tennispalatsi, Helsinki မြို့လယ်ရှိ Tennispalatsi အဆောက်အအုံအမည်"
-    }
+    },
+    "example": "Mennään kattomaan uusi leffa Tennariin."
   },
   {
     "puhekieli": "Stokka",
@@ -429,7 +476,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Stockmann ကုန်တိုက်"
-    }
+    },
+    "example": "Tavataan Stokan kellon alla viideltä!"
   },
   {
     "puhekieli": "Lintsi",
@@ -438,7 +486,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Linnanmäki အပန်းဖြေပန်းခြံ"
-    }
+    },
+    "example": "Lapset tykkäävät käydä Lintsillä kesällä."
   },
   {
     "puhekieli": "Jenkit",
@@ -447,7 +496,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အမေရိကန်ပြည်ထောင်စု"
-    }
+    },
+    "example": "Hän matkustaa ensi kuussa Jenkkeihin."
   },
   {
     "puhekieli": "Britit",
@@ -456,7 +506,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ယူနိုက်တက်ကင်းဒမ်း / ဗြိတိန်လူမျိုးများ"
-    }
+    },
+    "example": "Britit juovat yleensä paljon teetä."
   },
   {
     "puhekieli": "Aussit",
@@ -465,7 +516,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဩစတြေးလျ / ဩစတြေးလျလူမျိုးများ"
-    }
+    },
+    "example": "Mun serkku asuu nyt Ausseissa."
   },
   {
     "puhekieli": "Köpis",
@@ -474,7 +526,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Copenhagen မြို့"
-    }
+    },
+    "example": "Lennetään viikonlopuksi Köpikseen."
   },
   {
     "puhekieli": "Stokis",
@@ -483,7 +536,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Stockholm"
-    }
+    },
+    "example": "Laiva menee yössä Helsingistä Stokikseen."
   },
   {
     "puhekieli": "Losi",
@@ -492,7 +546,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "Los Angeles မြို့"
-    }
+    },
+    "example": "Hän muutti viime vuonna Losiin."
   },
   {
     "puhekieli": "Nyki",
@@ -501,7 +556,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "New York မြို့"
-    }
+    },
+    "example": "Olisi mahtavaa käydä joskus Nykissä."
   },
   {
     "puhekieli": "heila",
@@ -510,7 +566,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ခဏတာအပျော်တွဲ / အချစ်ရေး"
-    }
+    },
+    "example": "Hänellä on uusi heila tänä kesänä."
   },
   {
     "puhekieli": "deitit",
@@ -519,7 +576,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ချိန်းတွေ့ခြင်း"
-    }
+    },
+    "example": "Meillä on huomenna toiset deitit."
   },
   {
     "puhekieli": "treffata",
@@ -528,7 +586,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "တွေ့ဆုံရန် / ချိန်းတွေ့ရန်"
-    }
+    },
+    "example": "Treffataan keskustassa kahvilassa!"
   },
   {
     "puhekieli": "kortsu",
@@ -537,7 +596,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကွန်ဒုံး"
-    }
+    },
+    "example": "Apteekista ja kaupasta voi ostaa kortsuja."
   },
   {
     "puhekieli": "kumi",
@@ -546,7 +606,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကွန်ဒုံး"
-    }
+    },
+    "example": "Muista aina pitää kumi mukana."
   },
   {
     "puhekieli": "frendi",
@@ -555,7 +616,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "သူငယ်ချင်း"
-    }
+    },
+    "example": "Mun hyvä frendi tulee käymään viikonloppuna."
   },
   {
     "puhekieli": "bestis",
@@ -564,7 +626,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အချစ်ဆုံးသူငယ်ချင်း"
-    }
+    },
+    "example": "Me ollaan oltu bestiksiä jo koulusta asti."
   },
   {
     "puhekieli": "chillata",
@@ -573,7 +636,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အနားယူရန် / အေးဆေးနေရန်"
-    }
+    },
+    "example": "Tänään ei tehdä mitään, vaan chillataan kotona."
   },
   {
     "puhekieli": "kyökki",
@@ -582,7 +646,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "မီးဖိုခန်း"
-    }
+    },
+    "example": "Tuun kohta kyökkiin tekemään kahvia."
   },
   {
     "puhekieli": "systeri",
@@ -591,7 +656,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အစ်မ / ညီမ"
-    }
+    },
+    "example": "Mun systeri opiskelee Turussa."
   },
   {
     "puhekieli": "broidi",
@@ -600,7 +666,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အစ်ကို / ညီ"
-    }
+    },
+    "example": "Mun broidi on mua kolme vuotta nuorempi."
   },
   {
     "puhekieli": "käty",
@@ -609,7 +676,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ပါတီပေးရန် အိမ်တွင် မိဘများ မရှိခြင်းကို အသိပေး"
-    }
+    },
+    "example": "Mulla on viikonloppuna käty, pidetäänkö leffailta?"
   },
   {
     "puhekieli": "blehat",
@@ -618,7 +686,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "နေကာမျက်မှန်"
-    }
+    },
+    "example": "Ulkona paistaa kirkkaasti, laita blehat päähän."
   },
   {
     "puhekieli": "arskat",
@@ -627,7 +696,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "နေကာမျက်မှန်"
-    }
+    },
+    "example": "Ota arskat mukaan rannalle."
   },
   {
     "puhekieli": "lätsä",
@@ -636,7 +706,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဦးထုပ်"
-    }
+    },
+    "example": "Hänellä on aina sama sininen lätsä päässä."
   },
   {
     "puhekieli": "rotsi",
@@ -645,7 +716,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဂျာကင်အင်္ကျီ"
-    }
+    },
+    "example": "Ota lämmin rotsi mukaan, illalla on viileää."
   },
   {
     "puhekieli": "buutsit",
@@ -654,7 +726,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဘွတ်ဖိနပ်"
-    }
+    },
+    "example": "Ostin syksyksi uudet mustat buutsit."
   },
   {
     "puhekieli": "byysat",
@@ -663,7 +736,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဘောင်းဘီ"
-    }
+    },
+    "example": "Nää uudet byysat on tosi mukavat jalassa."
   },
   {
     "puhekieli": "murkina",
@@ -672,7 +746,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အစားအစာ"
-    }
+    },
+    "example": "Pöydässä on jo hyvää murkinaa tarjolla."
   },
   {
     "puhekieli": "sapuska",
@@ -681,7 +756,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အစားအစာ"
-    }
+    },
+    "example": "Meillä on tänään sapuskana makaronilaatikkoa."
   },
   {
     "puhekieli": "hodari",
@@ -690,7 +766,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဟော့ဒေါ့"
-    }
+    },
+    "example": "Otin nälkään nopean hodarin kioskilta."
   },
   {
     "puhekieli": "burgeri",
@@ -699,7 +776,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဘာဂါ"
-    }
+    },
+    "example": "Tilattiin perjantaina isot burgerit kotiin."
   },
   {
     "puhekieli": "kebu",
@@ -708,7 +786,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကဘပ်"
-    }
+    },
+    "example": "Haetaanko illalla kebua?"
   },
   {
     "puhekieli": "lafka",
@@ -717,7 +796,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "နေရာ / ဆိုင် / ပွဲကျင်းပရာနေရာ"
-    }
+    },
+    "example": "Tää lafka on auki myöhään yöhön."
   },
   {
     "puhekieli": "Ärrä",
@@ -726,7 +806,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "R-kioski ဆိုင်"
-    }
+    },
+    "example": "Käyn äkkiä Ärrällä hakemassa postipaketin."
   },
   {
     "puhekieli": "räkälä",
@@ -735,7 +816,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အဆင့်နိမ့် ဘား / ဘီယာဆိုင်"
-    }
+    },
+    "example": "Se kulman baari on aikamoinen räkälä."
   },
   {
     "puhekieli": "terde",
@@ -744,7 +826,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဆိုင်အပြင်က ထိုင်ခုံနေရာ"
-    }
+    },
+    "example": "Aurinkoisena päivänä on kiva istua terdellä."
   },
   {
     "puhekieli": "bilettää",
@@ -753,7 +836,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ပါတီလုပ်ရန်"
-    }
+    },
+    "example": "Nuoret tykkäävät bilettää viikonloppuisin."
   },
   {
     "puhekieli": "jorata",
@@ -762,7 +846,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကခုန်ရန်"
-    }
+    },
+    "example": "Mennään klubille joraamaan koko yöksi!"
   },
   {
     "puhekieli": "reivata",
@@ -771,7 +856,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "rave ပွဲတွင် ကရန်"
-    }
+    },
+    "example": "Ne lähti vanhaan varastoon reivaamaan."
   },
   {
     "puhekieli": "kemut",
@@ -780,7 +866,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ပါတီ / ပွဲ"
-    }
+    },
+    "example": "Meidän pihalla on kesällä isot kemut."
   },
   {
     "puhekieli": "kekkerit",
@@ -789,7 +876,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ပါတီ / ပွဲ"
-    }
+    },
+    "example": "Kuka järjestää seuraavat kekkerit?"
   },
   {
     "puhekieli": "hipat",
@@ -798,7 +886,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ပါတီ / ပွဲ"
-    }
+    },
+    "example": "Kiitos kutsusta, teillä oli tosi kivat hipat!"
   },
   {
     "puhekieli": "bailut",
@@ -807,7 +896,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ပါတီ / ပွဲ"
-    }
+    },
+    "example": "Viikonloppuna on taas kovat bailut."
   },
   {
     "puhekieli": "reivit",
@@ -816,7 +906,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "rave ပါတီ"
-    }
+    },
+    "example": "Metsässä järjestettiin kesällä salaiset reivit."
   },
   {
     "puhekieli": "etkot",
@@ -825,7 +916,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ပွဲမစမီ ပါတီ"
-    }
+    },
+    "example": "Meillä on etkot ennen klubille lähtöä."
   },
   {
     "puhekieli": "jatkot",
@@ -834,7 +926,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ပွဲပြီးနောက် ပါတီ"
-    }
+    },
+    "example": "Lähetäänkö vielä jatkoille mun luo?"
   },
   {
     "puhekieli": "tuparit",
@@ -843,7 +936,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အိမ်သစ်တက်ပွဲ"
-    }
+    },
+    "example": "Pidän ensi lauantaina tuparit uudessa asunnossa."
   },
   {
     "puhekieli": "läksärit",
@@ -852,7 +946,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "နှုတ်ဆက်ပွဲ"
-    }
+    },
+    "example": "Järjestettiin työkaverille läksärit ennen muuttoa."
   },
   {
     "puhekieli": "polttarit",
@@ -861,7 +956,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "မင်္ဂလာမဆောင်မီ ပါတီ"
-    }
+    },
+    "example": "Kaverin polttarit on kahden viikon päästä."
   },
   {
     "puhekieli": "poke",
@@ -870,7 +966,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "တံခါးစောင့် / လုံခြုံရေး"
-    }
+    },
+    "example": "Poke tarkisti paperit klubin ovella."
   },
   {
     "puhekieli": "portsari",
@@ -879,7 +976,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "တံခါးစောင့် / လုံခြုံရေး"
-    }
+    },
+    "example": "Portsari toivotti meidät tervetulleiksi."
   },
   {
     "puhekieli": "avekki",
@@ -888,7 +986,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "plus one /အဖော်တစ်ယောက်ခေါ်လာမယ်"
-    }
+    },
+    "example": "Saako kutsujuhliin ottaa avekin mukaan?"
   },
   {
     "puhekieli": "punkku",
@@ -897,7 +996,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဝိုင်နီ"
-    }
+    },
+    "example": "Otetaan ruoan kanssa lasi punkkua."
   },
   {
     "puhekieli": "valkkari",
@@ -906,7 +1006,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ဝိုင်ဖြူ"
-    }
+    },
+    "example": "Kesällä maistuu kylmä valkkari."
   },
   {
     "puhekieli": "skumppa",
@@ -915,7 +1016,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "sparkling wine/ အမြှုပ်ဝိုင်"
-    }
+    },
+    "example": "Skoolataan uudelle työpaikalle skumpalla!"
   },
   {
     "puhekieli": "kessu",
@@ -924,7 +1026,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "စီးကရက်"
-    }
+    },
+    "example": "Hän meni ulos kessulle tauolla."
   },
   {
     "puhekieli": "stenkku",
@@ -933,7 +1036,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "မီးခြစ်"
-    }
+    },
+    "example": "Lainaatko stenkkuu, että saan kynttilän palamaan?"
   },
   {
     "puhekieli": "darra",
@@ -942,7 +1046,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အရက်နာကျခြင်း"
-    }
+    },
+    "example": "Mulla on paha darra, tarviin vaan vettä ja pizzaa."
   },
   {
     "puhekieli": "laatta",
@@ -951,7 +1056,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အန်ဖတ်"
-    }
+    },
+    "example": "Meinas tulla laatta karusellissa."
   },
   {
     "puhekieli": "laatata",
@@ -960,7 +1066,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အန်ရန်"
-    }
+    },
+    "example": "Hänellä oli huono olo ja piti käydä laattaamassa."
   },
   {
     "puhekieli": "morkkis",
@@ -969,7 +1076,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အရက်နာကျခြင်း"
-    }
+    },
+    "example": "Mulla on vähän morkkis eilisestä myöhään valvomisesta."
   },
   {
     "puhekieli": "meitsi",
@@ -978,7 +1086,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကျွန်ုပ် / ငါ"
-    }
+    },
+    "example": "Meitsi lähtee nyt kotiin nukkumaan."
   },
   {
     "puhekieli": "meikä",
@@ -987,7 +1096,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကျွန်ုပ် / ငါ"
-    }
+    },
+    "example": "Meikä voi hoitaa tän homman!"
   },
   {
     "puhekieli": "teitsi",
@@ -996,7 +1106,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "သင် / မင်း"
-    }
+    },
+    "example": "Mihin aikaan teitsi tulee huomenna?"
   },
   {
     "puhekieli": "teikä",
@@ -1005,7 +1116,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "သင် / မင်း"
-    }
+    },
+    "example": "Voiko teikä tulla auttamaan mua?"
   },
   {
     "puhekieli": "heittää lipat",
@@ -1014,7 +1126,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "လဲကျရန်"
-    }
+    },
+    "example": "Varo liukasta jäätä, ettet heitä lippoja!"
   },
   {
     "puhekieli": "pannuttaa",
@@ -1023,7 +1136,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "လဲကျရန် / တိုက်မိကျရန်"
-    }
+    },
+    "example": "Hän pannutti pyörällä märällä tiellä."
   },
   {
     "puhekieli": "delata",
@@ -1032,7 +1146,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "သေရန်"
-    }
+    },
+    "example": "Mun puhelimen akku taisi just delata."
   },
   {
     "puhekieli": "jubailla",
@@ -1041,7 +1156,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "စကားပြောရန်"
-    }
+    },
+    "example": "Oli tosi kiva jubailla pitkästä aikaa!"
   },
   {
     "puhekieli": "lätistä",
@@ -1050,7 +1166,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "စကားများများပြောရန်"
-    }
+    },
+    "example": "Voidaan lätistä myöhemmin, nyt pitää jatkaa töitä."
   },
   {
     "puhekieli": "länkyttää",
@@ -1059,7 +1176,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အပြစ်တင်ပြောရန် / စိတ်ဆိုးပြီးပြောရန်"
-    }
+    },
+    "example": "Lopeta toi turha länkyttäminen."
   },
   {
     "puhekieli": "urputtaa",
@@ -1068,7 +1186,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "တိုင်ကြားရန် / ညည်းညူရန်"
-    }
+    },
+    "example": "Älä urputa joka pikkuasiasta."
   },
   {
     "puhekieli": "fleksata",
@@ -1077,7 +1196,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကြွားရန်"
-    }
+    },
+    "example": "Hän tykkää fleksata uudella kellollaan."
   },
   {
     "puhekieli": "dorka",
@@ -1086,7 +1206,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "မိုက်မဲသူ"
-    }
+    },
+    "example": "Älä tee mitään dorkaa temppua."
   },
   {
     "puhekieli": "urpo",
@@ -1095,7 +1216,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "မိုက်မဲသူ"
-    }
+    },
+    "example": "Se oli aika urpo idea, myönnetään."
   },
   {
     "puhekieli": "jeesata",
@@ -1104,7 +1226,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကူညီရန်"
-    }
+    },
+    "example": "Voitko jeesata mua näiden kassien kanssa?"
   },
   {
     "puhekieli": "jelppiä",
@@ -1113,7 +1236,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကူညီရန်"
-    }
+    },
+    "example": "Mä voin jelppiä sua muutossa lauantaina."
   },
   {
     "puhekieli": "jelpata",
@@ -1122,7 +1246,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကူညီရန်"
-    }
+    },
+    "example": "Jelpataan kaveria, kun hän tarvitsee apua."
   },
   {
     "puhekieli": "dyykata",
@@ -1131,7 +1256,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အမှိုက်ပုံးထဲမှ အသုံးဝင်ပစ္စည်းရှာရန်"
-    }
+    },
+    "example": "Opiskelijat kävivät välillä dyykkaamassa ruokaa."
   },
   {
     "puhekieli": "bunkata",
@@ -1140,7 +1266,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "တစ်ယောက်ယောက်၏နေရာတွင် ညအိပ်ရန်"
-    }
+    },
+    "example": "Voinko mä bunkata sun sohvalla tän yön?"
   },
   {
     "puhekieli": "hiffata",
@@ -1149,7 +1276,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "နားလည်ရန်"
-    }
+    },
+    "example": "Ahaa, nyt mä vihdoin hiffasin tän!"
   },
   {
     "puhekieli": "tsiigata",
@@ -1158,7 +1286,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "ကြည့်ရန်"
-    }
+    },
+    "example": "Tsiigaa miten hieno auringonlasku tuolla on!"
   },
   {
     "puhekieli": "piffata",
@@ -1167,7 +1296,8 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "တစ်ယောက်ယောက်အတွက် ငွေပေးချေရန်"
-    }
+    },
+    "example": "Mä voin piffata sulle tänään kahvit."
   },
   {
     "puhekieli": "pummata",
@@ -1176,6 +1306,7 @@
     "category": "helsinki_slang_or_slangy",
     "definitions": {
       "my": "အခမဲ့တောင်းရန်"
-    }
+    },
+    "example": "Saanko pummata sulta yhden purkan?"
   }
 ]
