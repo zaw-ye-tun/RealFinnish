@@ -71,8 +71,14 @@
   const passageWords = new Map();
   const passageMeanings = new Map();
   const passageLoads = new Map();
+  const readingTitles = new Map();
+  const readingTitleLoads = new Map();
+  const readingPassageCache = new Map();
+  const readingTranslationCache = new Map();
+  let readingIndexPromise = null;
+  let activeReviewPassage = null;
   const isYkiPassageId = (id) => /^(perustaso|keskitaso|ylin-taso)-\d+$/.test(String(id || ""));
-  const isReadingPassageId = (id) => Boolean(id) && readingPassages.some((entry) => entry.id === id);
+  const isReadingPassageId = (id) => /^(a1|a2|b1|b2|c1)-[a-z0-9-]+$/i.test(String(id || ""));
   let resumeFromLibrary = false;
   let libraryView = "saved";
   let libraryReturnPath = null;
@@ -143,6 +149,24 @@
     updateScreenTitle(getActiveScreenName());
     if (reading?.passage?.id && isReadingPassageId(reading.passage.id)) {
       loadPassageGlossary(reading.passage.id, state.language);
+    }
+    if (getActiveScreenName() === "read" && $("#passageList") && !readingTitles.has(state.language)) {
+      loadReadingTitles(state.language).then(() => {
+        $("#passageList")?.querySelectorAll("strong").forEach((node) => {
+          translatedNodes.get(node)?.forEach((update) => update());
+        });
+      });
+    }
+    if (activeReviewPassage && isReadingPassageId(activeReviewPassage.id) && !activeReviewPassage.explanations?.[state.language]) {
+      const targetLang = state.language || "en";
+      loadReadingPassageTranslation(activeReviewPassage.id, targetLang).then((tr) => {
+        if (!activeReviewPassage || !tr) return;
+        activeReviewPassage.explanations = { ...activeReviewPassage.explanations, [targetLang]: tr.explanations };
+        registerPassageGlossary(activeReviewPassage.id, activeReviewPassage.words, targetLang, tr.meanings);
+        read.querySelectorAll(".yki-explanation").forEach((node) => {
+          translatedNodes.get(node)?.forEach((update) => update());
+        });
+      });
     }
     if (getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
       renderLibrary($("#librarySearch")?.value);
@@ -412,14 +436,31 @@
     chart.replaceChildren(goalLine, barsWrap);
   }
 
-  function renderReadList(targetLevel = null) {
+  async function renderReadList(targetLevel = null, isCurrent = () => true) {
     const info = targetLevel && readingLevelByName[targetLevel] ? readingLevelByName[targetLevel] : null;
     if (realFinnishNavigation.ready && !realFinnishNavigation.applying) {
       return realFinnishNavigation.go(info ? '/learning/reading/' + info.slug : '/learning/reading');
     }
+    activeReviewPassage = null;
+    let index;
+    try {
+      index = await loadReadingIndex();
+      if (info) {
+        await Promise.all([
+          loadReadingTitles(state.language),
+          state.language === "en" ? null : loadReadingTitles("en")
+        ]);
+      }
+    } catch {
+      if (!isCurrent()) return;
+      html(read, `<div class="practice-heading"><h1>Reading</h1><p>Couldn’t load passages right now. Check your connection and try again.</p><button class="primary-button" type="button" id="readRetryLoad">Try again</button></div>`);
+      $("#readRetryLoad").onclick = () => renderReadList(targetLevel, isCurrent);
+      return;
+    }
+    if (!isCurrent()) return;
     if (info) {
       readLevel = info.level;
-      const available = readingPassages.filter((passage) => passage.level === info.level);
+      const available = index.levels?.[info.slug] || [];
       html(read, `
         <div class="yki-level-bar"><button class="quiet-button" type="button" id="readBackLevels">Reading levels</button></div>
         <div class="practice-heading"><p class="eyebrow" id="readLevelTag"></p><h1 id="readLevelTitle"></h1></div>
@@ -451,7 +492,7 @@
     const grid = $("#readLevels");
     const guide = $("#readingLevelGuide");
     for (const item of readingLevelInfo) {
-      const count = readingPassages.filter((passage) => passage.level === item.level).length;
+      const count = index.counts?.[item.level] ?? (index.levels?.[item.slug]?.length || 0);
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "mode-tile yki-level-tile";
@@ -497,11 +538,18 @@
     if (personal) {
       group.append(bindCopy(element("strong"), () => passageTitle(passage)));
     } else {
-      const title = bindCopy(element("strong"), () => passage.choiceTitle[state.language]);
+      const title = bindCopy(element("strong"), () => readingChoiceTitle(passage));
       const finnishTitle = element("span", passage.title);
       finnishTitle.lang = "fi";
-      const wordCount = Array.from(readingWords.segment(passage.text)).filter((word) => word.isWordLike).length;
-      const meta = bindCopy(element("span"), () => `${copy(passage.topic)} · ${copy("{count} words", { count: number(wordCount) })}`);
+      const wordCount = typeof passage.wordCount === "number"
+        ? passage.wordCount
+        : Array.from(readingWords.segment(passage.text || "")).filter((word) => word.isWordLike).length;
+      const qCount = passage.questionCount ?? passage.questions?.length ?? 0;
+      const meta = bindCopy(element("span"), () => [
+        copy(passage.topic),
+        copy("{count} words", { count: number(wordCount) }),
+        ...(qCount ? [copy("{count} questions", { count: number(qCount) })] : [])
+      ].join(" · "));
       group.append(title, finnishTitle, meta);
     }
     launch.append(group);
@@ -515,7 +563,13 @@
   }
 
   function openPassage(passage, options = {}) {
-    if (realFinnishNavigation.ready && !realFinnishNavigation.applying && !options.host) return realFinnishNavigation.go(realFinnishNavigation.readPath(passage));
+    if (realFinnishNavigation.ready && !realFinnishNavigation.applying && !options.host && !options.skipNav) {
+      return realFinnishNavigation.go(realFinnishNavigation.readPath(passage));
+    }
+    if (!passage.text && isReadingPassageId(passage.id)) {
+      return loadReadingPassage(passage.id, state.language).then((full) => openPassage(full, { ...options, skipNav: true }));
+    }
+    activeReviewPassage = null;
     const previousHost = read;
     closeReading();
     previousHost.replaceChildren();
@@ -734,6 +788,98 @@
     }
   }
 
+  function loadReadingIndex() {
+    if (!readingIndexPromise) {
+      readingIndexPromise = fetch("./data/reading/index.json")
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .catch((err) => {
+          readingIndexPromise = null;
+          throw err;
+        });
+    }
+    return readingIndexPromise;
+  }
+
+  async function loadReadingTitles(lang) {
+    const code = String(lang || "en").toLowerCase() || "en";
+    if (readingTitles.has(code)) return readingTitles.get(code);
+    if (!readingTitleLoads.has(code)) {
+      readingTitleLoads.set(code, fetch(`./data/reading/translations/${encodeURIComponent(code)}/index.json`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.titles) readingTitles.set(code, data.titles);
+          return data?.titles || null;
+        })
+        .catch(() => null)
+        .finally(() => { readingTitleLoads.delete(code); }));
+    }
+    const titles = await readingTitleLoads.get(code);
+    if (titles || code === "en") return titles || {};
+    return loadReadingTitles("en");
+  }
+
+  function readingChoiceTitle(passage) {
+    const code = String(state.language || "en").toLowerCase() || "en";
+    return readingTitles.get(code)?.[passage.id]
+      || readingTitles.get("en")?.[passage.id]
+      || passage.localizedTitle?.[code]
+      || passage.localizedTitle?.en
+      || passage.choiceTitle?.[code]
+      || passage.choiceTitle?.en
+      || passage.title;
+  }
+
+  async function loadReadingPassageTranslation(id, lang) {
+    const code = String(lang || "en").toLowerCase() || "en";
+    const cacheKey = `${id}:${code}`;
+    if (!readingTranslationCache.has(cacheKey)) {
+      const request = fetch(`./data/reading/translations/${encodeURIComponent(code)}/${encodeURIComponent(id)}.json`)
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null);
+      readingTranslationCache.set(cacheKey, request);
+    }
+    const tr = await readingTranslationCache.get(cacheKey);
+    if (tr || code === "en") return tr;
+    return loadReadingPassageTranslation(id, "en");
+  }
+
+  async function loadReadingPassage(id, lang = state.language) {
+    const code = String(lang || "en").toLowerCase() || "en";
+    if (!readingPassageCache.has(id)) {
+      const request = fetch(`./data/reading/passages/${encodeURIComponent(id)}.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .catch((err) => {
+          readingPassageCache.delete(id);
+          throw err;
+        });
+      readingPassageCache.set(id, request);
+    }
+    const [base, tr, trEn] = await Promise.all([
+      readingPassageCache.get(id),
+      loadReadingPassageTranslation(id, code),
+      code === "en" ? null : loadReadingPassageTranslation(id, "en")
+    ]);
+    const explanations = {
+      ...(trEn?.explanations ? { en: trEn.explanations } : {}),
+      ...(tr?.explanations ? { [code]: tr.explanations } : {})
+    };
+    const localizedTitle = {
+      ...(trEn?.title ? { en: trEn.title } : {}),
+      ...(tr?.title ? { [code]: tr.title } : {})
+    };
+    registerPassageGlossary(id, base.words, "en", trEn?.meanings || tr?.meanings);
+    if (tr?.meanings && code !== "en") {
+      registerPassageGlossary(id, base.words, code, tr.meanings);
+    }
+    return { ...base, localizedTitle, explanations };
+  }
+
   function loadPassageGlossary(passageId, lang = state.language) {
     const id = String(passageId || "");
     const code = String(lang || "en").toLowerCase() || "en";
@@ -791,6 +937,25 @@
 
   function curatedDefinition(term, passageId, passage) {
     const key = wordKey(term);
+    const id = passageId || passage?.id;
+    const words = id ? passageWords.get(id) : null;
+    const wordPair = Object.hasOwn(words || {}, key) && words[key];
+    if (wordPair) {
+      const enMeanings = passageMeanings.get(`${id}:en`);
+      const myMeanings = passageMeanings.get(`${id}:my`);
+      const langMeanings = passageMeanings.get(`${id}:${state.language}`);
+      const meaning = (Object.hasOwn(enMeanings || {}, key) ? enMeanings[key] : undefined)
+        || (Object.hasOwn(langMeanings || {}, key) ? langMeanings[key] : undefined);
+      const my = Object.hasOwn(myMeanings || {}, key) ? myMeanings[key] : undefined;
+      const localized = Object.hasOwn(langMeanings || {}, key) ? langMeanings[key] : undefined;
+      return {
+        lemma: wordPair[0],
+        ...(meaning ? { meaning } : {}),
+        ...(my ? { my } : {}),
+        ...(state.language !== "en" && state.language !== "my" && localized ? { localized } : {}),
+        ...(wordPair[1] ? { example: wordPair[1] } : {})
+      };
+    }
     const legacy = passage?.glossary && Object.hasOwn(passage.glossary, key) && passage.glossary[key];
     if (legacy) {
       return {
@@ -800,25 +965,7 @@
         ...(legacy[3] ? { example: legacy[3] } : {})
       };
     }
-    const id = passageId || passage?.id;
-    if (!id) return null;
-    const words = passageWords.get(id);
-    const wordPair = Object.hasOwn(words || {}, key) && words[key];
-    if (!wordPair) return null;
-    const enMeanings = passageMeanings.get(`${id}:en`);
-    const myMeanings = passageMeanings.get(`${id}:my`);
-    const langMeanings = passageMeanings.get(`${id}:${state.language}`);
-    const meaning = (Object.hasOwn(enMeanings || {}, key) ? enMeanings[key] : undefined)
-      || (Object.hasOwn(langMeanings || {}, key) ? langMeanings[key] : undefined);
-    const my = Object.hasOwn(myMeanings || {}, key) ? myMeanings[key] : undefined;
-    const localized = Object.hasOwn(langMeanings || {}, key) ? langMeanings[key] : undefined;
-    return {
-      lemma: wordPair[0],
-      ...(meaning ? { meaning } : {}),
-      ...(my ? { my } : {}),
-      ...(state.language !== "en" && state.language !== "my" && localized ? { localized } : {}),
-      ...(wordPair[1] ? { example: wordPair[1] } : {})
-    };
+    return null;
   }
 
   function definition(term, passage) {
@@ -904,6 +1051,7 @@
       .filter((session) => session.passageId === passage.id && session.durationMs > 0)
       .sort((left, right) => right.completedAt.localeCompare(left.completedAt))[0];
     closeReading();
+    activeReviewPassage = passage;
     html(read, `
       <div class="practice-heading"><h1>Reading review</h1><p id="readSummary"></p></div>
       <div id="comprehension"></div>
@@ -912,23 +1060,112 @@
     bindCopy($("#readSummary"), () => [passageTitle(passage), elapsed ? displayTime(elapsed) : copy("Untimed"), copy("{count} saved", { count: number(saved.size) })].join(" · "));
     if (previous) $("#readSummary").after(bindCopy(element("p", undefined, "muted"), () => copy("Previous timed reading · {time}", { time: displayTime(previous.durationMs) })));
     const check = $("#comprehension");
-    if (passage.check) {
-      const [question, options, correct] = passage.check;
-      const answers = element("div", undefined, "answer-options");
-      const result = element("p");
-      result.setAttribute("role", "status");
-      options.forEach((option, index) => answers.append(button(option, () => {
-        if (index !== correct) {
-          setCopy(result, "Try again. You can look back at the passage.");
-          return;
-        }
-        setCopy(result, "Correct. Today’s reading goal is complete.");
-        answers.querySelectorAll("button").forEach((answer) => { answer.disabled = true; });
-        record("reading", 1, { ...details, qualified: true }, sessionId);
-      }, "quiet-button", false)));
-      const questionText = element("p", question);
-      questionText.lang = answers.lang = "fi";
-      check.append(label("h2", "Check your understanding"), questionText, answers, result);
+    const questions = Array.isArray(passage.questions) && passage.questions.length
+      ? passage.questions
+      : passage.check
+        ? [{ prompt: passage.check[0], options: passage.check[1], answer: passage.check[2] }]
+        : null;
+    if (questions) {
+      const form = element("form", undefined, "yki-questions");
+      const headingWrap = element("div", undefined, "practice-heading");
+      const title = label("h2", "Check your understanding");
+      title.tabIndex = -1;
+      headingWrap.append(title);
+      const summary = element("p", "", "yki-summary");
+      summary.id = "readCheckSummary";
+      summary.setAttribute("role", "status");
+      summary.tabIndex = -1;
+      form.append(headingWrap, summary);
+
+      let submitted = false;
+      let submittedAnswers = {};
+      const results = [];
+
+      questions.forEach((q, qi) => {
+        const fieldset = element("fieldset", undefined, "yki-question");
+        const legend = element("legend", `${qi + 1}. ${q.prompt}`);
+        legend.lang = "fi";
+        fieldset.append(legend);
+        q.options.forEach((optText, oj) => {
+          const optLabel = element("label", undefined, "yki-option");
+          const input = element("input");
+          input.type = "radio";
+          input.name = `q${qi}`;
+          input.value = String(oj);
+          input.required = true;
+          input.setAttribute("aria-describedby", `readExplanation${qi}`);
+          const span = element("span", optText);
+          span.lang = "fi";
+          optLabel.append(input, span);
+          fieldset.append(optLabel);
+        });
+        const resultBox = element("div", undefined, "yki-result");
+        resultBox.hidden = true;
+        const verdict = element("p", "", "yki-verdict");
+        const explanation = element("p", "", "yki-explanation");
+        explanation.id = `readExplanation${qi}`;
+        resultBox.append(verdict, explanation);
+        fieldset.append(resultBox);
+        form.append(fieldset);
+        results.push({ fieldset, resultBox, verdict, explanation, q, qi });
+      });
+
+      const submitBtn = label("button", "Check answers", "primary-button");
+      submitBtn.type = "submit";
+      form.append(submitBtn);
+
+      const refreshCheckFeedback = () => {
+        results.forEach(({ fieldset, resultBox, verdict, explanation, q, qi }) => {
+          const chosen = submittedAnswers[qi];
+          const right = String(chosen) === String(q.answer);
+          resultBox.hidden = !submitted;
+          if (submitted) fieldset.dataset.verdict = right ? "correct" : "wrong";
+          else delete fieldset.dataset.verdict;
+          fieldset.querySelectorAll(".yki-option").forEach((optionNode, oj) => {
+            optionNode.classList.toggle("is-correct", submitted && right && oj === q.answer);
+            optionNode.classList.toggle("is-wrong", submitted && !right && String(chosen) === String(oj));
+          });
+          bindCopy(verdict, () => {
+            if (!submitted) return "";
+            return right ? copy("Correct") : copy("Incorrect. Try again.");
+          });
+          bindCopy(explanation, () => {
+            if (!(submitted && right)) return "";
+            const lang = state.language || "en";
+            const list = passage.explanations?.[lang] || passage.explanations?.en || [];
+            const text = list[qi] || q.explanation?.[lang] || q.explanation?.en || "";
+            return text ? copy("Explanation: {explanation}", { explanation: text }) : "";
+          });
+          bindCopy(explanation, () => (passage.explanations?.[state.language] ? state.language : "en"), "lang");
+        });
+        bindCopy(submitBtn, () => copy(submitted ? "Check answers again" : "Check answers"));
+        bindCopy(summary, () => {
+          if (!submitted) return "";
+          const correct = questions.filter((q, qi) => String(submittedAnswers[qi]) === String(q.answer)).length;
+          const summaryKey = correct < questions.length
+            ? "{correct} / {total} correct · {percent}%. Try the incorrect questions again."
+            : "{correct} / {total} correct · {percent}%. Review the explanations below.";
+          return copy(summaryKey, {
+            correct: number(correct),
+            total: number(questions.length),
+            percent: number(Math.round((correct / questions.length) * 100))
+          });
+        });
+      };
+
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        submittedAnswers = Object.fromEntries(questions.map((_, qi) => [qi, data.get(`q${qi}`) ?? ""]));
+        submitted = true;
+        refreshCheckFeedback();
+        const correct = questions.filter((q, qi) => String(submittedAnswers[qi]) === String(q.answer)).length;
+        if (correct === questions.length) record("reading", 1, { ...details, qualified: true }, sessionId);
+        summary.focus();
+      };
+
+      refreshCheckFeedback();
+      check.append(form);
       const original = element("details", undefined, "form-panel");
       original.append(label("summary", "Look back at the passage"));
       const text = element("p", passage.text, "original-text");
@@ -945,7 +1182,7 @@
     list.append(...items.map(([key, item]) => wordCard(key, item)));
     if (!items.length) list.append(label("p", "No words saved this time.", "muted"));
     $("#reviewActions").append(
-      button("Read again", () => openPassage(passage), "primary-button"),
+      button("Read again", () => openPassage(passage, { skipNav: true }), "primary-button"),
       button("Open Library", () => go("library")),
       button("All texts", () => renderReadList(passage.level || null))
     );
@@ -1035,7 +1272,11 @@
   }
 
   function wordDetails(item) {
-    const passage = readingPassages.find((entry) => entry.id === item.passageId);
+    const passage = reading?.passage?.id === item.passageId
+      ? reading.passage
+      : activeReviewPassage?.id === item.passageId
+        ? activeReviewPassage
+        : null;
     const curated = curatedDefinition(item.term, item.passageId, passage);
     if (curated) {
       return !item.custom && !item.ai ? { ...item, ...curated } : { ...curated, ...item };
@@ -1928,17 +2169,54 @@
       reading:reading ? {passageId:reading.passage.id,elapsed:elapsedReading(),saved:[...reading.saved],settingsOpen:!$('#readerSettings')?.hidden} : null,
       drill:drill ? structuredClone(drill) : null
     }),
-    restoreRoute(route,saved) {
+    async restoreRoute(route, saved, isCurrent = () => true) {
       readLevel = levels.includes(route.level) ? route.level : (route.mode === 'read' ? null : saved?.readLevel || readLevel);
       speakLevel = saved?.speakLevel || speakLevel;
       previewSeconds = saved?.previewSeconds || previewSeconds;
       if (route.mode === 'read') {
         if (route.passageId) {
-          const passage = readingPassages.find(p => p.id === route.passageId) || practiceStore.get('passage:'+route.passageId);
+          let passage = practiceStore.get('passage:' + route.passageId);
+          if (!passage) {
+            let index;
+            try {
+              index = await loadReadingIndex();
+            } catch {
+              if (!isCurrent()) return;
+              closeReading();
+              read.replaceChildren();
+              html(read, `<div class="practice-heading"><h1>Reading</h1><p>Couldn’t load passages right now. Check your connection and try again.</p><button class="primary-button" type="button" id="readRetryLoad">Try again</button></div>`);
+              $("#readRetryLoad").onclick = () => realFinnishNavigation.go(route.path, { replace: true });
+              return;
+            }
+            if (!isCurrent()) return;
+            const summary = Object.values(index.levels || {}).flat().find((p) => p.id === route.passageId);
+            if (!summary) {
+              closeReading();
+              read.replaceChildren();
+              showScreen('notFound');
+              return;
+            }
+            try {
+              passage = await loadReadingPassage(summary.id, state.language);
+            } catch {
+              if (!isCurrent()) return;
+              closeReading();
+              read.replaceChildren();
+              html(read, `<div class="practice-heading"><h1>Reading</h1><p>Couldn’t load passages right now. Check your connection and try again.</p><button class="primary-button" type="button" id="readRetryLoad">Try again</button></div>`);
+              $("#readRetryLoad").onclick = () => realFinnishNavigation.go(route.path, { replace: true });
+              return;
+            }
+            if (!isCurrent()) return;
+          }
           readLevel = passage?.level || null;
           if (reading?.passage.id !== passage.id || !$('#reader')) openPassage(passage);
           restoreReader(saved);
-        } else { const host=read; closeReading(); host.replaceChildren(); renderReadList(readLevel); }
+        } else {
+          const host = read;
+          closeReading();
+          host.replaceChildren();
+          await renderReadList(readLevel, isCurrent);
+        }
       }
       if (route.mode === 'library') {
         libraryView = saved?.libraryView || libraryView;

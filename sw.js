@@ -1,4 +1,4 @@
-const CACHE_NAME = "realfinnish-v2-routes-16";
+const CACHE_NAME = "realfinnish-v2-routes-21";
 const APP_ASSETS = [
   "./",
   "./index.html",
@@ -15,7 +15,7 @@ const APP_ASSETS = [
   "./data/yki/index.json",
   "./practice-store.js",
   "./practice-content.js",
-  "./reading-catalogue.js",
+  "./data/reading/index.json",
   "./practice-language.js",
   "./firebase-config.js",
   "./data/puhekieli.json",

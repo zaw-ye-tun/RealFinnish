@@ -22,7 +22,7 @@ const realFinnishNavigation = (() => {
     if (path.startsWith(paths.read + '/')) {
       const id = decodeURIComponent(path.slice(paths.read.length+1));
       if (['a1', 'a2', 'b1', 'b2', 'c1'].includes(id.toLowerCase())) return {mode:'read', path, level: id.toUpperCase()};
-      if (readingPassages.some(p => p.id === id) || practiceStore.get('passage:'+id)) return {mode:'read',path,passageId:id};
+      if (id) return {mode:'read',path,passageId:id};
     }
     if (path === '/learning/speaking/practice') return {mode:'speak',path,drill:true};
     const match = path.match(/^\/learning\/vocabulary\/([^/]+)(?:\/(study|practice|result))?$/);
@@ -66,7 +66,7 @@ const realFinnishNavigation = (() => {
       else {
         showScreen(route.mode);
         if (route.mode === 'yki') await window.realFinnishYki.restoreRoute(route,saved?.yki,saved?.practice,() => ticket === serial);
-        else window.realFinnishPractice.restoreRoute(route,saved?.practice);
+        else await window.realFinnishPractice.restoreRoute(route,saved?.practice,() => ticket === serial);
       }
       if (ticket !== serial) return;
       current = entry;
