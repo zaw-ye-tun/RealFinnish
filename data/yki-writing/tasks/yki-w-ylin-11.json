@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-11",
+  "level": "Ylin taso",
+  "taskNumber": 11,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Culture, Language and Identity",
+    "my": "ယဉ်ကျေးမှု၊ ဘာသာစကားနှင့် ဝိသေသလက္ခဏာ"
+  },
+  "taskType": {
+    "en": "Cultural Essay",
+    "my": "ယဉ်ကျေးမှုဆိုင်ရာ စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Kieli, käännökset ja identiteetti",
+    "en": "Minority Languages, Translation, and Cultural Identity",
+    "my": "လူနည်းစု ဘာသာစကားများ၊ ဘာသာပြန်ဆိုမှုနှင့် ယဉ်ကျေးမှုဆိုင်ရာ ဝိသေသလက္ခဏာ"
+  },
+  "promptFi": "Kulttuuripoliittisessa keskustelussa pohditaan säännöllisesti pienten kielialueiden ja vähemmistökielten tulevaisuutta globalisoituvassa mediaympäristössä, jossa valtaosa sisällöistä tuotetaan maailmanlaajuisilla valtakielillä. Joidenkin kriitikoiden mukaan laajamittainen kääntäminen ja kansainvälisen kulttuurin kuluttaminen yhdenmukaistavat ajattelutapoja ja heikentävät paikallisten kielten omaleimaisuutta. Toiset taas näkevät korkeatasoisen käännöskirjallisuuden ja monikielisen vuorovaikutuksen keskeisenä voimavarana, joka rikastuttaa äidinkieltä ja avaa kulttuuri-identiteettiä uusiin suuntiin. Kirjoita kulttuurilehteen pohdiskeleva essee kielen, kääntämisen ja identiteetin välisestä vuorovaikutuksesta. Tekstiltä edellytetään sävykästä tyyliä, syvällistä ajattelua ja rikasta suomen kieltä.",
+  "bulletsFi": [
+    "Pohdi, miten pienet kielet ja vähemmistökielet muovaavat yksilön ja yhteisön kulttuuri-identiteettiä.",
+    "Vertaile globalisaation ja käännöskulttuurin mahdollisesti yhtenäistäviä sekä rikastuttavia vaikutuksia.",
+    "Arvioi julkisen kulttuuripolitiikan tai kieliyhteisön omaa roolia kielellisen monimuotoisuuden elinvoimaisuuden tukemisessa."
+  ],
+  "rubricFocus": [
+    "Expressive yet disciplined cultural-essay style suited for C1/C2 assessment",
+    "Nuanced exploration of cultural homogenization vs linguistic cross-pollination",
+    "Rich lexical range, idiomatic precision, and cohesive thematic development"
+  ],
+  "source": "RealFinnish"
+}

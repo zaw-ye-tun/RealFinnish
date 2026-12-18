@@ -94,9 +94,48 @@
     return { ...base, explanations };
   }
 
+  function skillPicker() {
+    active = null;
+    level = null;
+    window.realFinnishYkiWriting?.cleanup?.();
+    html(screen, `<div class="practice-heading"><h1>YKI Training</h1><p>Choose Reading comprehension or a timed real-exam Writing simulation.</p></div>
+      <div class="mode-grid yki-skill-grid" id="ykiSkills"></div>`);
+    const grid = screen.querySelector('#ykiSkills');
+    const skills = [
+      {
+        slug: 'reading',
+        path: '/yki/reading',
+        tag: 'Three levels',
+        title: 'YKI Reading',
+        summary: 'Original YKI-style reading passages and comprehension questions.'
+      },
+      {
+        slug: 'writing',
+        path: '/yki/writing',
+        tag: 'Real-exam timer',
+        title: 'YKI Writing',
+        summary: 'Timed writing exam tasks with instant AI Tutor feedback.'
+      }
+    ];
+    for (const item of skills) {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'mode-tile yki-skill-tile';
+      tile.dataset.ykiSkill = item.slug;
+      tile.innerHTML = `<span class="tile-tag"></span><strong></strong><span class="yki-level-summary"></span>`;
+      bindCopy(tile.querySelector('.tile-tag'), () => copy(item.tag));
+      bindCopy(tile.querySelector('strong'), () => copy(item.title));
+      bindCopy(tile.querySelector('.yki-level-summary'), () => copy(item.summary));
+      tile.onclick = () => realFinnishNavigation.go(item.path);
+      grid.append(tile);
+    }
+  }
+
   function levelPicker(counts = {}) {
     active = null;
-    html(screen, `<div class="practice-heading"><h1>YKI Training</h1><p>Choose a YKI level to see its reading passages and comprehension questions.</p></div>
+    window.realFinnishYkiWriting?.cleanup?.();
+    html(screen, `<div class="yki-level-bar"><button class="quiet-button" type="button" id="ykiBackSkills">YKI Training</button></div>
+      <div class="practice-heading"><h1>YKI Reading</h1><p>Choose a YKI level to see its reading passages and comprehension questions.</p></div>
       <div class="mode-grid yki-level-grid" id="ykiLevels"></div>
       <div class="reading-level-panel yki-level-panel">
         <details class="reading-level-guide"><summary>What do these levels mean?</summary>
@@ -104,6 +143,7 @@
           <dl id="ykiLevelGuide"></dl>
         </details>
       </div>`);
+    screen.querySelector('#ykiBackSkills').onclick = () => realFinnishNavigation.go('/yki');
     const grid = screen.querySelector('#ykiLevels');
     const guide = screen.querySelector('#ykiLevelGuide');
     for (const info of levelInfo) {
@@ -117,7 +157,7 @@
       bindCopy(tile.querySelector('strong'), () => copy(info.name));
       bindCopy(tile.querySelector('.yki-level-summary'), () => copy(info.summary));
       bindCopy(tile.querySelector('.yki-level-count'), () => typeof count === 'number' ? copy('{count} passages', { count: number(count) }) : '');
-      tile.onclick = () => realFinnishNavigation.go('/yki/' + info.slug);
+      tile.onclick = () => realFinnishNavigation.go('/yki/reading/' + info.slug);
       grid.append(tile);
 
       const dt = document.createElement('dt');
@@ -138,7 +178,7 @@
     bindCopy(screen.querySelector('#ykiLevelTag'), () => copy(info.tag));
     bindCopy(screen.querySelector('#ykiLevelTitle'), () => copy(info.name));
     bindCopy(screen.querySelector('#ykiTaskCount'), () => copy('{count} passages', { count: number(tasks.length) }));
-    screen.querySelector('#ykiBackLevels').onclick = () => realFinnishNavigation.go('/yki');
+    screen.querySelector('#ykiBackLevels').onclick = () => realFinnishNavigation.go('/yki/reading');
     for (const passage of tasks) {
       const saved = practiceStore.get('yki-attempt:' + passage.id);
       const row = document.createElement('div'); row.className = 'passage-row';
@@ -220,7 +260,12 @@
     screen.querySelector('.reader-page').append(source);
   }
 
-  document.addEventListener('realfinnish:identity', () => { active = null; level = null; screen.replaceChildren(); });
+  document.addEventListener('realfinnish:identity', () => {
+    active = null;
+    level = null;
+    window.realFinnishYkiWriting?.cleanup?.();
+    screen.replaceChildren();
+  });
   document.addEventListener('realfinnish:language', () => {
     if (!active) return;
     const code = state.language || 'en';
@@ -240,8 +285,28 @@
     });
   });
   window.realFinnishYki = {
-    captureRoute: () => ({level,passageId:active?.id}),
+    captureRoute: () => ({
+      level,
+      passageId: active?.id,
+      writing: window.realFinnishYkiWriting?.captureRoute?.() || null
+    }),
     async restoreRoute(route, saved, practice, isCurrent = () => true) {
+      if (route.skill === 'writing') {
+        active = null;
+        level = null;
+        window.realFinnishPractice.closeReader();
+        if (window.realFinnishYkiWriting?.restoreRoute) {
+          await window.realFinnishYkiWriting.restoreRoute(route, saved?.writing, isCurrent);
+        }
+        return;
+      }
+      window.realFinnishYkiWriting?.cleanup?.();
+      if (!route.skill) {
+        window.realFinnishPractice.closeReader();
+        screen.replaceChildren();
+        skillPicker();
+        return;
+      }
       level = route.level || null;
       let index;
       try {
@@ -262,7 +327,10 @@
       }
       const tasks = index.levels?.[levelSlug(level)] || [];
       const summary = route.passageSlug
-        ? tasks.find(p => realFinnishNavigation.ykiPath(p) === route.path)
+        ? tasks.find(p => {
+            const full = realFinnishNavigation.ykiPath(p);
+            return full === route.path || full.replace('/yki/reading/', '/yki/') === route.path;
+          })
         : route.passageId
           ? tasks.find(p => p.id === route.passageId)
           : null;

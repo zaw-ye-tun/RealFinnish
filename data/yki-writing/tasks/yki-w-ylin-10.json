@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-10",
+  "level": "Ylin taso",
+  "taskNumber": 10,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Workplace Well-being Strategy",
+    "my": "လုပ်ငန်းခွင် ကျန်းမာပျော်ရွှင်ရေး မဟာဗျူဟာ"
+  },
+  "taskType": {
+    "en": "Strategic Recommendation Memo",
+    "my": "မဟာဗျူဟာမြောက် အကြံပြုချက် မှတ်တမ်း"
+  },
+  "title": {
+    "fi": "Muistio työuupumuksen ehkäisystä",
+    "en": "Strategic Memo on Preventing Workplace Burnout",
+    "my": "လုပ်ငန်းခွင် ပင်ပန်းနွမ်းနယ်မှု (Burnout) ကာကွယ်ရေး မဟာဗျူဟာ မှတ်တမ်း"
+  },
+  "promptFi": "Toimit suuren asiantuntijaorganisaation työhyvinvointityöryhmän edustajana, ja johtoryhmä on pyytänyt sinulta strategisen muistion henkilöstön kasvaneen työuupumusriskin hillitsemiseksi. Osa johdosta uskoo, että ongelmaa voidaan ratkaista ensisijaisesti yksilöllisillä hyvinvointipalveluilla, kuten stressinhallintakursseilla ja liikuntaeduilla. Työryhmän selvitykset kuitenkin osoittavat, että uupumuksen taustalla ovat usein työn sirpaleisuus, jatkuva tavoitettavuuden kulttuuri ja epäselvät prioriteetit. Laadi johtoryhmälle suunnattu tiivis ja asiantunteva suositusmuistio kestävistä toimenpiteistä. Käytä jäsentelyltään selkeää, vakuuttavaa ja organisaation johtotasolle sopivaa asiakirjakieltä.",
+  "bulletsFi": [
+    "Arvioi yksilökeskeisten hyvinvointitoimien riittävyyttä suhteessa työn organisatorisiin kuormitustekijöihin.",
+    "Huomioi johdon mahdolliset vastaväitteet koskien tuottavuustavoitteita, asiakaslupauksia ja resurssirajoitteita.",
+    "Esitä konkreettisia, mitattavia ja realistisia muutoksia johtamiskäytäntöihin sekä työn rakenteisiin."
+  ],
+  "rubricFocus": [
+    "Executive memo register combining analytical clarity with actionable strategy",
+    "Reconciliation of employee well-being with organizational productivity demands",
+    "Concise, high-density Finnish prose with disciplined structural organization"
+  ],
+  "source": "RealFinnish"
+}

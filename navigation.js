@@ -5,7 +5,8 @@ const realFinnishNavigation = (() => {
   const identity = () => practiceStore.account().user?.uid || 'guest';
   const uid = () => crypto.randomUUID();
   const slug = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const ykiPath = passage => `/yki/${passage.level === 'Ylin taso' ? 'ylin-taso' : passage.level.toLowerCase()}/${slug(passage.title)}-${passage.id.split('-').at(-1)}`;
+  const ykiPath = passage => `/yki/reading/${passage.level === 'Ylin taso' ? 'ylin-taso' : passage.level.toLowerCase()}/${slug(passage.title)}-${passage.id.split('-').at(-1)}`;
+  const ykiWritingPath = task => `/yki/writing/${task.level === 'Ylin taso' ? 'ylin-taso' : task.level.toLowerCase()}/${slug(task.title?.fi || task.id)}-${task.id.split('-').at(-1)}`;
   const readPath = passage => '/learning/reading/' + encodeURIComponent(passage.id);
   const vocabularyPath = (category, stage = 'setup') => '/learning/vocabulary/' + encodeURIComponent(category) + (stage === 'setup' ? '' : '/' + stage);
 
@@ -13,11 +14,26 @@ const realFinnishNavigation = (() => {
     const url = new URL(value, location.origin);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     for (const [mode, base] of Object.entries(paths)) if (path === base) return {mode, path, level: url.searchParams.get('level')?.toUpperCase() || null};
+    const levelMap = {'perustaso':'Perustaso','keskitaso':'Keskitaso','ylin-taso':'Ylin taso'};
     const parts = path.split('/');
-    const level = {'perustaso':'Perustaso','keskitaso':'Keskitaso','ylin-taso':'Ylin taso'}[parts[2]];
-    if (level && parts[1] === 'yki') {
-      if (parts.length === 3) return {mode:'yki', path, level};
-      if (parts.length === 4 && parts[3]) return {mode:'yki', path, level, passageSlug: parts[3]};
+    if (parts[1] === 'yki') {
+      if (parts[2] === 'reading') {
+        const level = levelMap[parts[3]];
+        if (parts.length === 3) return {mode:'yki', skill:'reading', path};
+        if (level && parts.length === 4) return {mode:'yki', skill:'reading', path, level};
+        if (level && parts.length === 5 && parts[4]) return {mode:'yki', skill:'reading', path, level, passageSlug: parts[4]};
+      }
+      if (parts[2] === 'writing') {
+        const level = levelMap[parts[3]];
+        if (parts.length === 3) return {mode:'yki', skill:'writing', path};
+        if (level && parts.length === 4) return {mode:'yki', skill:'writing', path, level};
+        if (level && parts.length === 5 && parts[4]) return {mode:'yki', skill:'writing', path, level, writingTaskSlug: parts[4]};
+      }
+      const legacyLevel = levelMap[parts[2]];
+      if (legacyLevel) {
+        if (parts.length === 3) return {mode:'yki', skill:'reading', path, level: legacyLevel};
+        if (parts.length === 4 && parts[3]) return {mode:'yki', skill:'reading', path, level: legacyLevel, passageSlug: parts[3]};
+      }
     }
     if (path.startsWith(paths.read + '/')) {
       const id = decodeURIComponent(path.slice(paths.read.length+1));
@@ -91,7 +107,8 @@ const realFinnishNavigation = (() => {
   }
   function screenPath(mode) {
     if (['setup','study','practice','result'].includes(mode) && state.activeCategory) return vocabularyPath(state.activeCategory.id,mode);
-    if (getActiveScreenName() === 'library' && ['read','yki'].includes(mode)) return window.realFinnishPractice.readerRoute() || paths[mode];
+    if (getActiveScreenName() === 'library' && mode === 'read') return window.realFinnishPractice.readerRoute() || paths[mode];
+    if (getActiveScreenName() === 'library' && mode === 'yki') return window.realFinnishPractice.readerRoute() || window.realFinnishYkiWriting?.activePath?.() || paths[mode];
     return paths[mode] || '/';
   }
   function back(fallback = '/') {
@@ -136,5 +153,5 @@ const realFinnishNavigation = (() => {
     document.addEventListener('realfinnish:identity',() => { snapshots.clear(); current = null; void go('/',{replace:true}); });
     void render(entry);
   }
-  return {get ready(){return ready;},get applying(){return applying;},go,back,start,screenPath,readPath,ykiPath,vocabularyPath};
+  return {get ready(){return ready;},get applying(){return applying;},go,back,start,screenPath,readPath,ykiPath,ykiWritingPath,vocabularyPath};
 })();

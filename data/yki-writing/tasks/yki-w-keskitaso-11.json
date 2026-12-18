@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-11",
+  "level": "Keskitaso",
+  "taskNumber": 11,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Job hunting & work life",
+    "my": "အလုပ်ရှာဖွေခြင်းနှင့် လုပ်ငန်းခွင်"
+  },
+  "taskType": {
+    "en": "Formal job inquiry email",
+    "my": "တရားဝင် အလုပ်အကိုင် စုံစမ်းမေးမြန်းစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Tiedustelu työpaikasta tai harjoittelupaikasta suomalaisessa yrityksessä",
+    "en": "Inquiry to a Finnish employer about a job or internship listing",
+    "my": "ဖင်လန်အလုပ်ရှင်တစ်ဦးထံ အလုပ် သို့မဟုတ် အလုပ်သင်နေရာအကြောင်း စုံစမ်းမေးမြန်းစာ"
+  },
+  "promptFi": "Olet huomannut kiinnostavan työ- tai harjoittelupaikkailmoituksen suomalaisessa yrityksessä, ja ala vastaa omaa koulutustasi. Ilmoituksessa jäi kuitenkin muutama tärkeä yksityiskohta epäselväksi, kuten työtehtävien sisältö, kielitaitovaatimus ja aloitusaika. Kirjoita yrityksen yhteyshenkilölle kohtelias tiedusteluviesti ennen varsinaisen hakemuksen lähettämistä.",
+  "bulletsFi": [
+    "Kerro lyhyesti taustastasi ja siitä, mikä ilmoituksessa herätti kiinnostuksesi.",
+    "Esitä kaksi tai kolme selkeää kysymystä esimerkiksi työn sisällöstä, kielitaidosta tai aikataulusta.",
+    "Tiedustele, miten hakuprosessi etenee ja milloin hakemus kannattaa lähettää."
+  ],
+  "rubricFocus": [
+    "Polite, concise professional inquiry register appropriate for a Finnish employer",
+    "Relevant self-introduction linking background to the advertised role",
+    "Clear, well-organized questions regarding job details, language needs, and timeline"
+  ],
+  "source": "RealFinnish"
+}

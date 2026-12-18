@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-perustaso-03",
+  "level": "Perustaso",
+  "taskNumber": 3,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Relationships & Gratitude",
+    "my": "လူမှုဆက်ဆံရေးနှင့် ကျေးဇူးတင်စကား"
+  },
+  "taskType": {
+    "en": "Thank-You Note",
+    "my": "ကျေးဇူးတင်စာ"
+  },
+  "title": {
+    "fi": "Kiitosviesti ystävälle",
+    "en": "Thank-You Message to a Friend",
+    "my": "သူငယ်ချင်းထံ ကျေးဇူးတင်စာ"
+  },
+  "promptFi": "Ystäväsi Laura auttoi sinua viikonloppuna muutossa ja toi vielä lahjaksi kauniin kasvin. Kirjoita hänelle lämmin kiitosviesti. Kerro, miten hänen apunsa ja lahjansa ilahduttivat sinua.",
+  "bulletsFi": [
+    "Kiitä häntä muutossa auttamisesta",
+    "Kerro, mitä pidit lahjasta ja mihin laitoit sen",
+    "Kutsu hänet kahville lähiaikoina"
+  ],
+  "rubricFocus": [
+    "Warm, appreciative tone using appropriate Finnish thank-you expressions",
+    "Covers all three points: thanking for help, commenting on the gift, and café invitation",
+    "Correct use of simple past tense for weekend events"
+  ],
+  "source": "RealFinnish"
+}

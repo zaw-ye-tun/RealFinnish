@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-12",
+  "level": "Perustaso",
+  "taskNumber": 12,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Travel & Places",
+    "my": "ခရီးသွားခြင်းနှင့် နေရာဒေသများ"
+  },
+  "taskType": {
+    "en": "Travel Message / Postcard",
+    "my": "ခရီးသွား နှုတ်ခွန်းဆက်စာ"
+  },
+  "title": {
+    "fi": "Terveiset matkalta Tampereelta",
+    "en": "Greetings from a Trip to Tampere",
+    "my": "တမ်ပယ်ရယ်မြို့ ခရီးစဉ်မှ နှုတ်ခွန်းဆက်စာ"
+  },
+  "promptFi": "Olet viikonloppumatkalla Tampereella ja vietät mukavaa päivää kaupungissa. Lähetät ystävällesi Annalle lyhyen matkaviestin tai postikortin. Kerro hänelle matkastasi ja kuulumisistasi.",
+  "bulletsFi": [
+    "Kerro, missä olet ja millainen sää siellä on",
+    "Kerro, mitä olet nähnyt tai tehnyt kaupungissa",
+    "Mainitse, mitä aiot vielä tehdä ennen kotiinpaluuta",
+    "Lähetä lopuksi terveiset ja kerro, milloin palaat kotiin"
+  ],
+  "rubricFocus": [
+    "Warm, lively postcard or travel message tone",
+    "Covers location, weather, past activities, upcoming plans, and return time",
+    "Correct mix of present, simple past, and near-future expressions"
+  ],
+  "source": "RealFinnish"
+}

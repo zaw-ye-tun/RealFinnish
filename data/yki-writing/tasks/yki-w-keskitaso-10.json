@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-10",
+  "level": "Keskitaso",
+  "taskNumber": 10,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Digital habits & youth well-being",
+    "my": "ဒစ်ဂျစ်တယ်အလေ့အထများနှင့် လူငယ်များ၏ ကျန်းမာပျော်ရွှင်မှု"
+  },
+  "taskType": {
+    "en": "Opinion piece",
+    "my": "အမြင်သဘောထား ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Ruutuaika ja sosiaalinen media nuorten arjessa",
+    "en": "Screen time and social media in young people's everyday lives",
+    "my": "လူငယ်များ၏ နေ့စဉ်ဘဝတွင် ဖန်သားပြင်အသုံးပြုချိန်နှင့် လူမှုမီဒီယာ"
+  },
+  "promptFi": "Viime aikoina on keskusteltu paljon siitä, pitäisikö lasten ja nuorten älypuhelimen käyttöä ja sosiaalista mediaa rajoittaa entistä tiukemmin. Toiset näkevät somen tärkeänä yhteydenpidon ja oppimisen välineenä, kun taas toiset ovat huolissaan unesta ja keskittymiskyvystä. Kirjoita aiheesta oma mielipidekirjoituksesi.",
+  "bulletsFi": [
+    "Esitä oma näkemyksesi nuorten ruutuajan ja sosiaalisen median käytöstä.",
+    "Mainitse sekä somen hyödyt että siihen liittyvät riskit tai haitat.",
+    "Kerro, kenen vastuulla rajoitusten asettaminen mielestäsi on (perhe, koulu vai nuoret itse).",
+    "Anna lopuksi yksi tai kaksi käytännön neuvoa terveelliseen digiarkeen."
+  ],
+  "rubricFocus": [
+    "Cohesive opinion-essay structure suited for public debate",
+    "Nuanced discussion of both social/learning benefits and health or attention risks",
+    "Clear stance on responsibility and practical concluding advice"
+  ],
+  "source": "RealFinnish"
+}

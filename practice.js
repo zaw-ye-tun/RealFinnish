@@ -1906,7 +1906,7 @@
   function renderAiDialog(options = {}) {
     const panel = $("#aiDialogContent");
     const saved = realFinnishAI.getConfig();
-    const { reason = "", limit = 20 } = options;
+    const { reason = "", limit = 20, scope = "word" } = options;
     const provider = saved?.provider || "openrouter";
     const account = practiceStore.account();
     html(panel, `
@@ -1955,13 +1955,23 @@
 
     const status = $("#aiDialogStatus");
     if (reason === "quota_exceeded") {
-      bindCopy(status, () => copy("You’ve reached today’s free limit ({limit} new AI lookups). Cached words stay free, and your quota resets tomorrow. Add your own AI API key below to continue now.", { limit: number(limit) }));
+      bindCopy(status, () => copy(
+        scope === "writing"
+          ? "You’ve reached today’s free limit ({limit} AI writing reviews). Add your own AI API key below to continue now."
+          : "You’ve reached today’s free limit ({limit} new AI lookups). Cached words stay free, and your quota resets tomorrow. Add your own AI API key below to continue now.",
+        { limit: number(limit) }
+      ));
       status.classList.add("is-alert");
     } else if (reason === "invalid_key") {
       setCopy(status, "Your saved API key was rejected by the provider. Check the key or model below.");
       status.classList.add("is-alert");
     } else if (reason === "auth_required") {
-      setCopy(status, "Sign in with Google for 20 free AI lookups per day, or add your own AI API key below.");
+      setCopy(
+        status,
+        scope === "writing"
+          ? "Sign in with Google for 3 free AI writing reviews per day, or add your own AI API key below."
+          : "Sign in with Google for 20 free AI lookups per day, or add your own AI API key below."
+      );
       if (account.configured && account.available) {
         $("#aiDialogAuth").append(button("Continue with Google", async () => {
           await changeAccount(practiceStore.signIn);
@@ -2137,6 +2147,7 @@
       if ((mode === "read" || mode === "yki") && reading?.mode === mode && $("#reader")) {
         return mode === "yki" ? "yki" : "reading";
       }
+      if (mode === "yki" && $("#ykiWritingExam")) return "yki";
       if (mode === "read" && $("#comprehension .answer-options button:not(:disabled)")) return "reading";
       if (mode === "speak" && drill && drill.index < drill.cards.length) return "speaking";
       if (mode === "study" || mode === "practice" || (mode === "library" && $("#libraryPracticeForm"))) {
@@ -2147,6 +2158,22 @@
   });
   practiceStore.connect();
   indexVocabulary();
+  function isExternalWordSaved(rawTerm, sentence = "") {
+    const term = String(rawTerm || "").replace(/\s+/g, " ").trim();
+    if (!term) return false;
+    return Boolean(practiceStore.get(itemKey(term, String(sentence || "").trim())));
+  }
+  function saveExternalWord(rawTerm, sentence = "", { passageId = "", title = "", source = "YKI Writing", level = "" } = {}) {
+    const term = String(rawTerm || "").replace(/\s+/g, " ").trim();
+    if (!term) return { saved: false, already: false };
+    const ctx = String(sentence || "").trim();
+    const key = itemKey(term, ctx);
+    const existing = practiceStore.get(key);
+    if (!existing) {
+      practiceStore.save(key, { term, sentence: ctx, passageId, title, source, ...(level ? { level } : {}) });
+    }
+    return { saved: true, already: Boolean(existing) };
+  }
   // YKI uses the same reader and localization bindings as Learning.
   function readerRoute() {
     if (!reading) return null;
@@ -2160,7 +2187,7 @@
     updateClock(); updateSavedWords();
   }
   Object.assign(window.realFinnishPractice, {
-    openReader: openPassage, html, bindCopy, copy, number, readerRoute, restoreReader, registerPassageGlossary,
+    openReader: openPassage, html, bindCopy, copy, number, record, openAiDialog, saveExternalWord, isExternalWordSaved, readerRoute, restoreReader, registerPassageGlossary,
     closeReader() { const host = read; closeReading(); host.replaceChildren(); },
     captureRoute: () => ({
       readLevel,speakLevel,previewSeconds,libraryView,

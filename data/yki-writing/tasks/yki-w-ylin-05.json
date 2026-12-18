@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-05",
+  "level": "Ylin taso",
+  "taskNumber": 5,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Digitalization of Public Services",
+    "my": "အများပြည်သူဝန်ဆောင်မှုများ ဒစ်ဂျစ်တယ်အသွင်ကူးပြောင်းရေး"
+  },
+  "taskType": {
+    "en": "Formal Response Statement",
+    "my": "တရားဝင် သဘောထားတုံ့ပြန်ချက် စာတမ်း"
+  },
+  "title": {
+    "fi": "Kirjastopalvelujen digitalisaatio",
+    "en": "Digitalization of Rural Library and Cultural Services",
+    "my": "ကျေးလက်ဒေသ စာကြည့်တိုက်နှင့် ယဉ်ကျေးမှုဝန်ဆောင်မှုများ ဒစ်ဂျစ်တယ်ပြုလုပ်ခြင်း"
+  },
+  "promptFi": "Maakuntaliiton sivistyslautakunta suunnittelee haja-asutusalueiden kirjastojen aukioloaikojen supistamista ja osan toimipisteistä korvaamista omatoimikirjastoilla sekä laajennetuilla digitaalisilla aineistoilla. Suunnitelmaa perustellaan säästöpaineilla ja sillä, että sähköiset palvelut tavoittavat käyttäjät ajasta ja paikasta riippumatta. Paikallisten kulttuurijärjestöjen ja ikääntyneiden edustajat kuitenkin katsovat, että fyysinen kirjasto on korvaamaton matalan kynnyksen kohtaamispaikka ja digitaalisen syrjäytymisen ehkäisijä. Kirjoita sivistyslautakunnalle virallinen lausunto, jossa arvioit suunnitelmaa alueellisen yhdenvertaisuuden näkökulmasta. Käytä huoliteltua, asiantuntevaa ja hallinnolliseen lausuntoon soveltuvaa kieltä.",
+  "bulletsFi": [
+    "Tarkastele digitalisaation ja omatoimipalvelujen mahdollisuuksia kustannustehokkuuden ja saavutettavuuden kannalta.",
+    "Osoita, millaisia riskejä fyysisten palvelujen vähentäminen aiheuttaa haavoittuville väestöryhmille ja paikallisyhteisöille.",
+    "Ehdota lautakunnalle konkreettisia vaihtoehtoja tai siirtymäajan tukitoimia alueellisen tasa-arvon turvaamiseksi."
+  ],
+  "rubricFocus": [
+    "Consistent formal statement register appropriate for a regional cultural committee",
+    "Critical engagement with fiscal efficiency arguments versus social inclusion",
+    "Clear logical progression from problem framing to actionable recommendations"
+  ],
+  "source": "RealFinnish"
+}

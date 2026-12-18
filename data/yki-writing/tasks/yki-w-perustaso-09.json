@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-perustaso-09",
+  "level": "Perustaso",
+  "taskNumber": 9,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Public Services & Leisure",
+    "my": "အများပြည်သူ ဝန်ဆောင်မှုနှင့် အားကစား"
+  },
+  "taskType": {
+    "en": "Inquiry & Feedback",
+    "my": "မေးမြန်းစာနှင့် အကြံပြုစာ"
+  },
+  "title": {
+    "fi": "Viesti liikuntakeskukseen",
+    "en": "Message to a Sports Centre",
+    "my": "အားကစားစင်တာသို့ မေးမြန်းအကြံပြုစာ"
+  },
+  "promptFi": "Käyt säännöllisesti lähellä kotiasi olevassa liikuntakeskuksessa kuntosalilla ja uimassa. Haluat aloittaa uuden ryhmäliikuntatunnin, mutta nettisivuilla ei ole selkeää tietoa hinnoista. Lisäksi pukuhuoneessa oli eilen kylmä. Kirjoita asiakaspalveluun lyhyt viesti.",
+  "bulletsFi": [
+    "Kysy ryhmäliikuntatuntien aikataulusta ja hinnasta",
+    "Anna ystävällistä palautetta pukuhuoneen lämpötilasta",
+    "Pyydä vastausta sähköpostiisi"
+  ],
+  "rubricFocus": [
+    "Polite and constructive customer feedback and inquiry tone",
+    "Clear separation between the schedule or price question and the locker room feedback",
+    "Appropriate A2 polite request structures"
+  ],
+  "source": "RealFinnish"
+}

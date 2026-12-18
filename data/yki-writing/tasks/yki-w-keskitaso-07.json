@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-07",
+  "level": "Keskitaso",
+  "taskNumber": 7,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Modern work culture",
+    "my": "ခေတ်သစ် အလုပ်ခွင်ယဉ်ကျေးမှု"
+  },
+  "taskType": {
+    "en": "Opinion article",
+    "my": "အမြင်သဘောထား ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Etätyö vai toimistotyö – kumpi toimii paremmin?",
+    "en": "Remote work vs. office work – which works better?",
+    "my": "အိမ်မှအလုပ်လုပ်ခြင်းနှင့် ရုံးတက်အလုပ်လုပ်ခြင်း – မည်သည်က ပိုကောင်းသနည်း"
+  },
+  "promptFi": "Työelämässä käydään jatkuvasti keskustelua siitä, pitäisikö työntekijöiden palata toimistolle vai jatkaa pääosin etätyössä. Jotkut työnantajat korostavat työyhteisön merkitystä, kun taas monet työntekijät arvostavat työmatkojen säästöä ja omaa työrauhaa. Kirjoita aiheesta selkeä mielipideteksti verkkolehteen.",
+  "bulletsFi": [
+    "Kerro oma kantasi siihen, kumpi työmuoto tai yhdistelmä on mielestäsi toimivin.",
+    "Perustele näkemyksesi vähintään kahdesta näkökulmasta, kuten työhyvinvoinnin ja yhteistyön kannalta.",
+    "Pohdi, millaisissa tilanteissa toinen työmuoto voi olla parempi kuin toinen."
+  ],
+  "rubricFocus": [
+    "Analytical, neutral-to-persuasive opinion writing register",
+    "Well-developed arguments covering both individual focus and team cohesion",
+    "Nuanced conclusion acknowledging situational trade-offs or hybrid models"
+  ],
+  "source": "RealFinnish"
+}

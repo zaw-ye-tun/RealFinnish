@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-02",
+  "level": "Ylin taso",
+  "taskNumber": 2,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Urban Planning and Green Spaces",
+    "my": "မြို့ပြစီမံကိန်းနှင့် စိမ်းလန်းမြေနေရာများ"
+  },
+  "taskType": {
+    "en": "Formal Policy Proposal",
+    "my": "တရားဝင် မူဝါဒဆိုင်ရာ အဆိုပြုလွှာ"
+  },
+  "title": {
+    "fi": "Täydennysrakentaminen ja lähiluonto",
+    "en": "Balancing Infill Housing with Urban Green Spaces",
+    "my": "မြို့ပြတိုးချဲ့အိမ်ရာတည်ဆောက်မှုနှင့် အနီးဝန်းကျင် သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေး"
+  },
+  "promptFi": "Kasvavan kaupungin valtuusto valmistelee uutta kaavasuunnitelmaa, jossa kohtuuhintaisen asuntotuotannon lisäämiseksi ehdotetaan merkittävää täydennysrakentamista vakiintuneille puisto- ja metsäalueille. Asuntomarkkinoiden ja ilmastotavoitteiden puolestapuhujat korostavat tiiviin kaupunkirakenteen ja joukkoliikenteen saavutettavuuden välttämättömyyttä. Paikalliset asukasyhdistykset ja ekologistit kuitenkin varoittavat, että lähiluonnon kaventaminen heikentää luonnon monimuotoisuutta, hulevesien hallintaa sekä asukkaiden henkistä hyvinvointia. Laadi kaupunginvaltuustolle osoitettu muodollinen esitys, jossa otat perustellusti kantaa kaavoituksen painopisteisiin. Tekstin tulee noudattaa asiallista viranomais- ja päätöksentekorekisteriä.",
+  "bulletsFi": [
+    "Vertaile tiiviin täydennysrakentamisen ja lähiluonnon suojelun pitkän aikavälin vaikutuksia kaupunkiyhteisölle.",
+    "Huomioi kriittisesti vastakkaisen näkökulman keskeiset taloudelliset tai ekologiset perusteet.",
+    "Esitä kaupunginvaltuustolle konkreettisia kaavoituksellisia kompromisseja tai toteuttamiskelpoisia ratkaisuja."
+  ],
+  "rubricFocus": [
+    "Appropriately formal institutional register addressed to municipal decision-makers",
+    "Structured policy synthesis reconciling housing demand and ecological constraints",
+    "Cohesive paragraphing and precise urban-planning and civic vocabulary"
+  ],
+  "source": "RealFinnish"
+}

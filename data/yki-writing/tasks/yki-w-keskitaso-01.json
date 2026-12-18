@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-01",
+  "level": "Keskitaso",
+  "taskNumber": 1,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Online shopping & consumer rights",
+    "my": "အွန်လိုင်းဈေးဝယ်ခြင်းနှင့် စားသုံးသူအခွင့်အရေး"
+  },
+  "taskType": {
+    "en": "Formal complaint email",
+    "my": "တရားဝင် တိုင်ကြားစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Reklamaatio viallisesta verkkokauppatilauksesta",
+    "en": "Complaint about a faulty online order",
+    "my": "ချို့ယွင်းနေသော အွန်လိုင်းအော်ဒါအတွက် တိုင်ကြားစာ"
+  },
+  "promptFi": "Tilasit kaksi viikkoa sitten kodinkoneen suomalaisesta verkkokaupasta, mutta paketti saapui myöhässä ja laite ei toimi kunnolla. Olet yrittänyt soittaa asiakaspalveluun tuloksetta, joten päätät lähettää virallisen reklamaation sähköpostitse. Kirjoita kohtelias mutta selkeä viesti verkkokaupan asiakaspalvelulle ja pyydä ratkaisua tilanteeseen.",
+  "bulletsFi": [
+    "Kerro, mitä tilasit, milloin teit tilauksen ja mikä tuotteessa on vikana.",
+    "Kuvaile, miten viivästys ja toimimaton laite ovat haitanneet arkeasi.",
+    "Esitä selkeä toive ratkaisusta (esimerkiksi uusi tuote, korjaus tai rahojen palautus).",
+    "Tiedustele, miten ja millä aikataululla palautus tai vaihto hoidetaan."
+  ],
+  "rubricFocus": [
+    "Appropriate formal customer-service register with clear subject framing",
+    "Specific description of the order defect, delivery delay, and practical impact",
+    "Clear, polite request for a concrete remedy and return or replacement timeline"
+  ],
+  "source": "RealFinnish"
+}

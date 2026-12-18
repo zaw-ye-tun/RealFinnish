@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-04",
+  "level": "Ylin taso",
+  "taskNumber": 4,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Language Policy at Work",
+    "my": "လုပ်ငန်းခွင် ဘာသာစကားမူဝါဒ"
+  },
+  "taskType": {
+    "en": "Opinion Column",
+    "my": "အမြင်ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Englannin kielen asema työelämässä",
+    "en": "English Replacing Finnish in Specialist Workplaces",
+    "my": "ကျွမ်းကျင်ပညာရှင် လုပ်ငန်းခွင်များတွင် ဖင်လန်ဘာသာစကားနေရာ၌ အင်္ဂလိပ်ဘာသာစကား အစားထိုးလာမှု"
+  },
+  "promptFi": "Yhä useammat suomalaiset asiantuntijayritykset ja korkeakoulut siirtyvät käyttämään englantia pääasiallisena työkielenään kansainvälisten osaajien rekrytoinnin helpottamiseksi. Monien mielestä englannin yleistyminen on välttämätön edellytys kilpailukyvylle, työyhteisöjen inklusiivisuudelle ja kansainväliselle yhteistyölle. Samaan aikaan kielipolitiikan tutkijat ja työelämän asiantuntijat ovat huolissaan siitä, että suomen kielen ammattisanasto köyhtyy ja työntekijöiden välinen vivahdeikas vuorovaikutus kärsii. Laadi valtakunnallisen sanomalehden mielipidesivuille suunnattu kolumni, jossa tarkastelet ilmiön seurauksia monipuolisesti. Tekstiltä edellytetään sävykästä, vakuuttavaa ja kohdeyleisölle sopivaa esseististä ilmaisua.",
+  "bulletsFi": [
+    "Pohdi englannin kielen yleistymisen hyötyjä ja haittoja sekä organisaatioiden että yksilöiden näkökulmasta.",
+    "Arvioi ilmiön vaikutuksia suomen kielen elinvoimaisuuteen ja yhteiskunnalliseen tasa-arvoon.",
+    "Esitä perusteltuja näkemyksiä siitä, miten työpaikoilla voidaan rakentaa kielipoliittisesti kestävää rinnakkaiseloa."
+  ],
+  "rubricFocus": [
+    "Sophisticated opinion-column voice balancing rhetorical engagement and analytical depth",
+    "Nuanced synthesis of internationalization demands and linguistic preservation",
+    "Idiomatic C1/C2 vocabulary and smooth discourse markers across paragraphs"
+  ],
+  "source": "RealFinnish"
+}

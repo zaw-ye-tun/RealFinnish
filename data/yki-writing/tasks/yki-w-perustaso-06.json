@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-06",
+  "level": "Perustaso",
+  "taskNumber": 6,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Housing & Repairs",
+    "my": "အိမ်ရာနှင့် ပြုပြင်ထိန်းသိမ်းရေး"
+  },
+  "taskType": {
+    "en": "Formal Email",
+    "my": "တရားဝင် အီးမေးလ်"
+  },
+  "title": {
+    "fi": "Sähköposti vuokranantajalle viasta",
+    "en": "Email to Landlord About a Repair",
+    "my": "အိမ်ရှင်ထံ ပြင်ဆင်မှုအတွက် အီးမေးလ်"
+  },
+  "promptFi": "Asuntosi makuuhuoneen lämpöpatteri ei lämpene ollenkaan, vaikka ulkona on jo kylmä. Lisäksi eteisen kattolamppu meni rikki eilen illalla. Kirjoita vuokranantajallesi lyhyt sähköposti asiasta.",
+  "bulletsFi": [
+    "Kerro, missä asunnossa asut ja kuka olet",
+    "Kuvaile, mitkä kaksi asiaa asunnossa eivät toimi",
+    "Kysy, milloin huoltomies voisi tulla korjaamaan ne",
+    "Kerro, milloin olet kotona tai saako yleisavainta käyttää"
+  ],
+  "rubricFocus": [
+    "Appropriate polite email format with greeting and closing",
+    "Clear description of both faults (radiator and hallway ceiling light)",
+    "Practical coordination details regarding repair visit timing and key access"
+  ],
+  "source": "RealFinnish"
+}

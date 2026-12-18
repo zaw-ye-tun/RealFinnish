@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-06",
+  "level": "Keskitaso",
+  "taskNumber": 6,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Adult education & public services",
+    "my": "လူကြီးပညာရေးနှင့် အများပြည်သူဝန်ဆောင်မှု"
+  },
+  "taskType": {
+    "en": "Formal feedback message",
+    "my": "တရားဝင် အကြံပြုတုံ့ပြန်စာ"
+  },
+  "title": {
+    "fi": "Palaute kansalaisopistolle iltakurssien aikatauluista",
+    "en": "Feedback to adult education center on evening course schedules",
+    "my": "ညနေပိုင်းသင်တန်း အချိန်ဇယားများအတွက် ပြည်သူ့သင်တန်းကျောင်းထံ အကြံပြုစာ"
+  },
+  "promptFi": "Käyt kansalaisopiston iltakurssilla, mutta kurssin aikataulut ovat osoittautuneet monille työssäkäyville opiskelijoille hankaliksi. Tunnit alkavat liian aikaisin tai kestävät liian myöhään, ja etäosallistumisen puute vaikeuttaa osallistumista. Kirjoita rakentava palauteviesti kansalaisopiston suunnittelijoille.",
+  "bulletsFi": [
+    "Kerro, millä kurssilla opiskelet ja miksi aihe on sinulle tärkeä.",
+    "Selitä tarkemmin, millaisia ongelmia nykyinen aikataulu aiheuttaa työssäkäyville.",
+    "Ehdota vaihtoehtoisia ajankohtia tai joustavampia tapoja osallistua opetukseen."
+  ],
+  "rubricFocus": [
+    "Polite, constructive institutional feedback tone",
+    "Clear explanation of scheduling conflicts affecting working adult learners",
+    "Realistic alternative scheduling or hybrid-format suggestions"
+  ],
+  "source": "RealFinnish"
+}

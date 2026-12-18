@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-12",
+  "level": "Ylin taso",
+  "taskNumber": 12,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Education and Civic Literacy",
+    "my": "ပညာရေးနှင့် နိုင်ငံသားဆိုင်ရာ သိနားလည်မှု"
+  },
+  "taskType": {
+    "en": "Debate Essay",
+    "my": "အခြေအတင် ဆွေးနွေးသည့် စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Kriittinen medialukutaito koulutuksessa",
+    "en": "Mandatory Civic and Media Literacy in Upper Secondary Schools",
+    "my": "အထက်တန်းကျောင်းများတွင် မဖြစ်မနေ သင်ကြားရမည့် နိုင်ငံသားစွမ်းရည်နှင့် မီဒီယာသိနားလည်မှု"
+  },
+  "promptFi": "Opetussuunnitelmauudistuksen yhteydessä on ehdotettu, että toisen asteen oppilaitoksiin tulisi lisätä erillinen, kaikille pakollinen kriittisen medialukutaidon ja informaatiovaikuttamisen tunnistamisen opintokokonaisuus. Ehdotuksen puolustajat pitävät erillistä oppiainetta välttämättömänä disinformaation, syväväärennösten ja yhteiskunnallisen luottamuspulan torjumiseksi. Toiset opetusalan asiantuntijat kuitenkin varoittavat opetussuunnitelman ylikuormittumisesta ja esittävät, että medialukutaitoa tulisi opettaa läpäisyperiaatteena osana nykyisiä oppiaineita. Laadi kasvatus- ja opetusalan keskusteluun osallistuva väittelyessee, jossa arvioit molempia lähestymistapoja. Tekstiltä odotetaan johdonmukaista argumentointia, vastaväitteiden huomioimista ja selkeää johtopäätöstä.",
+  "bulletsFi": [
+    "Perustele, miksi kriittisen medialukutaidon vahvistaminen on ajankohtainen kysymys toisen asteen koulutuksessa.",
+    "Vertaile erillisen pakollisen oppiaineen ja läpäisyperiaatteen pedagogisia sekä käytännöllisiä etuja ja haittoja.",
+    "Esitä punnittu johtopäätös siitä, millainen toteutusmalli takaisi parhaiten opiskelijoiden tasapuolisen osaamisen."
+  ],
+  "rubricFocus": [
+    "Clear evaluative comparison of competing pedagogical implementation models",
+    "Rigorous handling of curriculum-overload counterarguments",
+    "Formal, persuasive educational-policy Finnish with precise connective devices"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-02",
+  "level": "Perustaso",
+  "taskNumber": 2,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Work & Health",
+    "my": "အလုပ်နှင့် ကျန်းမာရေး"
+  },
+  "taskType": {
+    "en": "Short Work Message",
+    "my": "လုပ်ငန်းခွင် စာတို"
+  },
+  "title": {
+    "fi": "Sairauspoissaolosta ilmoittaminen",
+    "en": "Reporting Sick Leave",
+    "my": "နေမကောင်း၍ ခွင့်တိုင်ကြားစာ"
+  },
+  "promptFi": "Heräät aamulla ja huomaat, että sinulla on kuumetta ja kova kurkkukipu. Et voi mennä tänään töihin. Kirjoita esihenkilöllesi Sannalle lyhyt viesti sähköpostilla tai tekstiviestillä.",
+  "bulletsFi": [
+    "Kerro, miksi et voi tulla töihin tänään",
+    "Kerro, kuinka kauan arvioit olevasi poissa",
+    "Mainitse, miten tärkeät työasiat hoituvat tai kuka voi auttaa",
+    "Lupaa ilmoittaa, kun tiedät lisää"
+  ],
+  "rubricFocus": [
+    "Polite, clear workplace register suitable for a supervisor",
+    "Explicit statement of illness, expected absence duration, and work handover",
+    "Basic present and modal verb structures at A2 level"
+  ],
+  "source": "RealFinnish"
+}

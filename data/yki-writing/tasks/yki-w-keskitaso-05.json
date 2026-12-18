@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-05",
+  "level": "Keskitaso",
+  "taskNumber": 5,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Life decisions & relocation",
+    "my": "ဘဝဆုံးဖြတ်ချက်များနှင့် နေရာပြောင်းရွှေ့ခြင်း"
+  },
+  "taskType": {
+    "en": "Informal advice email to a friend",
+    "my": "သူငယ်ချင်းထံ အကြံပေးစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Neuvo ystävälle toiseen kaupunkiin muuttamisesta työn perässä",
+    "en": "Advice to a friend on moving to another city for work",
+    "my": "အလုပ်အတွက် အခြားမြို့သို့ ပြောင်းရွှေ့ရန် စဉ်းစားနေသော သူငယ်ချင်းထံ အကြံပေးစာ"
+  },
+  "promptFi": "Hyvä ystäväsi on saanut kiinnostavan työtarjouksen toiselta paikkakunnalta, mutta hän epäröi muuttoa. Hän pelkää menettävänsä läheiset ystävät ja arjen tukiverkon uudessa kaupungissa. Kirjoita ystävällesi lämmin ja kannustava sähköposti, jossa autat häntä pohtimaan päätöstä.",
+  "bulletsFi": [
+    "Osoita ymmärrystä ystäväsi epävarmuudelle ja kiitä häntä luottamuksesta.",
+    "Pohdi sekä muuttamisen etuja että mahdollisia haasteita hänen tilanteessaan.",
+    "Anna käytännön neuvoja, miten uuteen kaupunkiin voi sopeutua ja löytää uusia tuttuja.",
+    "Kerro, miten yhteydenpitonne jatkuu, vaikka hän päättäisi muuttaa."
+  ],
+  "rubricFocus": [
+    "Warm, empathetic informal register (sinuttelu) appropriate for a close friend",
+    "Balanced weighing of career benefits versus social and emotional challenges",
+    "Actionable adaptation advice and a reassuring closing commitment"
+  ],
+  "source": "RealFinnish"
+}

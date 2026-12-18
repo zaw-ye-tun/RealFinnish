@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-03",
+  "level": "Ylin taso",
+  "taskNumber": 3,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Future of Work",
+    "my": "အလုပ်အကိုင်ပုံစံ အနာဂတ်"
+  },
+  "taskType": {
+    "en": "Critical Commentary",
+    "my": "ဝေဖန်သုံးသပ်ချက် ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Nelipäiväinen työviikko palvelualoilla",
+    "en": "Sustainability of a Four-Day Workweek in Public Services",
+    "my": "အများပြည်သူဝန်ဆောင်မှုကဏ္ဍများတွင် တစ်ပတ်လေးရက် အလုပ်ဆင်းစနစ်၏ ရေရှည်တည်တံ့နိုင်မှု"
+  },
+  "promptFi": "Keskustelu nelipäiväisestä työviikosta on laajentunut asiantuntijaorganisaatioista koskemaan myös julkisia palvelualoja, kuten terveydenhuoltoa, varhaiskasvatusta ja kunnallista asiakaspalvelua. Uudistuksen kannattajat väittävät työajan lyhentämisen vähentävän sairauspoissaoloja, parantavan alan veto- ja pitovoimaa sekä tukevan työntekijöiden palautumista. Kriitikot puolestaan muistuttavat työvoimapulasta ja julkisen talouden kestävyysvajeesta, joiden vuoksi työpanoksen leikkaaminen ilman palkanalennuksia saattaa vaarantaa palvelujen saatavuuden. Kirjoita yhteiskunnalliseen aikakauslehteen kriittinen kommentaari työaikauudistuksen realistisuudesta palvelualoilla. Esitystavan tulee olla punnitseva, analyyttinen ja kielellisesti tarkka.",
+  "bulletsFi": [
+    "Arvioi nelipäiväisen työviikon toteutettavuutta erityisesti henkilöstövaltaisilla julkisilla aloilla.",
+    "Tarkastele sekä uudistuksen mahdollisia hyvinvointihyötyjä että kustannus- ja resurssihaasteita.",
+    "Vastaa uudistuksen kriitikoiden tai kannattajien keskeisiin vastaväitteisiin ja esitä perusteltu näkemys mahdollisista välimuodoista."
+  ],
+  "rubricFocus": [
+    "Nuanced evaluation of economic and human-resource trade-offs in public services",
+    "Effective integration of counterarguments without oversimplification",
+    "High-level Finnish phrasing with varied clause structures and analytical tone"
+  ],
+  "source": "RealFinnish"
+}

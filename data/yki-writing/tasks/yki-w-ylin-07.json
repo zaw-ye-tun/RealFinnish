@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-07",
+  "level": "Ylin taso",
+  "taskNumber": 7,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Corporate Ethics and Pricing",
+    "my": "ကော်ပိုရိတ် ကျင့်ဝတ်နှင့် ဈေးနှုန်းသတ်မှတ်မှု"
+  },
+  "taskType": {
+    "en": "Formal Letter",
+    "my": "တရားဝင် ကန့်ကွက်အကြံပြုစာ"
+  },
+  "title": {
+    "fi": "Vastine hallitukselle hinnoittelusta",
+    "en": "Defending Ethical Pricing Over Short-Term Profit",
+    "my": "ရေတိုအမြတ်အစွန်းထက် ကျင့်ဝတ်နှင့်ညီညွတ်ပြီး အများလက်လှမ်းမီသော ဈေးနှုန်းသတ်မှတ်မှုကို ကာကွယ်တင်ပြခြင်း"
+  },
+  "promptFi": "Edustat keskeistä vastuullisuus- ja asiakkuusryhmää yrityksessä, jonka hallitus harkitsee välttämättömien peruspalvelujen hintojen tuntuvaa korottamista seuraavan neljänneksen tulostavoitteiden varmistamiseksi. Hallituksen enemmistö perustelee ratkaisua osakkeenomistajien tuotto-odotuksilla ja kustannusinflaatiolla. Osa henkilöstöstä ja sidosryhmistä kuitenkin pelkää, että aggressiivinen hinnoittelu heikentää palvelujen saavutettavuutta, vaurioittaa yrityksen mainetta ja murentaa pitkäaikaista asiakasluottamusta. Laadi yrityksen hallitukselle osoitettu muodollinen vastine, jossa puolustat eettistä ja kestävää hinnoittelustrategiaa. Säilytä diplomaattinen, vakuuttava ja strategisesti perusteltu yritysjohtoon suunnattu sävy.",
+  "bulletsFi": [
+    "Osoita ymmärtäväsi hallituksen taloudelliset perustelut ja tulospaineet ennen niiden kriittistä arviointia.",
+    "Esitä vakuuttavia argumentteja siitä, miksi lyhyen aikavälin voiton maksimointi voi koitua yritykselle strategisesti kalliiksi.",
+    "Ehdota vaihtoehtoisia, taloudellisesti kestäviä hinnoittelu- tai tehostamistoimia, jotka suojelevat asiakkaiden yhdenvertaisuutta."
+  ],
+  "rubricFocus": [
+    "Diplomatic yet firm executive register suited for a corporate board",
+    "Strategic framing of ethical responsibility as long-term reputational and financial value",
+    "Cohesive concessions and counterarguments with precise business Finnish"
+  ],
+  "source": "RealFinnish"
+}

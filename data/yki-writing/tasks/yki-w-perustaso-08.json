@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-08",
+  "level": "Perustaso",
+  "taskNumber": 8,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Daily Life & Routines",
+    "my": "နေ့စဉ်ဘဝနှင့် လုပ်ရိုးလုပ်စဉ်များ"
+  },
+  "taskType": {
+    "en": "Personal Message",
+    "my": "ကိုယ်ရေးကိုယ်တာ စာ"
+  },
+  "title": {
+    "fi": "Kertomus tavallisesta viikonlopusta",
+    "en": "Describing a Typical Weekend",
+    "my": "ပုံမှန် စနေတနင်္ဂနွေ အကြောင်း ပြောပြခြင်း"
+  },
+  "promptFi": "Sinulla on uusi suomalainen kirjekaveri nimeltä Kaisa. Hän haluaa tietää, millainen sinun tavallinen viikonloppusi on Suomessa. Kirjoita Kaisalle lyhyt viesti ja kerro viikonlopustasi.",
+  "bulletsFi": [
+    "Kerro, mihin aikaan heräät ja mitä teet aamulla",
+    "Kuvaile, mitä harrastat tai teet lauantaina ja sunnuntaina",
+    "Kerro, kenen kanssa vietät aikaa viikonloppuna",
+    "Kysy lopuksi Kaisan omasta viikonlopusta"
+  ],
+  "rubricFocus": [
+    "Logical chronological flow describing habitual weekend activities",
+    "Use of basic present tense verbs, time phrases, and frequency expressions",
+    "Engaging personal tone including a reciprocal question to the pen pal"
+  ],
+  "source": "RealFinnish"
+}

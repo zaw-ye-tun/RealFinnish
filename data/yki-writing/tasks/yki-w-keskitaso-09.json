@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-09",
+  "level": "Keskitaso",
+  "taskNumber": 9,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Community & volunteering",
+    "my": "ရပ်ရွာအသိုက်အဝန်းနှင့် စေတနာ့ဝန်ထမ်းလုပ်ငန်း"
+  },
+  "taskType": {
+    "en": "Proposal letter to event organizer",
+    "my": "ပွဲစီစဉ်သူထံ အကြံပြုစာ"
+  },
+  "title": {
+    "fi": "Ehdotus tapahtuman järjestäjälle vapaaehtoistoiminnasta",
+    "en": "Proposal to an event organizer for a volunteer community activity",
+    "my": "စေတနာ့ဝန်ထမ်း ရပ်ရွာလှုပ်ရှားမှုအတွက် ပွဲစီစဉ်သူထံ အကြံပြုစာ"
+  },
+  "promptFi": "Kotikaupungissasi järjestetään ensi kesänä suosittu asukas- tai kulttuuritapahtuma, joka kokoaa yhteen eri-ikäisiä kaupunkilaisia. Sinulla on idea vapaaehtoisten järjestämästä työpajasta tai kohtaamispaikasta, joka tekisi tapahtumasta entistä yhteisöllisemmän. Kirjoita tapahtuman järjestäjälle innostava ja selkeä ehdotusviesti.",
+  "bulletsFi": [
+    "Esittele itsesi lyhyesti ja kuvaile, millaisen vapaaehtoisidean haluaisit toteuttaa.",
+    "Perustele, miksi ideasi sopisi juuri tähän tapahtumaan ja keitä se hyödyttäisi.",
+    "Kerro, millaisia resursseja tai tukea (esimerkiksi tilaa tai tarvikkeita) järjestäjältä tarvittaisiin.",
+    "Ehdota jatkokeskustelua ja kerro sopiva tapa pitää yhteyttä."
+  ],
+  "rubricFocus": [
+    "Enthusiastic yet professional semi-formal proposal tone",
+    "Clear description of the volunteer concept and its community benefit",
+    "Realistic summary of needed resources and a clear call to follow up"
+  ],
+  "source": "RealFinnish"
+}

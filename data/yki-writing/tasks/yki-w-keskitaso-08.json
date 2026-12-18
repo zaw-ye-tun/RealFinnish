@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-08",
+  "level": "Keskitaso",
+  "taskNumber": 8,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Bookings, health & refunds",
+    "my": "ကြိုတင်စာရင်းသွင်းမှု၊ ကျန်းမာရေးနှင့် ငွေပြန်အမ်းခြင်း"
+  },
+  "taskType": {
+    "en": "Polite cancellation and refund email",
+    "my": "ယဉ်ကျေးသော ဖျက်သိမ်းခြင်းနှင့် ငွေပြန်အမ်းရန် တောင်းဆိုစာ"
+  },
+  "title": {
+    "fi": "Kurssin tai matkan peruutus ja maksun palautus sairastumisen vuoksi",
+    "en": "Cancelling a booked course or trip and requesting a refund due to illness",
+    "my": "နာမကျန်းမှုကြောင့် ကြိုတင်စာရင်းသွင်းထားသော သင်တန်း သို့မဟုတ် ခရီးစဉ်ကို ဖျက်သိမ်းပြီး ငွေပြန်အမ်းရန် တောင်းဆိုစာ"
+  },
+  "promptFi": "Olet varannut ja maksanut etukäteen viikonloppukurssin tai kotimaan ryhmämatkan, jonka on määrä alkaa ensi viikolla. Valitettavasti olet sairastunut äkillisesti, eikä lääkäri suosittele osallistumista. Kirjoita järjestäjälle kohtelias sähköposti, jossa perut osallistumisesi ja pyydät maksun palautusta tai vaihtoa.",
+  "bulletsFi": [
+    "Ilmoita varauksen tiedot ja kerro selkeästi, miksi joudut perumaan osallistumisesi.",
+    "Mainitse mahdollisesta lääkärintodistuksesta ja vetoa kohteliaasti peruutusehtoihin.",
+    "Kysy, onko maksu mahdollista saada takaisin tai siirtää myöhempään ajankohtaan.",
+    "Pyydä vahvistusta ja ohjeita tarvittavien liitteiden lähettämiseen."
+  ],
+  "rubricFocus": [
+    "Courteous, apologetic yet clear formal request register",
+    "Transparent explanation of sudden illness with reference to medical documentation",
+    "Clear request for refund or rescheduling plus confirmation instructions"
+  ],
+  "source": "RealFinnish"
+}

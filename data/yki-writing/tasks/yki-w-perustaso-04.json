@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-perustaso-04",
+  "level": "Perustaso",
+  "taskNumber": 4,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Neighbourhood & Housing",
+    "my": "ရပ်ကွက်နှင့် နေထိုင်မှု"
+  },
+  "taskType": {
+    "en": "Note to a Neighbour",
+    "my": "အိမ်နီးချင်းထံ စာတို"
+  },
+  "title": {
+    "fi": "Viesti naapurille paketista",
+    "en": "Message to a Neighbour About a Parcel",
+    "my": "ပါဆယ်ထုပ်အတွက် အိမ်နီးချင်းထံ စာတို"
+  },
+  "promptFi": "Olet tilannut tärkeän paketin, mutta et ollut kotona, kun lähetti kävi. Naapurisi otti paketin puolestasi vastaan, ja hän jätti sinulle lapun oveen. Kirjoita naapurillesi kohtelias viesti.",
+  "bulletsFi": [
+    "Kiitä naapuria siitä, että hän otti paketin vastaan",
+    "Kysy, milloin sinulle sopisi tulla hakemaan paketti",
+    "Kerro oma nimesi, asunnon numero ja puhelinnumero"
+  ],
+  "rubricFocus": [
+    "Polite and friendly tone suitable for a neighbour",
+    "Clear question asking for a convenient pickup time",
+    "Inclusion of sender identification and contact details"
+  ],
+  "source": "RealFinnish"
+}

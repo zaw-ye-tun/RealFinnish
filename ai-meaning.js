@@ -112,19 +112,63 @@ const realFinnishAI = (() => {
     return null;
   }
 
-  function parseJsonPayload(text) {
+  function writingEndpoint() {
+    const cfg = window.realFinnishFirebaseConfig;
+    if (!cfg) return null;
+    if (cfg.writingEndpoint) return cfg.writingEndpoint;
+    if (cfg.projectId) return `https://europe-north1-${cfg.projectId}.cloudfunctions.net/checkWriting`;
+    return null;
+  }
+
+  function extractJson(text) {
     const trimmed = String(text || "").trim();
     const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
     const candidate = fenced ? fenced[1].trim() : trimmed;
     const start = candidate.indexOf("{");
     const end = candidate.lastIndexOf("}");
-    const jsonText = start >= 0 && end > start ? candidate.slice(start, end + 1) : candidate;
-    const data = JSON.parse(jsonText);
+    return JSON.parse(start >= 0 && end > start ? candidate.slice(start, end + 1) : candidate);
+  }
+
+  function parseJsonPayload(text) {
+    const data = extractJson(text);
     const en = String(data.en || data.meaning || "").trim();
     const my = String(data.my || "").trim();
     const lemma = String(data.lemma || "").trim();
     if (!en && !my) throw new Error("Empty translation response.");
     return { lemma, en, my };
+  }
+
+  function parseWritingPayload(text) {
+    const data = extractJson(text);
+    const scores = data.scores && typeof data.scores === "object" ? data.scores : {};
+    const corrections = Array.isArray(data.corrections)
+      ? data.corrections
+        .map((c) => ({
+          original: String(c?.original || "").trim(),
+          corrected: String(c?.corrected || "").trim(),
+          reason: String(c?.reason || "").trim()
+        }))
+        .filter((c) => c.original || c.corrected || c.reason)
+        .slice(0, 8)
+      : [];
+    const suggestions = Array.isArray(data.suggestions)
+      ? data.suggestions.map((s) => String(s || "").trim()).filter(Boolean).slice(0, 5)
+      : [];
+    const parsed = {
+      levelFit: String(data.levelFit || "").trim(),
+      passedLevel: Boolean(data.passedLevel),
+      scores: {
+        taskCompletion: String(scores.taskCompletion || "").trim(),
+        vocabulary: String(scores.vocabulary || "").trim(),
+        grammar: String(scores.grammar || "").trim(),
+        registerAndFlow: String(scores.registerAndFlow || "").trim()
+      },
+      corrections,
+      suggestions,
+      improvedVersion: String(data.improvedVersion || "").trim()
+    };
+    if (!parsed.levelFit && !parsed.improvedVersion) throw new Error("Empty writing evaluation.");
+    return parsed;
   }
 
   function userPrompt(term, sentence) {
@@ -133,10 +177,42 @@ const realFinnishAI = (() => {
       : `Finnish word/phrase: "${term}"`;
   }
 
-  async function callByok(config, term, sentence) {
+  function buildWritingPrompts(payload) {
+    const isMy = String(payload.responseLanguage || "en").toLowerCase() === "my";
+    const level = payload.level || "Perustaso";
+    const systemPrompt = [
+      "You are an experienced Finnish YKI writing examiner and encouraging language tutor.",
+      `Evaluate the learner's Finnish writing response honestly against official YKI ${level} standards (A1-A2 for Perustaso, B1-B2 for Keskitaso, C1-C2 for Ylin taso).`,
+      isMy
+        ? "Write levelFit, all scores fields, corrections[].reason, and suggestions[] in warm, clear, natural Unicode Burmese (Myanmar), using natural polite endings (e.g. ...ပါတယ် / ...ပါသည်)."
+        : "Write levelFit, all scores fields, corrections[].reason, and suggestions[] in clear, concise, encouraging English.",
+      isMy
+        ? "Strict Burmese linguistic terminology: use 'ဝိဘတ်' for grammatical case (NEVER 'ကိစ္စရပ်'), 'ပေါင်းစပ်စကားလုံး' for compound words, and standard Finnish case names ('elatiivi', 'genetiivi', 'akkusatiivi', 'partitiivi' — NEVER 'elaatti'). Never describe everyday emails/complaints as academic ('ပညာရပ်ဆိုင်ရာ')."
+        : "Use accurate Finnish grammatical terms.",
+      "Finnish greeting pragmatics: in landlord/semi-formal emails never invent 'Hei vuokranantajani'; recommend 'Hei,' or 'Hei [nimi],'.",
+      "Only cite actual errors from the learner text (2 to 6 key corrections). Return ONLY valid JSON with keys: levelFit (string), passedLevel (boolean), scores ({taskCompletion, vocabulary, grammar, registerAndFlow}), corrections ([{original, corrected, reason}]), suggestions ([string]), improvedVersion (string)."
+    ].join(" ");
+    const bullets = Array.isArray(payload.bulletsFi) && payload.bulletsFi.length
+      ? `Required bullet points:\n- ${payload.bulletsFi.join("\n- ")}`
+      : "";
+    const rubric = Array.isArray(payload.rubricFocus) && payload.rubricFocus.length
+      ? `Exam focus:\n- ${payload.rubricFocus.join("\n- ")}`
+      : "";
+    const userMessage = [
+      `YKI Level: ${level}`,
+      `Task Title (FI): ${payload.titleFi || ""}`,
+      `Target word count: ${payload.minWords || 30}-${payload.maxWords || 60} words (learner wrote ${payload.wordCount || 0} words)`,
+      `Task Prompt (FI): ${payload.promptFi || ""}`,
+      bullets,
+      rubric,
+      `\nLearner's Finnish text:\n"""\n${payload.text || ""}\n"""`
+    ].filter(Boolean).join("\n");
+    return { systemPrompt, userMessage };
+  }
+
+  async function callByokText(config, systemPrompt, userMessage, { maxTokens = 180, temperature = 0.1 } = {}) {
     const meta = PROVIDERS[config.provider] || PROVIDERS.openrouter;
     const model = config.model || meta.defaultModel;
-    const prompt = userPrompt(term, sentence);
 
     if (config.provider === "gemini") {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(config.apiKey)}`;
@@ -144,9 +220,9 @@ const realFinnishAI = (() => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents: [{ role: "user", parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: "user", parts: [{ text: userMessage }] }],
+          generationConfig: { responseMimeType: "application/json", temperature, maxOutputTokens: maxTokens }
         })
       });
       if (!res.ok) {
@@ -156,8 +232,10 @@ const realFinnishAI = (() => {
         throw err;
       }
       const data = await res.json();
-      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      return { ...parseJsonPayload(text), source: "byok", provider: "gemini" };
+      const parts = data.candidates?.[0]?.content?.parts || [];
+      const text = parts.filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("\n")
+        || parts.map((p) => p.text || "").join("\n");
+      return { text, provider: "gemini" };
     }
 
     if (config.provider === "anthropic") {
@@ -171,10 +249,10 @@ const realFinnishAI = (() => {
         },
         body: JSON.stringify({
           model,
-          max_tokens: 180,
-          temperature: 0.1,
-          system: SYSTEM_PROMPT,
-          messages: [{ role: "user", content: prompt }]
+          max_tokens: maxTokens,
+          temperature,
+          system: systemPrompt,
+          messages: [{ role: "user", content: userMessage }]
         })
       });
       if (!res.ok) {
@@ -184,11 +262,9 @@ const realFinnishAI = (() => {
         throw err;
       }
       const data = await res.json();
-      const text = data.content?.[0]?.text || "";
-      return { ...parseJsonPayload(text), source: "byok", provider: "anthropic" };
+      return { text: data.content?.[0]?.text || "", provider: "anthropic" };
     }
 
-    // OpenRouter, OpenAI, and Custom OpenAI-compatible endpoints
     let endpoint = meta.endpoint;
     if (config.provider === "custom") {
       const base = (config.baseUrl || meta.defaultBaseUrl).replace(/\/+$/, "");
@@ -207,10 +283,11 @@ const realFinnishAI = (() => {
       headers,
       body: JSON.stringify({
         model,
-        temperature: 0.1,
+        temperature,
+        max_tokens: maxTokens,
         messages: [
-          { role: "system", content: SYSTEM_PROMPT },
-          { role: "user", content: prompt }
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userMessage }
         ]
       })
     });
@@ -221,8 +298,24 @@ const realFinnishAI = (() => {
       throw err;
     }
     const data = await res.json();
-    const text = data.choices?.[0]?.message?.content || "";
-    return { ...parseJsonPayload(text), source: "byok", provider: config.provider };
+    return { text: data.choices?.[0]?.message?.content || "", provider: config.provider };
+  }
+
+  async function callByok(config, term, sentence) {
+    const { text, provider } = await callByokText(config, SYSTEM_PROMPT, userPrompt(term, sentence), {
+      maxTokens: 220,
+      temperature: 0.1
+    });
+    return { ...parseJsonPayload(text), source: "byok", provider };
+  }
+
+  async function callByokWriting(config, payload) {
+    const { systemPrompt, userMessage } = buildWritingPrompts(payload);
+    const { text, provider } = await callByokText(config, systemPrompt, userMessage, {
+      maxTokens: 1600,
+      temperature: 0.2
+    });
+    return { ...parseWritingPayload(text), source: "byok", provider };
   }
 
   async function callCloud(term, sentence) {
@@ -269,6 +362,49 @@ const realFinnishAI = (() => {
     };
   }
 
+  async function callCloudWriting(payload) {
+    const endpoint = writingEndpoint();
+    if (!endpoint) {
+      const err = new Error("Cloud AI is not connected yet.");
+      err.code = "setup_required";
+      throw err;
+    }
+    const token = await practiceStore.getIdToken();
+    if (!token) {
+      const err = new Error("Sign in with Google to receive AI writing feedback.");
+      err.code = "auth_required";
+      throw err;
+    }
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 429) {
+      const err = new Error(data.error || "Daily free AI writing review limit reached.");
+      err.code = "quota_exceeded";
+      err.limit = data.limit || 3;
+      err.remaining = 0;
+      err.scope = "writing";
+      throw err;
+    }
+    if (!res.ok) {
+      const err = new Error(data.error || `AI service error (${res.status})`);
+      err.code = res.status === 401 ? "auth_required" : "provider_error";
+      throw err;
+    }
+    return {
+      ...data,
+      cached: Boolean(data.cached),
+      remaining: typeof data.remaining === "number" ? data.remaining : null,
+      source: "cloud"
+    };
+  }
+
   async function lookup({ term, sentence = "" }) {
     if (!navigator.onLine) {
       const err = new Error("Offline");
@@ -280,5 +416,26 @@ const realFinnishAI = (() => {
     return callCloud(term, sentence);
   }
 
-  return { PROVIDERS, getConfig, saveConfig, clearConfig, hasByok, backendEndpoint, lookup };
+  async function checkWriting(payload) {
+    if (!navigator.onLine) {
+      const err = new Error("Offline");
+      err.code = "offline";
+      throw err;
+    }
+    const config = getConfig();
+    if (config?.apiKey) return callByokWriting(config, payload);
+    return callCloudWriting(payload);
+  }
+
+  return {
+    PROVIDERS,
+    getConfig,
+    saveConfig,
+    clearConfig,
+    hasByok,
+    backendEndpoint,
+    writingEndpoint,
+    lookup,
+    checkWriting
+  };
 })();

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-01",
+  "level": "Perustaso",
+  "taskNumber": 1,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Home & Celebrations",
+    "my": "အိမ်နှင့် ပွဲလမ်းသဘင်များ"
+  },
+  "taskType": {
+    "en": "Informal Message",
+    "my": "သူငယ်ချင်းထံ ပေးစာတို"
+  },
+  "title": {
+    "fi": "Kutsu tupaantuliaisiin",
+    "en": "Housewarming Invitation",
+    "my": "အိမ်သစ်တက်ပွဲ ဖိတ်ကြားစာ"
+  },
+  "promptFi": "Olet muuttanut hiljattain uuteen asuntoon ja haluat pitää pienet tupaantuliaiset. Kirjoita ystävällesi Mikolle lyhyt viesti ja kutsu hänet kylään. Kerro viestissä tarkemmin juhlista.",
+  "bulletsFi": [
+    "Milloin ja mihin aikaan juhlat ovat",
+    "Mikä uusi osoitteesi on ja miten sinne pääsee",
+    "Mitä tarjoat juhlissa tai mitä vieras voi tuoda mukanaan",
+    "Pyydä ystävää vastaamaan kutsuun"
+  ],
+  "rubricFocus": [
+    "Clear informal greeting and warm invitation tone appropriate for a friend",
+    "Accurate date, time, address or directions, and RSVP request",
+    "Simple A2 sentences with correct basic time and place expressions"
+  ],
+  "source": "RealFinnish"
+}

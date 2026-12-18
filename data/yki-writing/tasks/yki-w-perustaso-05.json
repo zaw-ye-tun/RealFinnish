@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-05",
+  "level": "Perustaso",
+  "taskNumber": 5,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Health & Services",
+    "my": "ကျန်းမာရေးနှင့် ဝန်ဆောင်မှုများ"
+  },
+  "taskType": {
+    "en": "Appointment Message",
+    "my": "ရက်ချိန်းပြောင်းလဲရန် စာ"
+  },
+  "title": {
+    "fi": "Hammaslääkäriajan siirtäminen",
+    "en": "Rescheduling a Dentist Appointment",
+    "my": "သွားဆေးခန်း ရက်ချိန်းရွှေ့ဆိုင်းခြင်း"
+  },
+  "promptFi": "Sinulla on varattu aika hammaslääkärille ensi viikon tiistaina kello 10.00. Sait kuitenkin tärkeän työvuoron samaan aikaan, etkä pääse vastaanotolle. Kirjoita hammashoitolaan lyhyt sähköposti tai viesti ajan siirtämisestä.",
+  "bulletsFi": [
+    "Kerro oma nimesi ja mikä nykyinen aikasi on",
+    "Selitä lyhyesti, miksi haluat siirtää aikaa",
+    "Ehdota kahta uutta päivää tai kellonaikaa, jotka sopivat sinulle",
+    "Pyydä vahvistusta uudesta ajasta"
+  ],
+  "rubricFocus": [
+    "Polite service-oriented register appropriate for a dental clinic",
+    "Clear identification of existing appointment and concrete alternative times",
+    "Accurate expression of dates, weekdays, and clock times"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-09",
+  "level": "Ylin taso",
+  "taskNumber": 9,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Media, Algorithms and Democracy",
+    "my": "မီဒီယာ၊ အယ်လ်ဂိုရီသမ်များနှင့် ဒီမိုကရေစီ"
+  },
+  "taskType": {
+    "en": "Public Commentary",
+    "my": "အများပြည်သူဆိုင်ရာ သုံးသပ်ချက် ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Algoritmit ja julkinen keskustelu",
+    "en": "Algorithmic News Curation and Democratic Debate",
+    "my": "အယ်လ်ဂိုရီသမ်ဖြင့် သတင်းရွေးချယ်ပြသမှုနှင့် ဒီမိုကရေစီ ဆွေးနွေးငြင်းခုံမှု"
+  },
+  "promptFi": "Digitaalisilla alustoilla suuri osa kansalaisista kohtaa uutiset ja yhteiskunnalliset puheenaiheet personoitujen suosittelualgoritmien suodattamina. Alustayhtiöiden näkökulman mukaan räätälöity sisältö auttaa käyttäjiä hallitsemaan valtavaa tietotulvaa ja löytämään heille merkityksellistä tietoa. Demokratian tutkijat kuitenkin varoittavat, että huomion maksimointiin optimoidut algoritmit voimistavat tunnepitoista polarisaatiota, kaventavat jaettua todellisuuspohjaa ja heikentävät rakentavan kansalaiskeskustelun edellytyksiä. Laadi yhteiskunnallisen keskustelukanavan lukijoille suunnattu kommentaari algoritmisen tiedonvälityksen demokratiavaikutuksista. Tekstin tulee olla kriittinen, analyyttinen ja kielellisesti vaikuttava.",
+  "bulletsFi": [
+    "Tarkastele personoidun sisällönvälityksen käytännön hyötyjä sekä sen aiheuttamia riskejä tiedolliselle monimuotoisuudelle.",
+    "Arvioi kriittisesti väitettä, jonka mukaan polarisaatio johtuu ensisijaisesti ihmisten omista valinnoista eikä teknologian rakenteista.",
+    "Esitä perusteltuja näkemyksiä siitä, millaista sääntelyä, läpinäkyvyyttä tai medialukutaitoa demokraattisen keskustelun suojeleminen vaatii."
+  ],
+  "rubricFocus": [
+    "Sharp analytical synthesis of media technology and democratic theory",
+    "Direct engagement with competing causal explanations (user agency vs platform design)",
+    "Precision in abstract civic and technological register with cohesive argumentation"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-04",
+  "level": "Keskitaso",
+  "taskNumber": 4,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Housing & neighborhood living",
+    "my": "အိမ်ရာနှင့် ရပ်ကွက်နေထိုင်မှု"
+  },
+  "taskType": {
+    "en": "Polite email to housing company",
+    "my": "အိမ်ရာကုမ္ပဏီထံ ယဉ်ကျေးသော အီးမေးလ်"
+  },
+  "title": {
+    "fi": "Viesti taloyhtiölle pyörävaraston ja piha-alueen kunnosta",
+    "en": "Message to housing company about bike storage and courtyard",
+    "my": "စက်ဘီးထားသိုခန်းနှင့် ခြံဝင်းထိန်းသိမ်းမှုအကြောင်း အိမ်ရာကုမ္ပဏီထံ အကြောင်းကြားစာ"
+  },
+  "promptFi": "Asut kerrostalossa, jonka piha-alueella ja pyörävarastossa on ollut viime aikoina useita ongelmia. Varasto on täynnä rikkinäisiä ja hylättyjä polkupyöriä, eikä pihan valaistus toimi kunnolla pimeinä iltoina. Kirjoita kohtelias sähköposti taloyhtiön hallitukselle tai isännöitsijälle.",
+  "bulletsFi": [
+    "Kuvaile pyörävaraston ja piha-alueen nykyisiä puutteita.",
+    "Selitä, miksi tilanne haittaa asukkaita ja vaikuttaa turvallisuuteen tai viihtyvyyteen.",
+    "Ehdota käytännön toimenpiteitä, kuten siivoustalkoita tai vanhojen pyörien merkitsemistä.",
+    "Pyydä tietoa siitä, milloin asia voidaan ottaa käsittelyyn."
+  ],
+  "rubricFocus": [
+    "Polite, cooperative resident-to-management register without sounding aggressive",
+    "Clear explanation of maintenance issues and safety or usability impacts",
+    "Practical improvement proposals and a polite request for a response timeline"
+  ],
+  "source": "RealFinnish"
+}

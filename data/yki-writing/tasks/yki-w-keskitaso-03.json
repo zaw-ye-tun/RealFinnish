@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-03",
+  "level": "Keskitaso",
+  "taskNumber": 3,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Urban transport & environment",
+    "my": "မြို့ပြသယ်ယူပို့ဆောင်ရေးနှင့် ပတ်ဝန်းကျင်"
+  },
+  "taskType": {
+    "en": "Opinion piece for local newspaper",
+    "my": "ဒေသခံသတင်းစာအတွက် အမြင်ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Mielipidekirjoitus joukkoliikenteestä ja yksityisautoilusta keskustassa",
+    "en": "Opinion on public transport vs. private cars in the city center",
+    "my": "မြို့လယ်ခေါင်ရှိ အများပြည်သူသယ်ယူပို့ဆောင်ရေးနှင့် ကိုယ်ပိုင်ကားများအပေါ် အမြင်"
+  },
+  "promptFi": "Kaupunkisi paikallislehdessä keskustellaan vilkkaasti siitä, pitäisikö yksityisautoilua rajoittaa keskustan alueella. Monet kauppiaat pelkäävät asiakkaiden vähenemistä, kun taas osa asukkaista toivoo viihtyisämpiä kävelykatuja ja parempia bussiyhteyksiä. Kirjoita lehteen mielipidekirjoitus, jossa otat kantaa asiaan.",
+  "bulletsFi": [
+    "Kerro selkeästi oma mielipiteesi keskustan liikenteestä.",
+    "Vertaile yksityisautoilun ja joukkoliikenteen hyviä ja huonoja puolia eri näkökulmista.",
+    "Esitä vähintään kaksi konkreettista parannusehdotusta kaupungin päättäjille."
+  ],
+  "rubricFocus": [
+    "Persuasive public-forum opinion style appropriate for a local newspaper",
+    "Well-structured comparison of private cars and public transit with clear justification",
+    "Actionable policy suggestions and a cohesive concluding stance"
+  ],
+  "source": "RealFinnish"
+}

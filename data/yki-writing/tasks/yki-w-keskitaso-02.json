@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-02",
+  "level": "Keskitaso",
+  "taskNumber": 2,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Workplace flexibility & scheduling",
+    "my": "လုပ်ငန်းခွင် အလုပ်ချိန် ပျော့ပျောင်းမှု"
+  },
+  "taskType": {
+    "en": "Semi-formal workplace proposal",
+    "my": "လုပ်ငန်းခွင် အကြံပြုစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Ehdotus esihenkilölle joustavammasta työajasta",
+    "en": "Proposal to manager for flexible working hours",
+    "my": "အလုပ်ချိန် ပိုမိုပျော့ပျောင်းစေရန် မန်နေဂျာထံ အကြံပြုစာ"
+  },
+  "promptFi": "Työskentelet toimistotehtävissä, ja nykyinen kiinteä työaika hankaloittaa arkeasi. Haluaisit ehdottaa esihenkilöllesi kokeilua liukuvasta työajasta tai yhdestä viikoittaisesta etätyöpäivästä. Kirjoita esihenkilöllesi asiallinen ja rakentava sähköpostiviesti, jossa perustelet ehdotuksesi.",
+  "bulletsFi": [
+    "Esittele ehdotuksesi selkeästi ja kerro, millaista järjestelyä toivot.",
+    "Perustele, miksi muutos parantaisi sekä työn sujuvuutta että omaa jaksamistasi.",
+    "Vakuuta esihenkilö siitä, että tiimin yhteistyö ja työtehtävät hoituvat jatkossakin hyvin.",
+    "Ehdota kokeilujaksoa ja aikaa, jolloin voisitte keskustella asiasta tarkemmin."
+  ],
+  "rubricFocus": [
+    "Constructive, respectful semi-formal tone suitable for addressing a supervisor",
+    "Balanced reasoning linking flexibility to both productivity and employee well-being",
+    "Concrete proposal for a trial period and follow-up discussion"
+  ],
+  "source": "RealFinnish"
+}

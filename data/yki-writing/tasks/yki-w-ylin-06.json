@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-06",
+  "level": "Ylin taso",
+  "taskNumber": 6,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Climate Policy and Responsibility",
+    "my": "ရာသီဥတုမူဝါဒနှင့် တာဝန်ယူမှု"
+  },
+  "taskType": {
+    "en": "Analytical Essay",
+    "my": "ခွဲခြမ်းစိတ်ဖြာ စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Kuluttajan vastuu ja lainsäädäntö vihreässä siirtymässä",
+    "en": "Consumer Responsibility vs Regulation in the Green Transition",
+    "my": "စိမ်းလန်းသော အသွင်ကူးပြောင်းမှုတွင် စားသုံးသူတာဝန်ယူမှုနှင့် ဥပဒေပြဋ္ဌာန်းထိန်းကျောင်းမှု"
+  },
+  "promptFi": "Ilmastonmuutoksen hillitsemisessä keskustellaan usein siitä, pitäisikö muutoksen painopisteen olla yksittäisten kuluttajien valinnoissa vai tiukassa valtiojohtoisessa sääntelyssä ja yritysten velvoitteissa. Yksilönvastuuta korostavat tahot katsovat, että kulutustottumusten muutos ohjaa markkinoita tehokkaasti ilman holhoavaa lainsäädäntöä. Toisaalta rakenteellisen muutoksen kannattajat huomauttavat, että vastuun sälyttäminen kuluttajille hämärtää suurteollisuuden roolia ja johtaa tehottomiin toimiin, mikäli ympäristöystävälliset vaihtoehdot jäävät kalliiksi. Kirjoita yhteiskuntatieteelliseen keskustelufoorumiin analyyttinen essee näiden kahden lähestymistavan välisestä jännitteestä. Esityksessä tulee yhdistää kriittinen pohdinta ja täsmällinen käsitteistö.",
+  "bulletsFi": [
+    "Analysoi yksilön kulutusvalintojen vaikutusmahdollisuuksia ja niiden rakenteellisia rajoitteita.",
+    "Arvioi tiukan lainsäädännön ja verotuksellisen ohjauksen etuja sekä mahdollisia sosiaalisia tai taloudellisia haittavaikutuksia.",
+    "Muotoile synteesi siitä, millainen työnjako kansalaisten, yritysten ja julkisen vallan välillä edistää oikeudenmukaista vihreää siirtymää."
+  ],
+  "rubricFocus": [
+    "Abstract conceptual control and nuanced synthesis of structural vs individual agency",
+    "Well-developed counterarguments addressing economic fairness and market dynamics",
+    "Precise academic and policy vocabulary with complex syntactic cohesion"
+  ],
+  "source": "RealFinnish"
+}

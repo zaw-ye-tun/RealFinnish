@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-01",
+  "level": "Ylin taso",
+  "taskNumber": 1,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "AI in Higher Education",
+    "my": "အဆင့်မြင့်ပညာရေးနှင့် ဉာဏ်ရည်တုနည်းပညာ"
+  },
+  "taskType": {
+    "en": "Argumentative Essay",
+    "my": "ကျိုးကြောင်းပြ စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Tekoäly korkeakoulutuksessa",
+    "en": "AI Tools and Academic Integrity in Universities",
+    "my": "တက္ကသိုလ်ပညာရေးတွင် ဉာဏ်ရည်တုအသုံးပြုမှုနှင့် ပညာရပ်ဆိုင်ရာ ရိုးသားဖြောင့်မတ်မှု"
+  },
+  "promptFi": "Korkeakouluissa käydään vilkasta keskustelua generatiivisen tekoälyn sallimisesta opiskelijoiden oppimisen tukena ja tutkielmien kirjoittamisessa. Yhden näkemyksen mukaan kielimallien käyttö rapauttaa opiskelijoiden itsenäistä ajattelua, lähdekritiikkiä ja akateemista rehellisyyttä, mikä heikentää tutkintojen luotettavuutta. Toisaalta monet asiantuntijat pitävät tekoälyosaamista keskeisenä tulevaisuuden työelämätaitona, jota korkeakoulujen tulisi opettaa järjestelmällisesti kieltämisen sijaan. Laadi akateemisen yhteisön julkaisuun tarkoitettu argumentoiva essee, jossa punnitset näitä näkökulmia tasapainoisesti. Tekstiltä odotetaan analyyttistä sävyä, johdonmukaista rakennetta sekä selkeästi perusteltua omaa johtopäätöstä.",
+  "bulletsFi": [
+    "Analysoi tekoälyn hyötyjä ja riskejä oppimisen sekä tieteellisen arvioinnin kannalta.",
+    "Käsittele ja arvioi kriittisesti vähintään yhtä omaa kantaasi haastavaa vastaväitettä.",
+    "Esitä konkreettisia periaatteita tai toimintamalleja, joilla korkeakoulut voivat turvata sekä osaamisen että akateemisen integriteetin."
+  ],
+  "rubricFocus": [
+    "Balanced and nuanced argumentation evaluating competing academic values",
+    "Explicit integration and refutation or synthesis of counterarguments",
+    "Formal academic register with cohesive transitions and precise terminology"
+  ],
+  "source": "RealFinnish"
+}

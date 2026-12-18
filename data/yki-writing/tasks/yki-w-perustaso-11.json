@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-11",
+  "level": "Perustaso",
+  "taskNumber": 11,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Work & Colleagues",
+    "my": "အလုပ်နှင့် လုပ်ဖော်ကိုင်ဖက်များ"
+  },
+  "taskType": {
+    "en": "Message to a Colleague",
+    "my": "လုပ်ဖော်ကိုင်ဖက်ထံ စာတို"
+  },
+  "title": {
+    "fi": "Työvuoron vaihtaminen työkaverin kanssa",
+    "en": "Swapping a Shift with a Colleague",
+    "my": "လုပ်ဖော်ကိုင်ဖက်နှင့် အလုပ်ချိန် လဲလှယ်ခြင်း"
+  },
+  "promptFi": "Sinulla on työvuoro ensi viikon perjantaina iltapäivällä, mutta perheellesi tuli yllättävä meno. Haluat kysyä työkaveriltasi Antilta, voiko hän vaihtaa vuoroa kanssasi. Kirjoita Antille lyhyt viesti.",
+  "bulletsFi": [
+    "Kerro, mikä työvuoro sinulla on ja miksi haluat vaihtaa sen",
+    "Kysy, sopisiko Antille vuoron vaihto",
+    "Ehdota, minkä vuoron sinä voit tehdä hänen puolestaan",
+    "Pyydä vastausta pian, jotta voitte ilmoittaa asiasta pomolle"
+  ],
+  "rubricFocus": [
+    "Collegial, polite tone appropriate for a coworker",
+    "Clear details of the shift to swap and a fair counter-offer",
+    "Logical justification and prompt reply request"
+  ],
+  "source": "RealFinnish"
+}

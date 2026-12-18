@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-12",
+  "level": "Keskitaso",
+  "taskNumber": 12,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Language learning & integration",
+    "my": "ဘာသာစကားသင်ယူခြင်းနှင့် လူမှုအသိုက်အဝန်းတွင် ပေါင်းစည်းနေထိုင်ခြင်း"
+  },
+  "taskType": {
+    "en": "Reflective opinion piece",
+    "my": "ကိုယ်တွေ့နှင့် အမြင်သဘောထား ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Suomen kielen oppiminen arjessa – miten paikalliset voivat auttaa?",
+    "en": "Learning Finnish in everyday life – how can locals help?",
+    "my": "နေ့စဉ်ဘဝတွင် ဖင်လန်ဘာသာစကား သင်ယူခြင်း – ဒေသခံများ မည်သို့ကူညီနိုင်သနည်း"
+  },
+  "promptFi": "Monet suomenoppijat haluaisivat puhua enemmän suomea arjen tilanteissa, mutta paikalliset vaihtavat keskustelun usein nopeasti englanniksi. Vaikka ele on tarkoitettu kohteliaaksi, se voi hidastaa kielen oppimista ja heikentää itseluottamusta. Kirjoita lehteen tai blogiin pohdiskeleva teksti kokemuksistasi ja toiveistasi.",
+  "bulletsFi": [
+    "Kuvaile omia tai yleisiä kokemuksia suomen kielen käyttämisestä arjessa (esimerkiksi kaupassa, työssä tai harrastuksissa).",
+    "Selitä, miksi suomen puhuminen on tärkeää kotoutumisen ja työelämän kannalta.",
+    "Anna paikallisille konkreettisia vinkkejä siitä, miten he voivat rohkaista kielenoppijaa keskustelemaan suomeksi."
+  ],
+  "rubricFocus": [
+    "Engaging, reflective semi-formal style blending personal insight with public commentary",
+    "Clear explanation of the real-world impact of language switching on learners",
+    "Constructive, encouraging suggestions for how locals can support Finnish practice"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-07",
+  "level": "Perustaso",
+  "taskNumber": 7,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Free Time & Social Plans",
+    "my": "အားလပ်ချိန်နှင့် လူမှုရေးအစီအစဉ်များ"
+  },
+  "taskType": {
+    "en": "Reply to an Invitation",
+    "my": "ဖိတ်ကြားချက်ကို ပြန်ကြားစာ"
+  },
+  "title": {
+    "fi": "Vastaus viikonloppukutsuun",
+    "en": "Reply to a Weekend Invitation",
+    "my": "စနေတနင်္ဂနွေ အစီအစဉ် ဖိတ်ကြားမှု ပြန်စာ"
+  },
+  "promptFi": "Ystäväsi Ville lähetti sinulle viestin ja kutsui sinut mukaan retkelle Nuuksion kansallispuistoon lauantaina. Haluat lähteä mielelläsi mukaan, mutta sinulla on yksi toive aikataulusta. Kirjoita Villelle vastaus.",
+  "bulletsFi": [
+    "Kiitä kutsusta ja kerro, että lähdet mielelläsi mukaan",
+    "Kerro, mihin aikaan pääset lähtemään tai milloin sinun pitää palata",
+    "Kysy, mitä eväitä tai vaatteita kannattaa ottaa mukaan",
+    "Ehdota yhteistä tapaamispaikkaa"
+  ],
+  "rubricFocus": [
+    "Enthusiastic and natural informal reply to a friend",
+    "Clear communication of schedule constraint and practical trip questions",
+    "Coherent use of everyday A2 connectors and question forms"
+  ],
+  "source": "RealFinnish"
+}

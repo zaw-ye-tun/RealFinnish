@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-08",
+  "level": "Ylin taso",
+  "taskNumber": 8,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Aging Society and Care Ethics",
+    "my": "သက်ကြီးရွယ်အို ဦးရေတိုးပွားလာမှုနှင့် စောင့်ရှောက်မှု ကျင့်ဝတ်"
+  },
+  "taskType": {
+    "en": "Reflective Argumentative Essay",
+    "my": "နက်ရှိုင်းစွာ သုံးသပ်တင်ပြသည့် စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Ikääntyvä väestö ja hoiva-alan tulevaisuus",
+    "en": "Aging Population, Automation, and Care Work Ethics",
+    "my": "သက်ကြီးရွယ်အိုဦးရေ တိုးပွားလာမှု၊ အလိုအလျောက်နည်းပညာနှင့် စောင့်ရှောက်ရေးလုပ်ငန်း ကျင့်ဝတ်"
+  },
+  "promptFi": "Väestön ikääntyminen ja hoivahenkilöstön krooninen vaje ovat johtaneet siihen, että vanhustenhoidossa ja kotihoidossa otetaan yhä enemmän käyttöön robotiikkaa, etävalvontaa ja automatisoituja järjestelmiä. Teknologiakehityksen puolestapuhujat näkevät automaation välttämättömänä keinona keventää hoitajien fyysistä kuormitusta ja turvata hoidon jatkuvuus. Eettisen keskustelun kriitikot puolestaan kysyvät, voiko kone korvata inhimillistä läsnäoloa ja johtaako tehokkuusajattelu ikääntyneiden yksinäisyyden syvenemiseen. Kirjoita sosiaali- ja terveysalan ammattijulkaisuun syvällinen essee teknologian ja hoivaetiikan suhteesta. Tekstiltä odotetaan vivahteikasta pohdintaa, selkeää argumentaatiokaarta ja korkeatasoista yleiskieltä.",
+  "bulletsFi": [
+    "Analysoi automaation ja hoivateknologian konkreettisia etuja ja rajoituksia ikäihmisten arjessa.",
+    "Arvioi inhimillisen vuorovaikutuksen eettistä merkitystä sekä mahdollisia riskejä yksityisyydensuojalle ja ihmisarvolle.",
+    "Muotoile perusteltu kanta siihen, millaisten eettisten reunaehtojen vallitessa teknologia voi täydentää hoivatyötä sitä korvaamatta."
+  ],
+  "rubricFocus": [
+    "Ethical nuance balancing demographic necessity with human dignity in care",
+    "Sophisticated handling of counterarguments regarding isolation and surveillance",
+    "Accurate socio-ethical vocabulary and cohesive, polished essay structure"
+  ],
+  "source": "RealFinnish"
+}

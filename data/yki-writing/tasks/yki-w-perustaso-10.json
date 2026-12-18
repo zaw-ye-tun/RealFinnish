@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-10",
+  "level": "Perustaso",
+  "taskNumber": 10,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Shopping & Community",
+    "my": "ဈေးဝယ်ခြင်းနှင့် ရပ်ရွာအသိုက်အဝန်း"
+  },
+  "taskType": {
+    "en": "Noticeboard Ad",
+    "my": "ကြော်ငြာသင်ပုန်း စာတို"
+  },
+  "title": {
+    "fi": "Ilmoitus taloyhtiön ilmoitustaululle",
+    "en": "Noticeboard Ad in Apartment Building",
+    "my": "တိုက်ခန်း ကြော်ငြာသင်ပုန်းတွင် ကပ်မည့်စာ"
+  },
+  "promptFi": "Olet ostanut uuden polkupyörän ja haluat myydä vanhan pyöräsi nopeasti. Laitat lyhyen ilmoituksen oman taloyhtiösi ilmoitustaululle, jotta joku naapureista voi ostaa sen. Kirjoita selkeä myynti-ilmoitus.",
+  "bulletsFi": [
+    "Kerro, mitä myyt ja millainen pyörä on (esimerkiksi väri ja kunto)",
+    "Mainitse pyörän hinta ja onko siinä jotain lisävarusteita",
+    "Kerro, missä pyörää voi käydä katsomassa",
+    "Anna yhteystietosi ja milloin sinulle voi soittaa"
+  ],
+  "rubricFocus": [
+    "Clear, concise noticeboard format with essential sales details",
+    "Accurate descriptive adjectives (condition, color, accessories) and price",
+    "Practical viewing and contact instructions for neighbours"
+  ],
+  "source": "RealFinnish"
+}
