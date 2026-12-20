@@ -586,6 +586,20 @@
     return row;
   }
 
+  async function goToNextReadingPassage(currentPassage) {
+    const info = readingLevelByName[currentPassage?.level];
+    if (!info) return renderReadList(null);
+    try {
+      const index = await loadReadingIndex();
+      const list = index.levels?.[info.slug] || [];
+      const idx = list.findIndex((p) => p.id === currentPassage?.id);
+      if (idx >= 0 && idx + 1 < list.length) {
+        return realFinnishNavigation.go(realFinnishNavigation.readPath(list[idx + 1]));
+      }
+    } catch {}
+    return renderReadList(info.level);
+  }
+
   function openPassage(passage, options = {}) {
     if (realFinnishNavigation.ready && !realFinnishNavigation.applying && !options.host && !options.skipNav) {
       return realFinnishNavigation.go(realFinnishNavigation.readPath(passage));
@@ -800,7 +814,14 @@
           });
           bindCopy(explanation, () => (passage.explanations?.[state.language] ? state.language : "en"), "lang");
         });
-        bindCopy(submitBtn, () => copy(getReadAttempt(passage.id).submitted ? "Check answers again" : "Check answers"));
+        const isAllCorrect = (value) => Boolean(value?.submitted)
+          && inlineQuestions.length > 0
+          && inlineQuestions.every((q, i) => String(value.answers[i]) === String(q.answer));
+        bindCopy(submitBtn, () => {
+          const value = getReadAttempt(passage.id);
+          if (isAllCorrect(value)) return copy("Next");
+          return copy(value.submitted ? "Check answers again" : "Check answers");
+        });
         bindCopy(summaryNode, () => {
           const value = getReadAttempt(passage.id);
           if (!value.submitted) return "";
@@ -827,6 +848,14 @@
       formWrap.onchange = () => collect(false);
       formWrap.onsubmit = (event) => {
         event.preventDefault();
+        const current = getReadAttempt(passage.id);
+        const allCorrect = Boolean(current?.submitted)
+          && inlineQuestions.length > 0
+          && inlineQuestions.every((q, i) => String(current.answers[i]) === String(q.answer));
+        if (allCorrect) {
+          void goToNextReadingPassage(passage);
+          return;
+        }
         collect(true);
         summaryNode.focus();
       };

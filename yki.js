@@ -202,6 +202,19 @@
     }
   }
 
+  async function goToNextYkiPassage(currentPassage) {
+    const slug = levelSlug(currentPassage?.level);
+    try {
+      const index = await loadIndex();
+      const list = index.levels?.[slug] || [];
+      const idx = list.findIndex(p => p.id === currentPassage?.id);
+      if (idx >= 0 && idx + 1 < list.length) {
+        return realFinnishNavigation.go(realFinnishNavigation.ykiPath(list[idx + 1]));
+      }
+    } catch {}
+    return realFinnishNavigation.go('/yki/reading/' + slug);
+  }
+
   function reader() {
     // Preserve the live reader and timer when returning from Library.
     if (screen.querySelector('#reader')) return;
@@ -262,7 +275,14 @@
         });
         bindCopy(explanation, () => (active.explanations?.[state.language] ? state.language : 'en'), 'lang');
       });
-      bindCopy(screen.querySelector('#ykiSubmit'), () => copy(attempt().submitted ? 'Check answers again' : 'Check answers'));
+      const isAllCorrect = (value) => Boolean(value?.submitted)
+        && active.questions.length > 0
+        && active.questions.every((q, i) => String(value.answers[i]) === String(q.answer));
+      bindCopy(screen.querySelector('#ykiSubmit'), () => {
+        const value = attempt();
+        if (isAllCorrect(value)) return copy('Next');
+        return copy(value.submitted ? 'Check answers again' : 'Check answers');
+      });
       bindCopy(screen.querySelector('#ykiSummary'), () => {
         const value = attempt();
         if (!value.submitted) return '';
@@ -284,7 +304,19 @@
     }
     form.onchange = () => collect(false);
     form.oninput = e => { if (e.target.matches('textarea')) collect(false); };
-    form.onsubmit = e => { e.preventDefault(); collect(true); screen.querySelector('#ykiSummary').focus(); };
+    form.onsubmit = e => {
+      e.preventDefault();
+      const current = attempt();
+      const allCorrect = Boolean(current?.submitted)
+        && active.questions.length > 0
+        && active.questions.every((q, i) => String(current.answers[i]) === String(q.answer));
+      if (allCorrect) {
+        void goToNextYkiPassage(active);
+        return;
+      }
+      collect(true);
+      screen.querySelector('#ykiSummary').focus();
+    };
     refreshFeedback();
     openReader({...active, text: active.text.replace(/\n/g, ' '), topic: 'YKI Training'}, {
       host: screen.querySelector('#ykiReaderHost'),
