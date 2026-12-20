@@ -1,21 +1,21 @@
 {
   "version": 1,
-  "count": 36,
+  "count": 96,
   "levels": {
     "Perustaso": {
-      "count": 12,
+      "count": 32,
       "durationMinutes": 15,
       "minWords": 30,
       "maxWords": 60
     },
     "Keskitaso": {
-      "count": 12,
+      "count": 32,
       "durationMinutes": 18,
       "minWords": 80,
       "maxWords": 150
     },
     "Ylin taso": {
-      "count": 12,
+      "count": 32,
       "durationMinutes": 20,
       "minWords": 160,
       "maxWords": 250
@@ -287,6 +287,446 @@
       "source": "RealFinnish"
     },
     {
+      "id": "yki-w-perustaso-13",
+      "level": "Perustaso",
+      "taskNumber": 13,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Library & Reading",
+        "my": "စာကြည့်တိုက်နှင့် စာဖတ်ခြင်း"
+      },
+      "taskType": {
+        "en": "Short Inquiry Email",
+        "my": "တိုတောင်းသော စုံစမ်းမေးမြန်းစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Kysymys kirjastolle kadonneesta kirjasta",
+        "en": "Asking the Library About a Lost Book",
+        "my": "ပျောက်ဆုံးသွားသော စာအုပ်အတွက် စာကြည့်တိုက်သို့ မေးမြန်းစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-14",
+      "level": "Perustaso",
+      "taskNumber": 14,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Dining & Services",
+        "my": "စားသောက်ဆိုင်နှင့် ဝန်ဆောင်မှုများ"
+      },
+      "taskType": {
+        "en": "Reservation Message",
+        "my": "ကြိုတင်ဘွတ်ကင်လုပ်သည့် စာ"
+      },
+      "title": {
+        "fi": "Pöytävaraus ravintolaan",
+        "en": "Booking a Table at a Restaurant",
+        "my": "စားသောက်ဆိုင်တွင် စားပွဲကြိုတင်မှာကြားခြင်း"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-15",
+      "level": "Perustaso",
+      "taskNumber": 15,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Family & Childcare",
+        "my": "မိသားစုနှင့် ကလေးစောင့်ရှောက်မှု"
+      },
+      "taskType": {
+        "en": "Note to Daycare",
+        "my": "မူကြိုကျောင်းသို့ အကြောင်းကြားစာ"
+      },
+      "title": {
+        "fi": "Viesti päiväkotiin lapsen poissaolosta",
+        "en": "Message to Daycare About a Child's Absence",
+        "my": "ကလေးကျောင်းပျက်မည့်အကြောင်း မူကြိုကျောင်းသို့ အသိပေးစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-16",
+      "level": "Perustaso",
+      "taskNumber": 16,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Education & Courses",
+        "my": "ပညာရေးနှင့် သင်တန်းများ"
+      },
+      "taskType": {
+        "en": "Message to Teacher",
+        "my": "ဆရာထံ ပေးပို့သည့် စာတို"
+      },
+      "title": {
+        "fi": "Viesti opettajalle myöhästymisestä",
+        "en": "Message to Teacher About Being Late",
+        "my": "အတန်းနောက်ကျမည့်အကြောင်း ဆရာထံ အကြောင်းကြားစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-17",
+      "level": "Perustaso",
+      "taskNumber": 17,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Transport & Lost Property",
+        "my": "သယ်ယူပို့ဆောင်ရေးနှင့် ပျောက်ဆုံးပစ္စည်းများ"
+      },
+      "taskType": {
+        "en": "Short Inquiry",
+        "my": "တိုတောင်းသော စုံစမ်းမေးမြန်းစာ"
+      },
+      "title": {
+        "fi": "Kadonnut reppu bussissa",
+        "en": "Lost Backpack on the Bus",
+        "my": "ဘတ်စ်ကားပေါ်တွင် ကျန်ခဲ့သော ကျောပိုးအိတ်"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-18",
+      "level": "Perustaso",
+      "taskNumber": 18,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Free Time & Friends",
+        "my": "အားလပ်ချိန်နှင့် သူငယ်ချင်းများ"
+      },
+      "taskType": {
+        "en": "Informal Message",
+        "my": "သူငယ်ချင်းထံ ပေးစာတို"
+      },
+      "title": {
+        "fi": "Kutsu lenkille ja kahville",
+        "en": "Inviting a Friend for a Walk and Coffee",
+        "my": "လမ်းလျှောက်ပြီး ကော်ဖီသောက်ရန် သူငယ်ချင်းကို ဖိတ်ခေါ်စာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-19",
+      "level": "Perustaso",
+      "taskNumber": 19,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Shopping & Services",
+        "my": "ဈေးဝယ်ခြင်းနှင့် ဝန်ဆောင်မှုများ"
+      },
+      "taskType": {
+        "en": "Simple Complaint",
+        "my": "ရိုးရှင်းသော တိုင်ကြားစာ"
+      },
+      "title": {
+        "fi": "Viesti kahvilaan väärästä tilauksesta",
+        "en": "Message to a Café About a Wrong Takeaway Order",
+        "my": "မှာယူထားသည်နှင့် လွဲမှားနေသော အစားအသောက်အတွက် ကော်ဖီဆိုင်သို့ စာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-20",
+      "level": "Perustaso",
+      "taskNumber": 20,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Home & Neighbours",
+        "my": "အိမ်နှင့် အိမ်နီးချင်းများ"
+      },
+      "taskType": {
+        "en": "Request to a Friend",
+        "my": "သူငယ်ချင်းထံ အကူအညီတောင်းစာ"
+      },
+      "title": {
+        "fi": "Pyyntö kukkien kastelusta matkan aikana",
+        "en": "Asking a Friend to Water Your Plants",
+        "my": "ခရီးသွားစဉ် ပန်းပင်များ ရေလောင်းပေးရန် သူငယ်ချင်းထံ အကူအညီတောင်းစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-21",
+      "level": "Perustaso",
+      "taskNumber": 21,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Food & Daily Life",
+        "my": "အစားအစာနှင့် နေ့စဉ်ဘဝ"
+      },
+      "taskType": {
+        "en": "Personal Message",
+        "my": "ကိုယ်ရေးကိုယ်တာ စာ"
+      },
+      "title": {
+        "fi": "Viesti lempiruoasta ystävälle",
+        "en": "Telling a Friend About Your Favourite Meal",
+        "my": "မိမိအကြိုက်ဆုံး အစားအစာအကြောင်း သူငယ်ချင်းထံ ပြောပြစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-22",
+      "level": "Perustaso",
+      "taskNumber": 22,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Hobbies & Daily Life",
+        "my": "ဝါသနာများနှင့် နေ့စဉ်ဘဝ"
+      },
+      "taskType": {
+        "en": "Informal Update",
+        "my": "သတင်းစကားမျှဝေစာ"
+      },
+      "title": {
+        "fi": "Kuulumiset uudesta harrastuksesta",
+        "en": "Sharing News About a New Hobby",
+        "my": "ဝါသနာအသစ်အကြောင်း သူငယ်ချင်းထံ သတင်းမျှဝေစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-23",
+      "level": "Perustaso",
+      "taskNumber": 23,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Shopping & Secondhand",
+        "my": "ဈေးဝယ်ခြင်းနှင့် တစ်ပတ်ရစ်ပစ္စည်းများ"
+      },
+      "taskType": {
+        "en": "Short Marketplace Message",
+        "my": "တစ်ပတ်ရစ်ပစ္စည်း ရောင်းသူထံ စာတို"
+      },
+      "title": {
+        "fi": "Viesti käytetyn polkupyörän myyjälle",
+        "en": "Message to a Used Bicycle Seller",
+        "my": "စက်ဘီးအဟောင်း ရောင်းသူထံ ပေးပို့သည့် စာတို"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-24",
+      "level": "Perustaso",
+      "taskNumber": 24,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Services & Appointments",
+        "my": "ဝန်ဆောင်မှုများနှင့် ရက်ချိန်းယူခြင်း"
+      },
+      "taskType": {
+        "en": "Short Booking Email",
+        "my": "ရက်ချိန်းကြိုတင်ယူစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Kampaaja-ajan varaaminen",
+        "en": "Booking a Haircut Appointment",
+        "my": "ဆံပင်ညှပ်ဆိုင်တွင် ရက်ချိန်းယူခြင်း"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-25",
+      "level": "Perustaso",
+      "taskNumber": 25,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Home & Housing",
+        "my": "အိမ်နှင့် နေထိုင်မှု"
+      },
+      "taskType": {
+        "en": "Notice to Neighbours",
+        "my": "အိမ်နီးချင်းများထံ အသိပေးစာ"
+      },
+      "title": {
+        "fi": "Ilmoitus naapureille remontista",
+        "en": "Notice to Neighbours About Home Renovation",
+        "my": "အိမ်ပြုပြင်မှုအကြောင်း အိမ်နီးချင်းများထံ အသိပေးစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-26",
+      "level": "Perustaso",
+      "taskNumber": 26,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Free Time & Celebrations",
+        "my": "အားလပ်ချိန်နှင့် ပွဲလမ်းသဘင်များ"
+      },
+      "taskType": {
+        "en": "Informal Message",
+        "my": "သူငယ်ချင်းထံ ပေးစာတို"
+      },
+      "title": {
+        "fi": "Syntymäpäiväonnittelu ystävälle",
+        "en": "Birthday Greeting to a Friend",
+        "my": "သူငယ်ချင်းထံ မွေးနေ့ဆုတောင်းစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-27",
+      "level": "Perustaso",
+      "taskNumber": 27,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Work & Vacation",
+        "my": "အလုပ်နှင့် အားလပ်ရက်ခွင့်"
+      },
+      "taskType": {
+        "en": "Short Work Email",
+        "my": "လုပ်ငန်းခွင် အီးမေးလ်တို"
+      },
+      "title": {
+        "fi": "Lomatoive esihenkilölle",
+        "en": "Vacation Request to a Manager",
+        "my": "မန်နေဂျာထံ အားလပ်ရက်ခွင့် တောင်းခံစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-28",
+      "level": "Perustaso",
+      "taskNumber": 28,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Hobbies & Courses",
+        "my": "ဝါသနာများနှင့် သင်တန်းများ"
+      },
+      "taskType": {
+        "en": "Short Inquiry Email",
+        "my": "တိုတောင်းသော စုံစမ်းမေးမြန်းစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Kysymys joogakurssista aloittelijoille",
+        "en": "Asking About a Beginner Yoga Course",
+        "my": "အခြေခံ ယောဂသင်တန်းအကြောင်း စုံစမ်းမေးမြန်းစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-29",
+      "level": "Perustaso",
+      "taskNumber": 29,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Travel & Accommodation",
+        "my": "ခရီးသွားခြင်းနှင့် တည်းခိုနေထိုင်မှု"
+      },
+      "taskType": {
+        "en": "Short Email to Hotel",
+        "my": "ဟိုတယ်သို့ အီးမေးလ်တို"
+      },
+      "title": {
+        "fi": "Kysymys hotellille myöhäisestä saapumisesta",
+        "en": "Asking a Hotel About Late Check-In",
+        "my": "ညဉ့်နက်မှ ရောက်ရှိမည့်အကြောင်း ဟိုတယ်သို့ မေးမြန်းစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-30",
+      "level": "Perustaso",
+      "taskNumber": 30,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Work & Friends",
+        "my": "အလုပ်နှင့် သူငယ်ချင်းများ"
+      },
+      "taskType": {
+        "en": "Informal Update",
+        "my": "သတင်းစကားမျှဝေစာ"
+      },
+      "title": {
+        "fi": "Viesti uudesta työpaikasta ystävälle",
+        "en": "Telling a Friend About a New Job",
+        "my": "အလုပ်အသစ်ရရှိကြောင်း သူငယ်ချင်းထံ ပြောပြစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-31",
+      "level": "Perustaso",
+      "taskNumber": 31,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Services & Subscriptions",
+        "my": "ဝန်ဆောင်မှုများနှင့် အသင်းဝင်ကြေးများ"
+      },
+      "taskType": {
+        "en": "Cancellation Email",
+        "my": "ပယ်ဖျက်ကြောင်း အီးမေးလ်"
+      },
+      "title": {
+        "fi": "Kuntosalijäsenyyden irtisanominen",
+        "en": "Cancelling a Gym Membership",
+        "my": "အားကစားရုံ အသင်းဝင်အဖြစ်မှ ရပ်ဆိုင်းစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-perustaso-32",
+      "level": "Perustaso",
+      "taskNumber": 32,
+      "durationMinutes": 15,
+      "minWords": 30,
+      "maxWords": 60,
+      "topic": {
+        "en": "Seasons & Daily Life",
+        "my": "ရာသီဥတုနှင့် နေ့စဉ်ဘဝ"
+      },
+      "taskType": {
+        "en": "Personal Message",
+        "my": "ကိုယ်ရေးကိုယ်တာ စာ"
+      },
+      "title": {
+        "fi": "Viesti kesäsuunnitelmista ystävälle",
+        "en": "Sharing Summer Plans with a Friend",
+        "my": "နွေရာသီ အစီအစဉ်များအကြောင်း သူငယ်ချင်းထံ ပြောပြစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
       "id": "yki-w-keskitaso-01",
       "level": "Keskitaso",
       "taskNumber": 1,
@@ -551,6 +991,446 @@
       "source": "RealFinnish"
     },
     {
+      "id": "yki-w-keskitaso-13",
+      "level": "Keskitaso",
+      "taskNumber": 13,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Public healthcare & services",
+        "my": "အများပြည်သူ ကျန်းမာရေးနှင့် ဝန်ဆောင်မှုများ"
+      },
+      "taskType": {
+        "en": "Formal feedback email",
+        "my": "တရားဝင် အကြံပြုတုံ့ပြန်စာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Palaute terveysaseman ajanvarauksesta",
+        "en": "Feedback to a health centre on appointment booking",
+        "my": "ရက်ချိန်းယူခြင်းစနစ်အတွက် ကျန်းမာရေးစင်တာသို့ အကြံပြုစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-14",
+      "level": "Keskitaso",
+      "taskNumber": 14,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Consumer rights & moving",
+        "my": "စားသုံးသူအခွင့်အရေးနှင့် အိမ်ပြောင်းရွှေ့ခြင်း"
+      },
+      "taskType": {
+        "en": "Formal complaint email",
+        "my": "တရားဝင် တိုင်ကြားစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Reklamaatio myöhästyneestä muuttopalvelusta",
+        "en": "Complaint about a delayed moving service",
+        "my": "နောက်ကျခဲ့သော အိမ်ပြောင်းဝန်ဆောင်မှုအတွက် တိုင်ကြားစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-15",
+      "level": "Keskitaso",
+      "taskNumber": 15,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Environment & daily habits",
+        "my": "ပတ်ဝန်းကျင်နှင့် နေ့စဉ်အလေ့အထများ"
+      },
+      "taskType": {
+        "en": "Opinion piece",
+        "my": "အမြင်သဘောထား ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Ruoan hävikki arjessa – miten sitä voidaan vähentää?",
+        "en": "Food waste in everyday life – how can we reduce it?",
+        "my": "နေ့စဉ်ဘဝတွင် အစားအစာဖြုန်းတီးမှု – မည်သို့လျှော့ချနိုင်မည်နည်း"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-16",
+      "level": "Keskitaso",
+      "taskNumber": 16,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Workplace & onboarding",
+        "my": "လုပ်ငန်းခွင်နှင့် ဝန်ထမ်းသစ် မိတ်ဆက်လေ့ကျင့်မှု"
+      },
+      "taskType": {
+        "en": "Semi-formal workplace proposal",
+        "my": "လုပ်ငန်းခွင် အကြံပြုစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Ehdotus uusien työntekijöiden perehdytyksen parantamisesta",
+        "en": "Proposal to improve onboarding for new employees",
+        "my": "ဝန်ထမ်းသစ်များအား လုပ်ငန်းမိတ်ဆက်လေ့ကျင့်မှု ပိုမိုကောင်းမွန်စေရန် အကြံပြုစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-17",
+      "level": "Keskitaso",
+      "taskNumber": 17,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "School & local safety",
+        "my": "ကျောင်းနှင့် ရပ်ကွက်လုံခြုံရေး"
+      },
+      "taskType": {
+        "en": "Polite email to school",
+        "my": "ကျောင်းသို့ ယဉ်ကျေးသော အီးမေးလ်"
+      },
+      "title": {
+        "fi": "Viesti koululle koulumatkan turvallisuudesta",
+        "en": "Email to a school about safety on the way to school",
+        "my": "ကျောင်းသွားလမ်း လုံခြုံရေးအတွက် ကျောင်းသို့ အကြောင်းကြားစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-18",
+      "level": "Keskitaso",
+      "taskNumber": 18,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Travel & accommodation",
+        "my": "ခရီးသွားခြင်းနှင့် တည်းခိုနေထိုင်မှု"
+      },
+      "taskType": {
+        "en": "Formal feedback email",
+        "my": "တရားဝင် အကြံပြုတုံ့ပြန်စာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Palaute hotellille meluisasta majoituksesta",
+        "en": "Feedback to a hotel about a noisy stay",
+        "my": "ဆူညံမှုများကြောင့် တည်းခိုမှုအပေါ် ဟိုတယ်သို့ အကြံပြုစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-19",
+      "level": "Keskitaso",
+      "taskNumber": 19,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Work & entrepreneurship",
+        "my": "အလုပ်အကိုင်နှင့် စွန့်ဦးတီထွင်လုပ်ငန်း"
+      },
+      "taskType": {
+        "en": "Informal advice email to a friend",
+        "my": "သူငယ်ချင်းထံ အကြံပေးစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Neuvo ystävälle oman yrityksen perustamisesta",
+        "en": "Advice to a friend considering starting a business",
+        "my": "ကိုယ်ပိုင်လုပ်ငန်း စတင်ရန် စဉ်းစားနေသော သူငယ်ချင်းထံ အကြံပေးစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-20",
+      "level": "Keskitaso",
+      "taskNumber": 20,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Local community & public spaces",
+        "my": "ရပ်ရွာအသိုက်အဝန်းနှင့် အများပြည်သူနေရာများ"
+      },
+      "taskType": {
+        "en": "Proposal to municipality",
+        "my": "မြို့တော်စည်ပင်သို့ အကြံပြုစာ"
+      },
+      "title": {
+        "fi": "Ehdotus kaupungille lähipuiston kehittämisestä",
+        "en": "Proposal to the city to improve a local park",
+        "my": "အနီးဝန်းကျင် ပန်းခြံကို အဆင့်မြှင့်တင်ရန် မြို့တော်စည်ပင်သို့ အကြံပြုစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-21",
+      "level": "Keskitaso",
+      "taskNumber": 21,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Finance & digitalization",
+        "my": "ဘဏ္ဍာရေးနှင့် ဒစ်ဂျစ်တယ်အသွင်ကူးပြောင်းရေး"
+      },
+      "taskType": {
+        "en": "Opinion piece",
+        "my": "အမြင်သဘောထား ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Käteisen rahan katoaminen – etu vai ongelma?",
+        "en": "The disappearance of cash – benefit or problem?",
+        "my": "ငွေသားအသုံးပြုမှု ပျောက်ကွယ်လာခြင်း – အားသာချက်လော ပြဿနာလော"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-22",
+      "level": "Keskitaso",
+      "taskNumber": 22,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Career & lifelong learning",
+        "my": "အသက်မွေးဝမ်းကျောင်းနှင့် တစ်သက်တာသင်ယူမှု"
+      },
+      "taskType": {
+        "en": "Reflective opinion article",
+        "my": "ကိုယ်တွေ့နှင့် အမြင်သဘောထား ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Alanvaihto aikuisiällä – mahdollisuus vai liian suuri riski?",
+        "en": "Changing careers in adulthood – opportunity or too big a risk?",
+        "my": "လူကြီးဘဝတွင် အသက်မွေးဝမ်းကျောင်း ပြောင်းလဲခြင်း – အခွင့်အလမ်းလော စွန့်စားမှုကြီးလော"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-23",
+      "level": "Keskitaso",
+      "taskNumber": 23,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Transport & consumer rights",
+        "my": "သယ်ယူပို့ဆောင်ရေးနှင့် စားသုံးသူအခွင့်အရေး"
+      },
+      "taskType": {
+        "en": "Formal complaint email",
+        "my": "တရားဝင် တိုင်ကြားစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Reklamaatio perutusta junavuorosta",
+        "en": "Complaint about a cancelled train service",
+        "my": "ဖျက်သိမ်းခံခဲ့ရသော ရထားခရီးစဉ်အတွက် တိုင်ကြားစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-24",
+      "level": "Keskitaso",
+      "taskNumber": 24,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Housing & recycling",
+        "my": "အိမ်ရာနှင့် အမှိုက်ခွဲခြားစွန့်ပစ်ခြင်း"
+      },
+      "taskType": {
+        "en": "Polite email to property manager",
+        "my": "အိမ်ရာမန်နေဂျာထံ ယဉ်ကျေးသော အီးမေးလ်"
+      },
+      "title": {
+        "fi": "Viesti isännöitsijälle jätteiden lajittelusta ja roskakatoksesta",
+        "en": "Email to property manager about recycling and the waste shed",
+        "my": "အမှိုက်ခွဲခြားစွန့်ပစ်မှုနှင့် အမှိုက်ရုံအကြောင်း အိမ်ရာမန်နေဂျာထံ စာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-25",
+      "level": "Keskitaso",
+      "taskNumber": 25,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Lifestyle & sustainable shopping",
+        "my": "လူနေမှုပုံစံနှင့် ရေရှည်တည်တံ့သော ဈေးဝယ်ခြင်း"
+      },
+      "taskType": {
+        "en": "Opinion piece",
+        "my": "အမြင်သဘောထား ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Käytettyjen vaatteiden ostaminen – trendi vai pysyvä muutos?",
+        "en": "Buying secondhand clothes – a trend or a lasting shift?",
+        "my": "တစ်ပတ်ရစ်အဝတ်အထည် ဝယ်ယူခြင်း – ခေတ်ရေစီးကြောင်းလော ရေရှည်ပြောင်းလဲမှုလော"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-26",
+      "level": "Keskitaso",
+      "taskNumber": 26,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Workplace & team culture",
+        "my": "လုပ်ငန်းခွင်နှင့် အသင်းအဖွဲ့ယဉ်ကျေးမှု"
+      },
+      "taskType": {
+        "en": "Semi-formal workplace proposal",
+        "my": "လုပ်ငန်းခွင် အကြံပြုစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Ehdotus työpaikan yhteisestä hyvinvointipäivästä",
+        "en": "Proposal for a workplace well-being day",
+        "my": "လုပ်ငန်းခွင် ကျန်းမာပျော်ရွှင်ရေးနေ့ ပြုလုပ်ရန် အကြံပြုစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-27",
+      "level": "Keskitaso",
+      "taskNumber": 27,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Education & technology",
+        "my": "ပညာရေးနှင့် နည်းပညာ"
+      },
+      "taskType": {
+        "en": "Opinion piece",
+        "my": "အမြင်သဘောထား ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Puhelimien käyttö kouluissa – pitäisikö ne kieltää kokonaan?",
+        "en": "Mobile phones in schools – should they be banned completely?",
+        "my": "ကျောင်းများတွင် ဖုန်းအသုံးပြုခြင်း – လုံးဝပိတ်ပင်သင့်သလား"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-28",
+      "level": "Keskitaso",
+      "taskNumber": 28,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Housing & relocation",
+        "my": "အိမ်ရာနှင့် နေရာပြောင်းရွှေ့ခြင်း"
+      },
+      "taskType": {
+        "en": "Informal advice email to a friend",
+        "my": "သူငယ်ချင်းထံ အကြံပေးစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Neuvo ystävälle vuokra-asunnon etsimisestä Suomessa",
+        "en": "Advice to a friend looking for a rental apartment in Finland",
+        "my": "ဖင်လန်တွင် အငှားအိမ်ရှာနေသော သူငယ်ချင်းထံ အကြံပေးစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-29",
+      "level": "Keskitaso",
+      "taskNumber": 29,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Consumer services & telecom",
+        "my": "စားသုံးသူဝန်ဆောင်မှုနှင့် ဆက်သွယ်ရေး"
+      },
+      "taskType": {
+        "en": "Formal complaint email",
+        "my": "တရားဝင် တိုင်ကြားစာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Reklamaatio huonosti toimivasta laajakaistayhteydestä",
+        "en": "Complaint about an unreliable home internet connection",
+        "my": "အင်တာနက်လိုင်း မကောင်းမွန်မှုအတွက် တိုင်ကြားစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-30",
+      "level": "Keskitaso",
+      "taskNumber": 30,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Public services & libraries",
+        "my": "အများပြည်သူဝန်ဆောင်မှုနှင့် စာကြည့်တိုက်များ"
+      },
+      "taskType": {
+        "en": "Formal feedback email",
+        "my": "တရားဝင် အကြံပြုတုံ့ပြန်စာ (အီးမေးလ်)"
+      },
+      "title": {
+        "fi": "Palaute kirjastolle opiskelutiloista ja aukioloajoista",
+        "en": "Feedback to a library on study spaces and opening hours",
+        "my": "စာလေ့လာခန်းများနှင့် ဖွင့်ချိန်များအတွက် စာကြည့်တိုက်သို့ အကြံပြုစာ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-31",
+      "level": "Keskitaso",
+      "taskNumber": 31,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Health & seasonal well-being",
+        "my": "ကျန်းမာရေးနှင့် ရာသီအလိုက် ကိုယ်စိတ်ကျန်းမာရေး"
+      },
+      "taskType": {
+        "en": "Reflective opinion article",
+        "my": "ကိုယ်တွေ့နှင့် အမြင်သဘောထား ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Miten pitää huolta jaksamisesta pimeänä vuodenaikana?",
+        "en": "How to look after your well-being during the dark winter months?",
+        "my": "မှောင်မိုက်သော ဆောင်းရာသီကာလတွင် ကိုယ်စိတ်ကျန်းမာမှုကို မည်သို့ဂရုစိုက်မည်နည်း"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-keskitaso-32",
+      "level": "Keskitaso",
+      "taskNumber": 32,
+      "durationMinutes": 18,
+      "minWords": 80,
+      "maxWords": 150,
+      "topic": {
+        "en": "Society & generations",
+        "my": "လူမှုအဖွဲ့အစည်းနှင့် မျိုးဆက်များ"
+      },
+      "taskType": {
+        "en": "Opinion piece",
+        "my": "အမြင်သဘောထား ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Ikäihmisten yksinäisyys – kenen vastuulla on auttaa?",
+        "en": "Loneliness among older people – whose responsibility is it to help?",
+        "my": "သက်ကြီးရွယ်အိုများ၏ အထီးကျန်မှု – မည်သူ့တွင် ကူညီရန် တာဝန်ရှိသနည်း"
+      },
+      "source": "RealFinnish"
+    },
+    {
       "id": "yki-w-ylin-01",
       "level": "Ylin taso",
       "taskNumber": 1,
@@ -811,6 +1691,446 @@
         "fi": "Kriittinen medialukutaito koulutuksessa",
         "en": "Mandatory Civic and Media Literacy in Upper Secondary Schools",
         "my": "အထက်တန်းကျောင်းများတွင် မဖြစ်မနေ သင်ကြားရမည့် နိုင်ငံသားစွမ်းရည်နှင့် မီဒီယာသိနားလည်မှု"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-13",
+      "level": "Ylin taso",
+      "taskNumber": 13,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Energy Policy and Security",
+        "my": "စွမ်းအင်မူဝါဒနှင့် လုံခြုံရေး"
+      },
+      "taskType": {
+        "en": "Analytical Essay",
+        "my": "ခွဲခြမ်းစိတ်ဖြာ စာစီစာကုံး"
+      },
+      "title": {
+        "fi": "Energiantuotannon omavaraisuus ja vihreä siirtymä",
+        "en": "Energy Self-Sufficiency and the Green Transition",
+        "my": "စွမ်းအင်ဖူလုံမှုနှင့် စိမ်းလန်းသော အသွင်ကူးပြောင်းမှု"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-14",
+      "level": "Ylin taso",
+      "taskNumber": 14,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Public Health and Funding",
+        "my": "အများပြည်သူကျန်းမာရေးနှင့် ဘဏ္ဍာငွေခွဲဝေမှု"
+      },
+      "taskType": {
+        "en": "Formal Policy Proposal",
+        "my": "တရားဝင် မူဝါဒဆိုင်ရာ အဆိုပြုလွှာ"
+      },
+      "title": {
+        "fi": "Ennaltaehkäisevä terveydenhuolto hyvinvointialueilla",
+        "en": "Preventive Healthcare Under Regional Budget Constraints",
+        "my": "ဒေသန္တရဘတ်ဂျက် ကန့်သတ်ချက်များအောက်မှ ကြိုတင်ကာကွယ်ရေး ကျန်းမာရေးစောင့်ရှောက်မှု"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-15",
+      "level": "Ylin taso",
+      "taskNumber": 15,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Immigration and Labour Market",
+        "my": "ရွှေ့ပြောင်းနေထိုင်မှုနှင့် အလုပ်သမားဈေးကွက်"
+      },
+      "taskType": {
+        "en": "Opinion Column",
+        "my": "အမြင်ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Kansainvälisen työvoiman houkuttelu ja kotoutuminen",
+        "en": "Attracting International Talent and Integration Bottlenecks",
+        "my": "နိုင်ငံတကာ ကျွမ်းကျင်လုပ်သားများ ဆွဲဆောင်ခြင်းနှင့် ပေါင်းစည်းနေထိုင်မှု အတားအဆီးများ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-16",
+      "level": "Ylin taso",
+      "taskNumber": 16,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Housing Policy and Urban Equality",
+        "my": "အိမ်ရာမူဝါဒနှင့် မြို့ပြတန်းတူညီမျှမှု"
+      },
+      "taskType": {
+        "en": "Critical Commentary",
+        "my": "ဝေဖန်သုံးသပ်ချက် ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Asuinalueiden eriytyminen kasvavissa kaupungeissa",
+        "en": "Residential Segregation in Growing Cities",
+        "my": "တိုးတက်လာသော မြို့ကြီးများတွင် လူနေရပ်ကွက်များ ကွဲပြားခြားနားလာမှု"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-17",
+      "level": "Ylin taso",
+      "taskNumber": 17,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Data Privacy and Digital Governance",
+        "my": "ဒေတာကိုယ်ရေးလုံခြုံမှုနှင့် ဒစ်ဂျစ်တယ်အုပ်ချုပ်ရေး"
+      },
+      "taskType": {
+        "en": "Formal Response Statement",
+        "my": "တရားဝင် သဘောထားတုံ့ပြန်ချက် စာတမ်း"
+      },
+      "title": {
+        "fi": "Lausunto julkisen datan hyödyntämisestä tekoälypalveluissa",
+        "en": "Statement on Using Public-Sector Data for AI Services",
+        "my": "အများပြည်သူဆိုင်ရာ ဒေတာများကို ဉာဏ်ရည်တုဝန်ဆောင်မှုများတွင် အသုံးပြုခြင်းဆိုင်ရာ သဘောထားထုတ်ပြန်ချက်"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-18",
+      "level": "Ylin taso",
+      "taskNumber": 18,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Tourism and Nature Conservation",
+        "my": "ခရီးသွားလုပ်ငန်းနှင့် သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေး"
+      },
+      "taskType": {
+        "en": "Argumentative Essay",
+        "my": "ကျိုးကြောင်းပြ စာစီစာကုံး"
+      },
+      "title": {
+        "fi": "Luontomatkailun kasvu ja kansallispuistojen kantokyky",
+        "en": "Nature Tourism Growth vs National Park Carrying Capacity",
+        "my": "သဘာဝအခြေခံခရီးသွားလုပ်ငန်း တိုးတက်မှုနှင့် အမျိုးသားဥယျာဉ်များ၏ ခံနိုင်ရည်စွမ်းအား"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-19",
+      "level": "Ylin taso",
+      "taskNumber": 19,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Culture and Public Finance",
+        "my": "ယဉ်ကျေးမှုနှင့် အများပြည်သူဘဏ္ဍာရေး"
+      },
+      "taskType": {
+        "en": "Debate Essay",
+        "my": "အခြေအတင် ဆွေးနွေးသည့် စာစီစာကုံး"
+      },
+      "title": {
+        "fi": "Kulttuurirahoituksen merkitys taloudellisesti tiukkoina aikoina",
+        "en": "Public Funding for Arts and Culture During Fiscal Austerity",
+        "my": "ဘဏ္ဍာရေးကျပ်တည်းချိန်တွင် အနုပညာနှင့် ယဉ်ကျေးမှုအတွက် ပြည်သူ့ဘဏ္ဍာထောက်ပံ့မှု"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-20",
+      "level": "Ylin taso",
+      "taskNumber": 20,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Youth Well-being and Society",
+        "my": "လူငယ်များ၏ ကျန်းမာပျော်ရွှင်မှုနှင့် လူမှုအဖွဲ့အစည်း"
+      },
+      "taskType": {
+        "en": "Reflective Argumentative Essay",
+        "my": "နက်ရှိုင်းစွာ သုံးသပ်တင်ပြသည့် စာစီစာကုံး"
+      },
+      "title": {
+        "fi": "Suorituskeskeisyys ja nuorten hyvinvointi",
+        "en": "Achievement Culture and Youth Well-Being",
+        "my": "အောင်မြင်မှုကိုသာ ဦးစားပေးသော ယဉ်ကျေးမှုနှင့် လူငယ်များ၏ စိတ်ကျန်းမာရေး"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-21",
+      "level": "Ylin taso",
+      "taskNumber": 21,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Transport and Regional Equity",
+        "my": "သယ်ယူပို့ဆောင်ရေးနှင့် ဒေသတွင်းတန်းတူညီမျှမှု"
+      },
+      "taskType": {
+        "en": "Strategic Recommendation Memo",
+        "my": "မဟာဗျူဟာမြောက် အကြံပြုချက် မှတ်တမ်း"
+      },
+      "title": {
+        "fi": "Muistio raideliikenneinvestoinneista ja alueellisesta saavutettavuudesta",
+        "en": "Strategic Memo on Rail Investments and Regional Accessibility",
+        "my": "ရထားလမ်းရင်းနှီးမြှုပ်နှံမှုနှင့် ဒေသတွင်း လမ်းပန်းဆက်သွယ်ရေး လက်လှမ်းမီမှုဆိုင်ရာ မဟာဗျူဟာမှတ်တမ်း"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-22",
+      "level": "Ylin taso",
+      "taskNumber": 22,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Science and Democracy",
+        "my": "သိပ္ပံပညာနှင့် ဒီမိုကရေစီ"
+      },
+      "taskType": {
+        "en": "Public Commentary",
+        "my": "အများပြည်သူဆိုင်ရာ သုံးသပ်ချက် ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Tutkimustiedon asema poliittisessa päätöksenteossa",
+        "en": "The Role of Scientific Evidence in Political Decision-Making",
+        "my": "နိုင်ငံရေးဆုံးဖြတ်ချက်များချမှတ်ရာတွင် သုတေသနအထောက်အထားများ၏ အခန်းကဏ္ဍ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-23",
+      "level": "Ylin taso",
+      "taskNumber": 23,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Education and Equal Opportunity",
+        "my": "ပညာရေးနှင့် တန်းတူအခွင့်အရေး"
+      },
+      "taskType": {
+        "en": "Argumentative Essay",
+        "my": "ကျိုးကြောင်းပြ စာစီစာကုံး"
+      },
+      "title": {
+        "fi": "Korkeakoulujen todistusvalinta ja koulutuksellinen tasa-arvo",
+        "en": "Certificate-Based University Admissions and Educational Equity",
+        "my": "အထက်တန်းအောင်လက်မှတ်အမှတ်ဖြင့် တက္ကသိုလ်ဝင်ခွင့်ရွေးချယ်မှုနှင့် ပညာရေးတန်းတူညီမျှမှု"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-24",
+      "level": "Ylin taso",
+      "taskNumber": 24,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Forestry and Biodiversity",
+        "my": "သစ်တောလုပ်ငန်းနှင့် ဇီဝမျိုးစုံမျိုးကွဲများ"
+      },
+      "taskType": {
+        "en": "Critical Commentary",
+        "my": "ဝေဖန်သုံးသပ်ချက် ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Metsätalous, hiilinielut ja luonnon monimuotoisuus",
+        "en": "Forestry, Carbon Sinks, and Biodiversity",
+        "my": "သစ်တောလုပ်ငန်း၊ ကာဗွန်စုပ်ယူမှုနှင့် ဇီဝမျိုးစုံမျိုးကွဲ ထိန်းသိမ်းရေး"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-25",
+      "level": "Ylin taso",
+      "taskNumber": 25,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Media and Public Broadcasting",
+        "my": "မီဒီယာနှင့် အများပြည်သူဆိုင်ရာ အသံလွှင့်လုပ်ငန်း"
+      },
+      "taskType": {
+        "en": "Debate Essay",
+        "my": "အခြေအတင် ဆွေးနွေးသည့် စာစီစာကုံး"
+      },
+      "title": {
+        "fi": "Julkisen palvelun median rooli pirstaloituneessa mediakentässä",
+        "en": "The Role of Public Broadcasting in a Fragmented Media Landscape",
+        "my": "ကွဲပြားနေသော မီဒီယာလောကတွင် အများပြည်သူဝန်ဆောင်မှု မီဒီယာ၏ အခန်းကဏ္ဍ"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-26",
+      "level": "Ylin taso",
+      "taskNumber": 26,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Social Security and Labour Market",
+        "my": "လူမှုဖူလုံရေးနှင့် အလုပ်သမားဈေးကွက်"
+      },
+      "taskType": {
+        "en": "Analytical Essay",
+        "my": "ခွဲခြမ်းစိတ်ဖြာ စာစီစာကုံး"
+      },
+      "title": {
+        "fi": "Perustulo ja sosiaaliturvan uudistaminen muuttuvassa työelämässä",
+        "en": "Basic Income and Welfare Reform in a Changing Labour Market",
+        "my": "ပြောင်းလဲနေသော အလုပ်သမားဈေးကွက်တွင် အခြေခံဝင်ငွေနှင့် လူမှုဖူလုံရေး ပြုပြင်ပြောင်းလဲမှု"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-27",
+      "level": "Ylin taso",
+      "taskNumber": 27,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Food Systems and Agriculture",
+        "my": "စားနပ်ရိက္ခာစနစ်နှင့် စိုက်ပျိုးရေး"
+      },
+      "taskType": {
+        "en": "Formal Policy Proposal",
+        "my": "တရားဝင် မူဝါဒဆိုင်ရာ အဆိုပြုလွှာ"
+      },
+      "title": {
+        "fi": "Kotimaisen ruoantuotannon huoltovarmuus ja kestävyysmurros",
+        "en": "Food Security and Sustainability in Domestic Agriculture",
+        "my": "ပြည်တွင်းစိုက်ပျိုးရေးတွင် စားနပ်ရိက္ခာဖူလုံမှုနှင့် ရေရှည်တည်တံ့သော အသွင်ကူးပြောင်းမှု"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-28",
+      "level": "Ylin taso",
+      "taskNumber": 28,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Digital Rights and Regulation",
+        "my": "ဒစ်ဂျစ်တယ်အခွင့်အရေးနှင့် စည်းမျဉ်းဥပဒေ"
+      },
+      "taskType": {
+        "en": "Public Commentary",
+        "my": "အများပြည်သူဆိုင်ရာ သုံးသပ်ချက် ဆောင်းပါး"
+      },
+      "title": {
+        "fi": "Teknologiajättien valta ja eurooppalainen sääntely",
+        "en": "Big Tech Platform Power and European Regulation",
+        "my": "နည်းပညာကုမ္ပဏီကြီးများ၏ ဩဇာအာဏာနှင့် ဥရောပစည်းမျဉ်းထိန်းကျောင်းမှု"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-29",
+      "level": "Ylin taso",
+      "taskNumber": 29,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Urban Mobility and Pricing",
+        "my": "မြို့ပြသွားလာရေးနှင့် ဈေးနှုန်းမူဝါဒ"
+      },
+      "taskType": {
+        "en": "Formal Response Statement",
+        "my": "တရားဝင် သဘောထားတုံ့ပြန်ချက် စာတမ်း"
+      },
+      "title": {
+        "fi": "Lausunto ruuhkamaksujen käyttöönotosta pääkaupunkiseudulla",
+        "en": "Statement on Introducing Congestion Charges in the Capital Region",
+        "my": "မြို့တော်ဒေသတွင် ယာဉ်ကြောပိတ်ဆို့မှု အခကြေးငွေစနစ် ကျင့်သုံးခြင်းဆိုင်ရာ သဘောထားထုတ်ပြန်ချက်"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-30",
+      "level": "Ylin taso",
+      "taskNumber": 30,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Justice and Youth Prevention",
+        "my": "တရားမျှတမှုနှင့် လူငယ်ပြစ်မှုကာကွယ်ရေး"
+      },
+      "taskType": {
+        "en": "Analytical Essay",
+        "my": "ခွဲခြမ်းစိတ်ဖြာ စာစီစာကုံး"
+      },
+      "title": {
+        "fi": "Rangaistusten koventaminen vai ennaltaehkäisy nuorisorikollisuuden torjunnassa",
+        "en": "Harsher Penalties vs Early Prevention in Addressing Youth Crime",
+        "my": "လူငယ်ရာဇဝတ်မှု တိုက်ဖျက်ရာတွင် ပြစ်ဒဏ်တိုးမြှင့်ခြင်းနှင့် ကြိုတင်ကာကွယ်ခြင်း"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-31",
+      "level": "Ylin taso",
+      "taskNumber": 31,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Workplace Equality and Governance",
+        "my": "လုပ်ငန်းခွင်တန်းတူညီမျှမှုနှင့် အုပ်ချုပ်ရေး"
+      },
+      "taskType": {
+        "en": "Strategic Recommendation Memo",
+        "my": "မဟာဗျူဟာမြောက် အကြံပြုချက် မှတ်တမ်း"
+      },
+      "title": {
+        "fi": "Muistio palkka-avoimuuden toteuttamisesta asiantuntijaorganisaatiossa",
+        "en": "Strategic Memo on Implementing Pay Transparency",
+        "my": "ပညာရှင်အဖွဲ့အစည်းများတွင် လစာပွင့်လင်းမြင်သာမှု အကောင်အထည်ဖော်ရေး မဟာဗျူဟာမှတ်တမ်း"
+      },
+      "source": "RealFinnish"
+    },
+    {
+      "id": "yki-w-ylin-32",
+      "level": "Ylin taso",
+      "taskNumber": 32,
+      "durationMinutes": 20,
+      "minWords": 160,
+      "maxWords": 250,
+      "topic": {
+        "en": "Architecture and Cultural Heritage",
+        "my": "ဗိသုကာပညာနှင့် ယဉ်ကျေးမှုအမွေအနှစ်"
+      },
+      "taskType": {
+        "en": "Cultural Essay",
+        "my": "ယဉ်ကျေးမှုဆိုင်ရာ စာစီစာကုံး"
+      },
+      "title": {
+        "fi": "Rakennusperinnön suojelu ja modernin kaupungin tarpeet",
+        "en": "Preserving Architectural Heritage in Modernizing Cities",
+        "my": "ခေတ်မီတိုးတက်လာသော မြို့ပြများတွင် ဗိသုကာအမွေအနှစ် ထိန်းသိမ်းစောင့်ရှောက်ရေး"
       },
       "source": "RealFinnish"
     }

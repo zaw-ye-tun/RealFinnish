@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-15",
+  "level": "Perustaso",
+  "taskNumber": 15,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Family & Childcare",
+    "my": "မိသားစုနှင့် ကလေးစောင့်ရှောက်မှု"
+  },
+  "taskType": {
+    "en": "Note to Daycare",
+    "my": "မူကြိုကျောင်းသို့ အကြောင်းကြားစာ"
+  },
+  "title": {
+    "fi": "Viesti päiväkotiin lapsen poissaolosta",
+    "en": "Message to Daycare About a Child's Absence",
+    "my": "ကလေးကျောင်းပျက်မည့်အကြောင်း မူကြိုကျောင်းသို့ အသိပေးစာ"
+  },
+  "promptFi": "Perheenne lähtee pienelle matkalle, joten lapsesi on pois päiväkodista kaksi päivää. Kirjoita lyhyt viesti päiväkodin henkilökunnalle ja ilmoita poissaolosta.",
+  "bulletsFi": [
+    "Kerro lapsesi nimi ja ryhmä",
+    "Ilmoita, minä päivinä hän on pois päiväkodista ja miksi",
+    "Kerro, milloin lapsi palaa takaisin päiväkotiin",
+    "Lähetä lopuksi ystävälliset terveiset"
+  ],
+  "rubricFocus": [
+    "Polite, clear notice appropriate for daycare staff",
+    "Gives child's name, exact absence dates, brief reason, and return date",
+    "Accurate basic time expressions and polite closing"
+  ],
+  "source": "RealFinnish"
+}

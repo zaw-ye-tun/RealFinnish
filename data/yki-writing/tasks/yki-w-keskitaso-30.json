@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-30",
+  "level": "Keskitaso",
+  "taskNumber": 30,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Public services & libraries",
+    "my": "အများပြည်သူဝန်ဆောင်မှုနှင့် စာကြည့်တိုက်များ"
+  },
+  "taskType": {
+    "en": "Formal feedback email",
+    "my": "တရားဝင် အကြံပြုတုံ့ပြန်စာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Palaute kirjastolle opiskelutiloista ja aukioloajoista",
+    "en": "Feedback to a library on study spaces and opening hours",
+    "my": "စာလေ့လာခန်းများနှင့် ဖွင့်ချိန်များအတွက် စာကြည့်တိုက်သို့ အကြံပြုစာ"
+  },
+  "promptFi": "Käytät lähikirjastoa säännöllisesti opiskeluun ja etätyöhön. Pidät kirjaston henkilökunnasta ja aineistosta, mutta hiljaisia työskentelypaikkoja on usein liian vähän, ja toivoisit iltoihin pidempiä aukioloaikoja. Kirjoita rakentava palauteviesti kirjastolle.",
+  "bulletsFi": [
+    "Aloita kertomalla, mitä arvostat nykyisessä kirjastossa.",
+    "Kuvaile konkreettisesti tila- ja aukioloaikaongelmia, joita olet kohdannut.",
+    "Ehdota 1–2 toteuttamiskelpoista ratkaisua (esimerkiksi varattavat työpisteet tai omatoimikirjasto).",
+    "Kiitä lopuksi ja toivota hyvää jatkoa palvelun kehittämiseen."
+  ],
+  "rubricFocus": [
+    "Appreciative yet clear formal feedback tone",
+    "Balances positive recognition with concrete space and scheduling issues",
+    "Proposes realistic solutions suited to public library operations"
+  ],
+  "source": "RealFinnish"
+}

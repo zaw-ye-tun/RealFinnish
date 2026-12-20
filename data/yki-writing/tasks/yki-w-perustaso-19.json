@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-19",
+  "level": "Perustaso",
+  "taskNumber": 19,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Shopping & Services",
+    "my": "ဈေးဝယ်ခြင်းနှင့် ဝန်ဆောင်မှုများ"
+  },
+  "taskType": {
+    "en": "Simple Complaint",
+    "my": "ရိုးရှင်းသော တိုင်ကြားစာ"
+  },
+  "title": {
+    "fi": "Viesti kahvilaan väärästä tilauksesta",
+    "en": "Message to a Café About a Wrong Takeaway Order",
+    "my": "မှာယူထားသည်နှင့် လွဲမှားနေသော အစားအသောက်အတွက် ကော်ဖီဆိုင်သို့ စာ"
+  },
+  "promptFi": "Ostit tänään kahvilasta mukaan lounasta ja leivonnaisia. Kotona huomasit, että pussissa oli väärä tuote. Kirjoita lyhyt ja kohtelias viesti kahvilaan.",
+  "bulletsFi": [
+    "Kerro, milloin kävit kahvilassa ja mitä tilasit",
+    "Selitä, mitä sait pussiin sen sijaan",
+    "Kysy, mitä asialle voi tehdä",
+    "Anna yhteystietosi vastausta varten"
+  ],
+  "rubricFocus": [
+    "Polite, calm complaint tone addressed to café staff",
+    "Clearly contrasts what was ordered with what was received",
+    "Simple past-tense narration and a polite request for a solution"
+  ],
+  "source": "RealFinnish"
+}

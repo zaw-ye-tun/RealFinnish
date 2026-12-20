@@ -6,6 +6,7 @@
       name: 'Perustaso',
       slug: 'perustaso',
       tag: 'YKI 1–2 · CEFR A1–A2',
+      durationMinutes: 5,
       summary: 'Basic everyday Finnish — notices, ads, and short messages.',
       guideTitle: 'Perustaso · YKI 1–2 · CEFR A1–A2',
       guideBody: 'Basic level for everyday survival and routine situations — short ads, signs, schedules, and simple messages. Roughly comparable to IELTS 2.5–3.5 (below standard IELTS entry bands, which begin around B1).'
@@ -14,6 +15,7 @@
       name: 'Keskitaso',
       slug: 'keskitaso',
       tag: 'YKI 3–4 · CEFR B1–B2',
+      durationMinutes: 8,
       summary: 'Independent Finnish for daily life, work, and citizenship (YKI 3).',
       guideTitle: 'Keskitaso · YKI 3–4 · CEFR B1–B2',
       guideBody: 'Intermediate level for independent reading at work, study, and in daily life — news, instructions, and opinion texts. YKI 3 (CEFR B1) is the standard language level required for Finnish citizenship. Roughly comparable to IELTS 4.0–5.0 for YKI 3 (B1) and IELTS 5.5–6.5 for YKI 4 (B2).'
@@ -22,6 +24,7 @@
       name: 'Ylin taso',
       slug: 'ylin-taso',
       tag: 'YKI 5–6 · CEFR C1–C2',
+      durationMinutes: 10,
       summary: 'Advanced, nuanced texts, articles, and abstract viewpoints.',
       guideTitle: 'Ylin taso · YKI 5–6 · CEFR C1–C2',
       guideBody: 'Advanced level for fluent, nuanced understanding — demanding articles, essays, implicit meaning, and abstract arguments. Roughly comparable to IELTS 7.0–8.0 for YKI 5 (C1) and IELTS 8.5–9.0 for YKI 6 (C2).'
@@ -156,7 +159,9 @@
       bindCopy(tile.querySelector('.tile-tag'), () => copy(info.tag));
       bindCopy(tile.querySelector('strong'), () => copy(info.name));
       bindCopy(tile.querySelector('.yki-level-summary'), () => copy(info.summary));
-      bindCopy(tile.querySelector('.yki-level-count'), () => typeof count === 'number' ? copy('{count} passages', { count: number(count) }) : '');
+      bindCopy(tile.querySelector('.yki-level-count'), () => typeof count === 'number'
+        ? copy('{count} passages · {minutes} min', { count: number(count), minutes: number(info.durationMinutes) })
+        : '');
       tile.onclick = () => realFinnishNavigation.go('/yki/reading/' + info.slug);
       grid.append(tile);
 
@@ -186,7 +191,11 @@
       launch.type = 'button'; launch.className = 'passage-button';
       launch.dataset.passageId = passage.id;
       launch.innerHTML = `<span class="passage-details"><strong lang="fi">${esc(passage.title)}</strong><span class="yki-task-meta"></span><span class="yki-task-status"></span></span>`;
-      bindCopy(launch.querySelector('.yki-task-meta'), () => copy('{level} · {count} questions', {level: copy(passage.level), count: number(passage.questionCount ?? passage.questions?.length ?? 0)}));
+      bindCopy(launch.querySelector('.yki-task-meta'), () => copy('{level} · {count} questions · {minutes} min', {
+        level: copy(passage.level),
+        count: number(passage.questionCount ?? passage.questions?.length ?? 0),
+        minutes: number(info.durationMinutes)
+      }));
       bindCopy(launch.querySelector('.yki-task-status'), () => copy(saved?.submitted ? 'Completed · Review answers' : saved ? 'Continue practice' : 'Start reading'));
       launch.onclick = () => realFinnishNavigation.go(realFinnishNavigation.ykiPath(passage));
       row.append(launch); screen.querySelector('#ykiTasks').append(row);
@@ -204,10 +213,27 @@
       <button class="primary-button" type="submit" id="ykiSubmit"></button></form>`);
     const form = screen.querySelector('#ykiQuestions');
     const results = [...screen.querySelectorAll('.yki-result')];
+    const limitMinutes = levelByName[active.level]?.durationMinutes || 5;
+    const limitMs = limitMinutes * 60_000;
+    const fmtClock = (ms) => {
+      const totalSec = Math.max(0, Math.round(ms / 1000));
+      return `${String(Math.floor(totalSec / 60)).padStart(2, '0')}:${String(totalSec % 60).padStart(2, '0')}`;
+    };
     function collect(submitted) {
       const data = new FormData(form);
       const answers = Object.fromEntries(active.questions.map((q,i) => [i, data.get('q'+i) ?? '']));
-      practiceStore.save(key(), { answers, submitted, updatedAt: new Date().toISOString() });
+      const prev = attempt();
+      let timing = {};
+      if (submitted) {
+        const stopped = window.realFinnishPractice.stopReaderTimer?.();
+        const elapsedMs = stopped && stopped.elapsedMs > 0
+          ? Math.round(stopped.elapsedMs)
+          : (typeof prev.elapsedMs === 'number' ? prev.elapsedMs : 0);
+        timing = { elapsedMs, limitMs };
+      } else if (typeof prev.elapsedMs === 'number') {
+        timing = { elapsedMs: prev.elapsedMs, limitMs: prev.limitMs || limitMs };
+      }
+      practiceStore.save(key(), { answers, submitted, ...timing, updatedAt: new Date().toISOString() });
       refreshFeedback();
     }
     function refreshFeedback() {
@@ -244,7 +270,16 @@
         const summaryKey = correct < active.questions.length
           ? '{correct} / {total} correct · {percent}%. Try the incorrect questions again.'
           : '{correct} / {total} correct · {percent}%. Review the explanations below.';
-        return copy(summaryKey, {correct: number(correct), total: number(active.questions.length), percent: number(Math.round(correct / active.questions.length * 100))});
+        const scoreLine = copy(summaryKey, {correct: number(correct), total: number(active.questions.length), percent: number(Math.round(correct / active.questions.length * 100))});
+        if (typeof value.elapsedMs === 'number' && value.limitMs > 0) {
+          const used = fmtClock(value.elapsedMs);
+          const limitStr = fmtClock(value.limitMs);
+          const paceLine = value.elapsedMs <= value.limitMs
+            ? copy('Time: {used} / {limit} · Within YKI limit', { used, limit: limitStr })
+            : copy('Time: {used} / {limit} · +{over} over YKI limit', { used, limit: limitStr, over: fmtClock(value.elapsedMs - value.limitMs) });
+          return `${scoreLine} ${paceLine}`;
+        }
+        return scoreLine;
       });
     }
     form.onchange = () => collect(false);
@@ -252,7 +287,13 @@
     form.onsubmit = e => { e.preventDefault(); collect(true); screen.querySelector('#ykiSummary').focus(); };
     refreshFeedback();
     openReader({...active, text: active.text.replace(/\n/g, ' '), topic: 'YKI Training'}, {
-      host: screen.querySelector('#ykiReaderHost'), mode: 'yki', backLabel: 'Tasks', onBack: () => realFinnishNavigation.go('/yki/' + levelSlug(active.level)),
+      host: screen.querySelector('#ykiReaderHost'),
+      mode: 'yki',
+      backLabel: 'Tasks',
+      limitMinutes,
+      autoStart: !saved.submitted,
+      initialElapsed: saved.elapsedMs || 0,
+      onBack: () => realFinnishNavigation.go('/yki/reading/' + levelSlug(active.level)),
       hideFinish: true
     });
     const source = document.createElement('p'); source.className = 'muted yki-source';

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-27",
+  "level": "Perustaso",
+  "taskNumber": 27,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Work & Vacation",
+    "my": "အလုပ်နှင့် အားလပ်ရက်ခွင့်"
+  },
+  "taskType": {
+    "en": "Short Work Email",
+    "my": "လုပ်ငန်းခွင် အီးမေးလ်တို"
+  },
+  "title": {
+    "fi": "Lomatoive esihenkilölle",
+    "en": "Vacation Request to a Manager",
+    "my": "မန်နေဂျာထံ အားလပ်ရက်ခွင့် တောင်းခံစာ"
+  },
+  "promptFi": "Haluat pitää yhden viikon loman ensi kuussa perhesyiden vuoksi. Kirjoita lyhyt ja kohtelias sähköposti esihenkilöllesi ja pyydä lomaa.",
+  "bulletsFi": [
+    "Kerro, minä päivinä haluat olla lomalla",
+    "Mainitse lyhyesti, miksi pyydät lomaa juuri silloin",
+    "Kerro, että hoidat tärkeät työsi ennen lomaa tai kuka voi auttaa",
+    "Pyydä esihenkilöä vastaamaan, sopiiko loma"
+  ],
+  "rubricFocus": [
+    "Polite, clear workplace email addressed to a manager",
+    "States exact requested dates, brief reason, and handover note",
+    "Simple, accurate future/request structures"
+  ],
+  "source": "RealFinnish"
+}

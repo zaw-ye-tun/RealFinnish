@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-21",
+  "level": "Perustaso",
+  "taskNumber": 21,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Food & Daily Life",
+    "my": "အစားအစာနှင့် နေ့စဉ်ဘဝ"
+  },
+  "taskType": {
+    "en": "Personal Message",
+    "my": "ကိုယ်ရေးကိုယ်တာ စာ"
+  },
+  "title": {
+    "fi": "Viesti lempiruoasta ystävälle",
+    "en": "Telling a Friend About Your Favourite Meal",
+    "my": "မိမိအကြိုက်ဆုံး အစားအစာအကြောင်း သူငယ်ချင်းထံ ပြောပြစာ"
+  },
+  "promptFi": "Ystäväsi kysyi sinulta helppoa illallisideaa viikonlopuksi. Kirjoita hänelle lyhyt viesti lempiruoastasi ja kerro, miten teet sen.",
+  "bulletsFi": [
+    "Kerro, mikä sinun lempiruokasi on",
+    "Mainitse tärkeimmät raaka-aineet ja lyhyesti valmistustapa",
+    "Selitä, miksi pidät tästä ruoasta",
+    "Kysy, mitä ystäväsi tykkää itse laittaa ruoaksi"
+  ],
+  "rubricFocus": [
+    "Friendly, engaging personal message tone",
+    "Names the dish, key ingredients/steps, and reason for liking it",
+    "Uses simple food vocabulary and closes with a reciprocal question"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-25",
+  "level": "Perustaso",
+  "taskNumber": 25,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Home & Housing",
+    "my": "အိမ်နှင့် နေထိုင်မှု"
+  },
+  "taskType": {
+    "en": "Notice to Neighbours",
+    "my": "အိမ်နီးချင်းများထံ အသိပေးစာ"
+  },
+  "title": {
+    "fi": "Ilmoitus naapureille remontista",
+    "en": "Notice to Neighbours About Home Renovation",
+    "my": "အိမ်ပြုပြင်မှုအကြောင်း အိမ်နီးချင်းများထံ အသိပေးစာ"
+  },
+  "promptFi": "Asunnossasi tehdään pieni remontti ensi viikolla, ja siitä voi tulla jonkin verran ääntä. Kirjoita lyhyt ilmoitus rappukäytävään naapureillesi.",
+  "bulletsFi": [
+    "Kerro, missä asunnossa remontti tehdään",
+    "Ilmoita, minä päivinä ja mihin aikaan työtä tehdään",
+    "Pahoittele etukäteen mahdollista melua",
+    "Anna nimesi ja puhelinnumerosi, jos naapureilla on kysyttävää"
+  ],
+  "rubricFocus": [
+    "Considerate, clear notice suitable for an apartment building hallway",
+    "Gives apartment info, renovation days/hours, apology, and contact details",
+    "Accurate basic time expressions and polite tone"
+  ],
+  "source": "RealFinnish"
+}

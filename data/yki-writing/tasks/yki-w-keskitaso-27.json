@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-27",
+  "level": "Keskitaso",
+  "taskNumber": 27,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Education & technology",
+    "my": "ပညာရေးနှင့် နည်းပညာ"
+  },
+  "taskType": {
+    "en": "Opinion piece",
+    "my": "အမြင်သဘောထား ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Puhelimien käyttö kouluissa – pitäisikö ne kieltää kokonaan?",
+    "en": "Mobile phones in schools – should they be banned completely?",
+    "my": "ကျောင်းများတွင် ဖုန်းအသုံးပြုခြင်း – လုံးဝပိတ်ပင်သင့်သလား"
+  },
+  "promptFi": "Suomessa keskustellaan vilkkaasti siitä, pitäisikö oppilaiden puhelimet kieltää kouluissa sekä oppitunneilla että välitunneilla. Kannattajien mielestä kielto parantaisi keskittymistä ja vähentäisi kiusaamista, mutta vastustajat pitävät puhelinta tärkeänä turvallisuuden ja digitaidoissa oppimisen kannalta. Kirjoita mielipidekirjoitus paikallislehteen.",
+  "bulletsFi": [
+    "Esitä keskeisiä etuja, joita puhelimien rajoittamisesta tai kieltämisestä voisi olla.",
+    "Pohdi vastanäkökulmaa: missä tilanteissa puhelin voi olla hyödyllinen koulupäivän aikana?",
+    "Kerro oma kantasi ja ehdota toimivaa sääntöä kouluille."
+  ],
+  "rubricFocus": [
+    "Well-structured B1–B2 opinion piece addressing both sides of the debate",
+    "Clearly weighs focus and well-being against safety and digital literacy",
+    "Concludes with a practical, justified school policy recommendation"
+  ],
+  "source": "RealFinnish"
+}

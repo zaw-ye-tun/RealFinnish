@@ -235,7 +235,7 @@
     const grid = screen.querySelector("#ykiWriteLevels");
     const guide = screen.querySelector("#ykiWriteLevelGuide");
     for (const info of levelInfo) {
-      const count = levelCounts[info.name]?.count ?? 12;
+      const count = levelCounts[info.name]?.count ?? 32;
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "mode-tile yki-level-tile";

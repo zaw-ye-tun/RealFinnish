@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-19",
+  "level": "Ylin taso",
+  "taskNumber": 19,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Culture and Public Finance",
+    "my": "ယဉ်ကျေးမှုနှင့် အများပြည်သူဘဏ္ဍာရေး"
+  },
+  "taskType": {
+    "en": "Debate Essay",
+    "my": "အခြေအတင် ဆွေးနွေးသည့် စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Kulttuurirahoituksen merkitys taloudellisesti tiukkoina aikoina",
+    "en": "Public Funding for Arts and Culture During Fiscal Austerity",
+    "my": "ဘဏ္ဍာရေးကျပ်တည်းချိန်တွင် အနုပညာနှင့် ယဉ်ကျေးမှုအတွက် ပြည်သူ့ဘဏ္ဍာထောက်ပံ့မှု"
+  },
+  "promptFi": "Julkisen talouden sopeuttamistarpeet ovat johtaneet kiivaaseen väittelyyn siitä, tulisiko taiteen ja kulttuurin julkista rahoitusta karsia peruspalveluiden suojaamiseksi. Leikkausten puolustajat katsovat, että vaikeassa taloustilanteessa verovarat on suunnattava ensisijaisesti terveydenhuoltoon, koulutukseen ja turvallisuuteen, ja kulttuurin tulisi nojata enemmän markkinaehtoiseen rahoitukseen. Kulttuurikentän puolestapuhujat taas painottavat, että taide ja kulttuuri ovat sivistyksen, kansallisen identiteetin, hyvinvoinnin ja jopa vientitalouden välttämätön perusta. Laadi kulttuuripoliittinen väittelyessee, jossa arvioit molempia näkökulmia kriittisesti.",
+  "bulletsFi": [
+    "Esitä keskeiset argumentit sekä kulttuurirahoituksen leikkaamisen että sen säilyttämisen puolesta.",
+    "Arvioi kriittisesti väitettä, jonka mukaan kulttuurin arvo voidaan mitata pelkästään sen välittömällä taloudellisella tuotolla.",
+    "Muotoile perusteltu johtopäätös siitä, millainen rahoituspolitiikka olisi sekä taloudellisesti vastuullista että sivistyksellisesti kestävää."
+  ],
+  "rubricFocus": [
+    "Rigorous comparison of fiscal-austerity and civic-cultural value frameworks",
+    "Directly critiques purely market-driven valuation of arts and culture",
+    "Elevated, persuasive Finnish demonstrating stylistic range and lexical precision"
+  ],
+  "source": "RealFinnish"
+}

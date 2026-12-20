@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-26",
+  "level": "Perustaso",
+  "taskNumber": 26,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Free Time & Celebrations",
+    "my": "အားလပ်ချိန်နှင့် ပွဲလမ်းသဘင်များ"
+  },
+  "taskType": {
+    "en": "Informal Message",
+    "my": "သူငယ်ချင်းထံ ပေးစာတို"
+  },
+  "title": {
+    "fi": "Syntymäpäiväonnittelu ystävälle",
+    "en": "Birthday Greeting to a Friend",
+    "my": "သူငယ်ချင်းထံ မွေးနေ့ဆုတောင်းစာ"
+  },
+  "promptFi": "Hyvällä ystävälläsi on tänään syntymäpäivä, mutta et pääse tapaamaan häntä tänään. Kirjoita hänelle lämmin onnitteluviesti.",
+  "bulletsFi": [
+    "Onnittele ystävääsi syntymäpäivän johdosta",
+    "Toivota hänelle jotain hyvää uudelle vuodelle",
+    "Ehdota, että juhlistatte yhdessä myöhemmin esimerkiksi kahvilla tai lounaalla",
+    "Lähetä lopuksi lämpimät terveiset"
+  ],
+  "rubricFocus": [
+    "Warm, friendly congratulatory tone appropriate for a good friend",
+    "Includes birthday wish, good wishes, and suggestion to celebrate later",
+    "Natural everyday A1–A2 phrasing and warm sign-off"
+  ],
+  "source": "RealFinnish"
+}

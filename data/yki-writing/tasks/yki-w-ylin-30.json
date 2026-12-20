@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-30",
+  "level": "Ylin taso",
+  "taskNumber": 30,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Justice and Youth Prevention",
+    "my": "တရားမျှတမှုနှင့် လူငယ်ပြစ်မှုကာကွယ်ရေး"
+  },
+  "taskType": {
+    "en": "Analytical Essay",
+    "my": "ခွဲခြမ်းစိတ်ဖြာ စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Rangaistusten koventaminen vai ennaltaehkäisy nuorisorikollisuuden torjunnassa",
+    "en": "Harsher Penalties vs Early Prevention in Addressing Youth Crime",
+    "my": "လူငယ်ရာဇဝတ်မှု တိုက်ဖျက်ရာတွင် ပြစ်ဒဏ်တိုးမြှင့်ခြင်းနှင့် ကြိုတင်ကာကွယ်ခြင်း"
+  },
+  "promptFi": "Vakavan nuorisorikollisuuden herättämä huoli on lisännyt vaatimuksia rangaistusten koventamisesta ja rikosoikeudellisen vastuuikärajan tarkistamisesta. Kovemman linjan puolustajat painottavat yhteiskunnan turvallisuutta, uhrien oikeuksia ja selkeää pelotevaikutusta. Kriminologit ja sosiaalialan asiantuntijat kuitenkin muistuttavat, että varhainen puuttuminen, mielenterveyspalvelut ja perheiden tuki ehkäisevät rikoskierteen syntymistä tehokkaammin kuin vankeusrangaistukset. Laadi analyyttinen essee nuorisorikollisuuden torjunnan keinoista.",
+  "bulletsFi": [
+    "Vertaile rangaistuslähtöisen ja ennaltaehkäisevän lähestymistavan vaikuttavuutta lyhyellä ja pitkällä aikavälillä.",
+    "Arvioi kriittisesti molempien näkökulmien puutteita (esimerkiksi vakavien rikosten hallinta vs. syrjäytymisen syyt).",
+    "Muotoile perusteltu synteesi siitä, miten oikeusjärjestelmän ja hyvinvointipalveluiden tulisi toimia yhdessä."
+  ],
+  "rubricFocus": [
+    "Objective, evidence-aware analysis weighing deterrence against rehabilitation",
+    "Acknowledges strengths and limitations of both policy traditions",
+    "Cohesive, precise formal Finnish appropriate for C1–C2 legal-social essays"
+  ],
+  "source": "RealFinnish"
+}

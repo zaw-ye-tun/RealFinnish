@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-32",
+  "level": "Keskitaso",
+  "taskNumber": 32,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Society & generations",
+    "my": "လူမှုအဖွဲ့အစည်းနှင့် မျိုးဆက်များ"
+  },
+  "taskType": {
+    "en": "Opinion piece",
+    "my": "အမြင်သဘောထား ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Ikäihmisten yksinäisyys – kenen vastuulla on auttaa?",
+    "en": "Loneliness among older people – whose responsibility is it to help?",
+    "my": "သက်ကြီးရွယ်အိုများ၏ အထီးကျန်မှု – မည်သူ့တွင် ကူညီရန် တာဝန်ရှိသနည်း"
+  },
+  "promptFi": "Monet ikäihmiset Suomessa kokevat yksinäisyyttä erityisesti silloin, kun sukulaiset asuvat kaukana ja palvelut siirtyvät yhä enemmän verkkoon. Keskustelussa pohditaan, kuuluuko vastuu lähinnä perheelle, kunnalle vai vapaaehtoisille. Kirjoita mielipidekirjoitus aiheesta.",
+  "bulletsFi": [
+    "Kuvaile, mitkä syyt lisäävät ikäihmisten yksinäisyyttä nykypäivänä.",
+    "Pohdi perheen, julkisten palveluiden ja järjestöjen tai naapureiden roolia.",
+    "Esitä konkreettinen ehdotus siitä, miten tavalliset ihmiset voivat auttaa omassa arjessaan."
+  ],
+  "rubricFocus": [
+    "Empathetic, cohesive B1–B2 opinion writing on a civic topic",
+    "Examines multiple causes and distributes responsibility realistically",
+    "Concludes with grounded everyday actions anyone can take"
+  ],
+  "source": "RealFinnish"
+}

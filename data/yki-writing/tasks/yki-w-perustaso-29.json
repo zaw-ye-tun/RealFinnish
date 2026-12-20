@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-29",
+  "level": "Perustaso",
+  "taskNumber": 29,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Travel & Accommodation",
+    "my": "ခရီးသွားခြင်းနှင့် တည်းခိုနေထိုင်မှု"
+  },
+  "taskType": {
+    "en": "Short Email to Hotel",
+    "my": "ဟိုတယ်သို့ အီးမေးလ်တို"
+  },
+  "title": {
+    "fi": "Kysymys hotellille myöhäisestä saapumisesta",
+    "en": "Asking a Hotel About Late Check-In",
+    "my": "ညဉ့်နက်မှ ရောက်ရှိမည့်အကြောင်း ဟိုတယ်သို့ မေးမြန်းစာ"
+  },
+  "promptFi": "Olet varannut huoneen hotellista viikonlopuksi, mutta junasi saapuu vasta myöhään illalla. Kirjoita lyhyt viesti hotelliin ja varmista sisäänkirjautuminen.",
+  "bulletsFi": [
+    "Kerro nimesi ja minä päivänä tulet hotelliin",
+    "Ilmoita, mihin aikaan illalla arvioit saapuvasi",
+    "Kysy, onko vastaanotto auki silloin ja miten saat avaimen",
+    "Kiitä etukäteen vastauksesta"
+  ],
+  "rubricFocus": [
+    "Polite, concise email appropriate for hotel reception",
+    "Clearly states arrival date, estimated late time, and check-in question",
+    "Correct basic time expressions and polite closing"
+  ],
+  "source": "RealFinnish"
+}

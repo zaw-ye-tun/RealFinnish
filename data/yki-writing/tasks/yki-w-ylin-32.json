@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-32",
+  "level": "Ylin taso",
+  "taskNumber": 32,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Architecture and Cultural Heritage",
+    "my": "ဗိသုကာပညာနှင့် ယဉ်ကျေးမှုအမွေအနှစ်"
+  },
+  "taskType": {
+    "en": "Cultural Essay",
+    "my": "ယဉ်ကျေးမှုဆိုင်ရာ စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Rakennusperinnön suojelu ja modernin kaupungin tarpeet",
+    "en": "Preserving Architectural Heritage in Modernizing Cities",
+    "my": "ခေတ်မီတိုးတက်လာသော မြို့ပြများတွင် ဗိသုကာအမွေအနှစ် ထိန်းသိမ်းစောင့်ရှောက်ရေး"
+  },
+  "promptFi": "Monissa suomalaisissa kaupungeissa käydään tunnepitoista keskustelua vanhojen rakennusten purkamisesta ja korvaamisesta tehokkaammilla, energiapihimmillä uudisrakennuksilla. Suojelun puolustajat näkevät historialliset rakennukset osana kaupungin identiteettiä, kulttuurimuistoa ja myös kiertotaloutta. Kehittäjät taas painottavat asuntopulaa, korkeita korjauskustannuksia sekä modernien tilojen toiminnallisuutta. Kirjoita kulttuuriessee siitä, miten rakennusperintöä ja urbaania uusiutumista tulisi punnita päätöksenteossa.",
+  "bulletsFi": [
+    "Tarkastele rakennusperinnön kulttuurisia, ekologisia ja kaupunkikuvallisia arvoja suhteessa uudisrakentamisen hyötyihin.",
+    "Arvioi kriittisesti, milloin purkaminen voi olla perusteltua ja milloin suojelu tulisi asettaa etusijalle.",
+    "Esitä näkemyksesi siitä, miten käyttötarkoituksen muutokset tai korjausrakentaminen voisivat luoda siltaa vanhan ja uuden välille."
+  ],
+  "rubricFocus": [
+    "Thoughtful cultural essay blending heritage value with embodied-carbon and housing economics",
+    "Critically establishes criteria for preservation versus redevelopment",
+    "Rich, idiomatic C1–C2 prose demonstrating stylistic sophistication"
+  ],
+  "source": "RealFinnish"
+}

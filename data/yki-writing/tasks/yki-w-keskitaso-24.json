@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-24",
+  "level": "Keskitaso",
+  "taskNumber": 24,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Housing & recycling",
+    "my": "အိမ်ရာနှင့် အမှိုက်ခွဲခြားစွန့်ပစ်ခြင်း"
+  },
+  "taskType": {
+    "en": "Polite email to property manager",
+    "my": "အိမ်ရာမန်နေဂျာထံ ယဉ်ကျေးသော အီးမေးလ်"
+  },
+  "title": {
+    "fi": "Viesti isännöitsijälle jätteiden lajittelusta ja roskakatoksesta",
+    "en": "Email to property manager about recycling and the waste shed",
+    "my": "အမှိုက်ခွဲခြားစွန့်ပစ်မှုနှင့် အမှိုက်ရုံအကြောင်း အိမ်ရာမန်နေဂျာထံ စာ"
+  },
+  "promptFi": "Taloyhtiösi roskakatos on viime aikoina ollut usein liian täynnä, ja monet asukkaat lajittelevat muovin, pahvin ja biojätteen vääriin astioihin. Tilanne on epäsiisti ja houkuttelee kesällä lintuja ja tuholaisia. Kirjoita kohtelias ja rakentava viesti isännöitsijälle.",
+  "bulletsFi": [
+    "Kuvaile, millaisia ongelmia olet huomannut roskakatoksessa ja lajittelussa.",
+    "Selitä, miksi tilanne haittaa asukkaita ja taloyhtiön siisteyttä.",
+    "Ehdota ratkaisuja (esimerkiksi lisäastiat, selkeämmät kyltit tai tiedote asukkaille).",
+    "Pyydä tietoa siitä, miten asiaan aiotaan reagoida."
+  ],
+  "rubricFocus": [
+    "Constructive, polite formal tone appropriate for a housing property manager",
+    "Clearly describes overflowing bins, mis-sorting, and hygiene concerns",
+    "Offers practical improvements like clearer signage, pickup frequency, or resident notice"
+  ],
+  "source": "RealFinnish"
+}

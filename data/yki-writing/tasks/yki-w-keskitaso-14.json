@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-14",
+  "level": "Keskitaso",
+  "taskNumber": 14,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Consumer rights & moving",
+    "my": "စားသုံးသူအခွင့်အရေးနှင့် အိမ်ပြောင်းရွှေ့ခြင်း"
+  },
+  "taskType": {
+    "en": "Formal complaint email",
+    "my": "တရားဝင် တိုင်ကြားစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Reklamaatio myöhästyneestä muuttopalvelusta",
+    "en": "Complaint about a delayed moving service",
+    "my": "နောက်ကျခဲ့သော အိမ်ပြောင်းဝန်ဆောင်မှုအတွက် တိုင်ကြားစာ"
+  },
+  "promptFi": "Tilasit muuttoyrityksen auttamaan uuteen asuntoon muuttamisessa viime viikonloppuna. Muuttoauto saapui useita tunteja myöhässä, ja yksi huonekaluista naarmuuntui kuljetuksen aikana. Kirjoita selkeä ja kohtelias reklamaatio muuttoyritykselle.",
+  "bulletsFi": [
+    "Kerro muuton ajankohta sekä mitä ongelmia viivästymisestä ja kuljetuksesta aiheutui.",
+    "Kuvaile huonekaluun tullut vahinko ja mainitse, että sinulla on kuvia tai kuitti tallessa.",
+    "Esitä selkeä pyyntö hyvityksestä (esimerkiksi hinnan alennus tai korjauskulujen korvaaminen).",
+    "Pyydä yritystä vastaamaan määräajassa ja kertomaan, miten asia hoidetaan."
+  ],
+  "rubricFocus": [
+    "Firm yet polite formal complaint register suitable for a service provider",
+    "Clear account of delay, furniture damage, and available evidence",
+    "Specific compensation request with a clear follow-up timeline"
+  ],
+  "source": "RealFinnish"
+}

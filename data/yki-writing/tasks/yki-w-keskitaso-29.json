@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-29",
+  "level": "Keskitaso",
+  "taskNumber": 29,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Consumer services & telecom",
+    "my": "စားသုံးသူဝန်ဆောင်မှုနှင့် ဆက်သွယ်ရေး"
+  },
+  "taskType": {
+    "en": "Formal complaint email",
+    "my": "တရားဝင် တိုင်ကြားစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Reklamaatio huonosti toimivasta laajakaistayhteydestä",
+    "en": "Complaint about an unreliable home internet connection",
+    "my": "အင်တာနက်လိုင်း မကောင်းမွန်မှုအတွက် တိုင်ကြားစာ"
+  },
+  "promptFi": "Kotisi laajakaistayhteys on pätkinyt jo useiden viikkojen ajan ja nopeus on ollut selvästi hitaampi kuin sopimuksessa luvattiin. Teet osan työstäsi tai opinnoistasi kotona, joten ongelma haittaa arkeasi pahasti. Kirjoita selkeä reklamaatio operaattorin asiakaspalveluun.",
+  "bulletsFi": [
+    "Kerro, millainen liittymä sinulla on ja kuinka kauan yhteys on toiminut huonosti.",
+    "Kuvaile, mitä olet jo itse kokeillut ongelman korjaamiseksi ja miten tilanne haittaa arkeasi.",
+    "Pyydä teknistä selvitystä sekä hinnanalennusta toimimattomalta ajalta.",
+    "Ilmoita, että harkitset liittymän vaihtamista, jos ongelmaa ei ratkaista."
+  ],
+  "rubricFocus": [
+    "Firm, polite formal complaint style suitable for a telecom provider",
+    "Details outage duration, troubleshooting steps, and remote-work/study impact",
+    "Requests both technical resolution and fair billing adjustment"
+  ],
+  "source": "RealFinnish"
+}

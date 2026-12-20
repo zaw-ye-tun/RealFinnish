@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-23",
+  "level": "Keskitaso",
+  "taskNumber": 23,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Transport & consumer rights",
+    "my": "သယ်ယူပို့ဆောင်ရေးနှင့် စားသုံးသူအခွင့်အရေး"
+  },
+  "taskType": {
+    "en": "Formal complaint email",
+    "my": "တရားဝင် တိုင်ကြားစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Reklamaatio perutusta junavuorosta",
+    "en": "Complaint about a cancelled train service",
+    "my": "ဖျက်သိမ်းခံခဲ့ရသော ရထားခရီးစဉ်အတွက် တိုင်ကြားစာ"
+  },
+  "promptFi": "Olit ostanut junalipun tärkeää matkaa varten, mutta junavuoro peruttiin viime hetkellä eikä korvaavasta kuljetuksesta tiedotettu selkeästi. Jouduit ostamaan uuden lipun tai matkustamaan myöhemmin, mikä aiheutti lisäkustannuksia ja vaivaa. Kirjoita asiallinen reklamaatio junayhtiön asiakaspalveluun.",
+  "bulletsFi": [
+    "Kerro matkan päivämäärä, reitti ja mitä peruutustilanteessa tapahtui.",
+    "Kuvaile, miten huono tiedotus ja viivästys vaikuttivat matkaasi.",
+    "Esitä selkeä pyyntö lipun hinnan palautuksesta tai lisäkulujen korvaamisesta.",
+    "Tiedustele, millä aikataululla korvausasia käsitellään."
+  ],
+  "rubricFocus": [
+    "Polite, precise formal complaint register suitable for a transport company",
+    "Clear chronology of cancellation, poor communication, and extra expenses",
+    "Concrete refund or compensation request with clear follow-up inquiry"
+  ],
+  "source": "RealFinnish"
+}

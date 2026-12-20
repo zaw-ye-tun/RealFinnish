@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-20",
+  "level": "Perustaso",
+  "taskNumber": 20,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Home & Neighbours",
+    "my": "အိမ်နှင့် အိမ်နီးချင်းများ"
+  },
+  "taskType": {
+    "en": "Request to a Friend",
+    "my": "သူငယ်ချင်းထံ အကူအညီတောင်းစာ"
+  },
+  "title": {
+    "fi": "Pyyntö kukkien kastelusta matkan aikana",
+    "en": "Asking a Friend to Water Your Plants",
+    "my": "ခရီးသွားစဉ် ပန်းပင်များ ရေလောင်းပေးရန် သူငယ်ချင်းထံ အကူအညီတောင်းစာ"
+  },
+  "promptFi": "Lähdet viideksi päiväksi matkalle ja tarvitset apua kotona. Kirjoita ystävällesi viesti ja pyydä häntä kastelemaan kukkasi ja hakemaan postin.",
+  "bulletsFi": [
+    "Kerro, milloin olet matkalla ja palaat kotiin",
+    "Pyydä häntä kastelemaan kukat ja tarkistamaan postin",
+    "Selitä, mistä tai miten hän saa asunnon avaimen",
+    "Lupaile kiitokseksi esimerkiksi kahvit tai tuliaisen"
+  ],
+  "rubricFocus": [
+    "Warm, appreciative informal request tone",
+    "Clearly states trip dates, chores requested, and key handover",
+    "Simple future and request structures with clear everyday vocabulary"
+  ],
+  "source": "RealFinnish"
+}

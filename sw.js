@@ -1,4 +1,4 @@
-const CACHE_NAME = "realfinnish-v2-routes-23";
+const CACHE_NAME = "realfinnish-v2-routes-24";
 const APP_ASSETS = [
   "./",
   "./index.html",

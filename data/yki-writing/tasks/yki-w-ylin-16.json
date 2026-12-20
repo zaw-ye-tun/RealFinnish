@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-16",
+  "level": "Ylin taso",
+  "taskNumber": 16,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Housing Policy and Urban Equality",
+    "my": "အိမ်ရာမူဝါဒနှင့် မြို့ပြတန်းတူညီမျှမှု"
+  },
+  "taskType": {
+    "en": "Critical Commentary",
+    "my": "ဝေဖန်သုံးသပ်ချက် ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Asuinalueiden eriytyminen kasvavissa kaupungeissa",
+    "en": "Residential Segregation in Growing Cities",
+    "my": "တိုးတက်လာသော မြို့ကြီးများတွင် လူနေရပ်ကွက်များ ကွဲပြားခြားနားလာမှု"
+  },
+  "promptFi": "Kasvavissa suomalaisissa kaupungeissa keskustellaan yhä vakavammin asuinalueiden sosioekonomisesta eriytymisestä, joka heijastuu suoraan myös koulujen oppimistuloksiin ja turvallisuuden tunteeseen. Yhden lähestymistavan mukaan kaupunkien tulisi kaavoittaa sekoittavia kortteleita ja tukea kohtuuhintaista asuntotuotantoa kaikille alueille. Kriitikot kuitenkin huomauttavat, että markkinaehtoinen rakentaminen ja perheiden vapaat asuinvalinnat rajaavat hallinnollisen ohjauksen vaikuttavuutta. Laadi kriittinen kommenttipuheenvuoro asuinalueiden eriytymisen ehkäisemisestä ja kaupunkipolitiikan rajoista.",
+  "bulletsFi": [
+    "Analysoi, millä mekanismeilla asuinalueiden eriytyminen vahvistaa yhteiskunnallista epätasa-arvoa yli sukupolvien.",
+    "Arvioi kriittisesti asuntopoliittisen sekoittamisen mahdollisuuksia suhteessa asukkaiden valinnanvapauteen ja markkinoiden toimintaan.",
+    "Muotoile perusteltu kannanotto siitä, mihin julkisen vallan toimien tulisi ensisijaisesti kohdistua eriytymisen katkaisemiseksi."
+  ],
+  "rubricFocus": [
+    "Critical socio-political commentary explaining structural feedback loops",
+    "Directly engages market and individual-choice counterarguments",
+    "High-level cohesion, formal register, and well-reasoned prioritization"
+  ],
+  "source": "RealFinnish"
+}

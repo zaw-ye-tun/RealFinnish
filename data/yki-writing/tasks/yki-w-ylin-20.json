@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-20",
+  "level": "Ylin taso",
+  "taskNumber": 20,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Youth Well-being and Society",
+    "my": "လူငယ်များ၏ ကျန်းမာပျော်ရွှင်မှုနှင့် လူမှုအဖွဲ့အစည်း"
+  },
+  "taskType": {
+    "en": "Reflective Argumentative Essay",
+    "my": "နက်ရှိုင်းစွာ သုံးသပ်တင်ပြသည့် စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Suorituskeskeisyys ja nuorten hyvinvointi",
+    "en": "Achievement Culture and Youth Well-Being",
+    "my": "အောင်မြင်မှုကိုသာ ဦးစားပေးသော ယဉ်ကျေးမှုနှင့် လူငယ်များ၏ စိတ်ကျန်းမာရေး"
+  },
+  "promptFi": "Viime vuosina on kannettu laajaa huolta siitä, että yhä nuorempien odotetaan tekevän kauaskantoisia koulutus- ja uravalintoja kovenevassa kilpailussa. Tutkimusten mukaan opiskeluun ja tulevaisuuteen liittyvä uupumus on yleistynyt, mikä on herättänyt kritiikkiä yhteiskunnan suorituskeskeisyyttä ja koulutusjärjestelmän valintapaineita kohtaan. Toisaalta osa asiantuntijoista muistuttaa, että selkeät tavoitteet, kunnianhimo ja kohtuullinen paine ovat myös tärkeitä kasvun ja osaamisen kehittymisen edellytyksiä. Kirjoita pohdiskeleva ja argumentoiva essee nuorten hyvinvoinnin ja suoritusodotusten tasapainosta.",
+  "bulletsFi": [
+    "Erittele yhteiskunnallisia ja koulutuksellisia tekijöitä, jotka voimistavat nuorten kokemia suorituspaineita.",
+    "Arvioi kriittisesti, missä kohtaa tavoitteellisuus ja vaatimustaso muuttuvat haitalliseksi uupumukseksi.",
+    "Esitä konkreettisia muutoksia kouluun, valintajärjestelmään tai työelämäpuheeseen, jotka tukisivat terveempää kasvua."
+  ],
+  "rubricFocus": [
+    "Reflective yet analytical essay distinguishing healthy ambition from harmful pressure",
+    "Integrates systemic drivers (admissions, social comparison, labour signals)",
+    "Cohesive, idiomatic C1–C2 Finnish with thoughtful recommendations"
+  ],
+  "source": "RealFinnish"
+}

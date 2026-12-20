@@ -55,11 +55,30 @@ function parseJson(text) {
   };
 }
 
+async function refundQuota(userQuotaRef, aggregateQuotaRef) {
+  try {
+    await db.runTransaction(async (tx) => {
+      const [userSnap, aggSnap] = await Promise.all([tx.get(userQuotaRef), tx.get(aggregateQuotaRef)]);
+      if (userSnap.exists) {
+        const prevUser = Number(userSnap.data().count || 0);
+        if (prevUser > 0) tx.set(userQuotaRef, { count: prevUser - 1, updatedAt: Date.now() }, { merge: true });
+      }
+      if (aggSnap.exists) {
+        const prevAgg = Number(aggSnap.data().count || 0);
+        if (prevAgg > 0) tx.set(aggregateQuotaRef, { count: prevAgg - 1, updatedAt: Date.now() }, { merge: true });
+      }
+    });
+  } catch (refundErr) {
+    console.error("Failed to refund AI quota:", refundErr);
+  }
+}
+
 async function callGemini(apiKey, term, sentence) {
+  const cleanKey = String(apiKey || "").trim();
   const prompt = sentence
     ? `Finnish word/phrase: "${term}"\nSentence: "${sentence}"`
     : `Finnish word/phrase: "${term}"`;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -69,7 +88,10 @@ async function callGemini(apiKey, term, sentence) {
       generationConfig: { responseMimeType: "application/json", temperature: 0.1 }
     })
   });
-  if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
+  if (!res.ok) {
+    const errBody = await res.text().catch(() => "");
+    throw new Error(`Gemini HTTP ${res.status}: ${errBody.slice(0, 300)}`);
+  }
   const data = await res.json();
   const text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
   const parsed = parseJson(text);
@@ -159,6 +181,7 @@ function parseWritingJson(text) {
 }
 
 async function callWritingGemini(apiKey, payload) {
+  const cleanKey = String(apiKey || "").trim();
   const isLight = payload.level === "Perustaso";
   const modelName = isLight ? WRITING_LIGHT_MODEL : WRITING_SMART_MODEL;
   const thinkingBudget = isLight ? 256 : 512;
@@ -172,7 +195,7 @@ async function callWritingGemini(apiKey, payload) {
     `\nLearner's Finnish text:\n"""\n${payload.text}\n"""`
   ].filter(Boolean).join("\n");
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -187,7 +210,10 @@ async function callWritingGemini(apiKey, payload) {
       }
     })
   });
-  if (!res.ok) throw new Error(`Gemini Writing HTTP ${res.status}`);
+  if (!res.ok) {
+    const errBody = await res.text().catch(() => "");
+    throw new Error(`Gemini Writing HTTP ${res.status}: ${errBody.slice(0, 300)}`);
+  }
   const data = await res.json();
   const parts = data.candidates?.[0]?.content?.parts || [];
   const text = parts.filter((p) => !p.thought && typeof p.text === "string").map((p) => p.text).join("\n")
@@ -288,6 +314,7 @@ exports.translateWord = onRequest(
       });
       res.json({ ...result, cached: false, remaining });
     } catch (err) {
+      await refundQuota(userQuotaRef, globalQuotaRef);
       console.error("translateWord failed:", err);
       res.status(502).json({ error: "AI provider error. Please try again." });
     }
@@ -436,6 +463,7 @@ exports.checkWriting = onRequest(
       });
       res.json({ ...review, cached: false, remaining });
     } catch (err) {
+      await refundQuota(userQuotaRef, monthlyQuotaRef);
       console.error("checkWriting failed:", err);
       res.status(502).json({ error: "AI writing tutor error. Please try again." });
     }

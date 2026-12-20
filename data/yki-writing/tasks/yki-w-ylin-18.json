@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-18",
+  "level": "Ylin taso",
+  "taskNumber": 18,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Tourism and Nature Conservation",
+    "my": "ခရီးသွားလုပ်ငန်းနှင့် သဘာဝပတ်ဝန်းကျင် ထိန်းသိမ်းရေး"
+  },
+  "taskType": {
+    "en": "Argumentative Essay",
+    "my": "ကျိုးကြောင်းပြ စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Luontomatkailun kasvu ja kansallispuistojen kantokyky",
+    "en": "Nature Tourism Growth vs National Park Carrying Capacity",
+    "my": "သဘာဝအခြေခံခရီးသွားလုပ်ငန်း တိုးတက်မှုနှင့် အမျိုးသားဥယျာဉ်များ၏ ခံနိုင်ရည်စွမ်းအား"
+  },
+  "promptFi": "Luontomatkailun suosio on kasvanut Suomessa voimakkaasti sekä kotimaisten että ulkomaisten kävijöiden keskuudessa. Kasvu tuo elinvoimaa ja työpaikkoja erityisesti Pohjois-Suomen ja maaseudun kuntiin, mutta samalla suosituimpien kansallispuistojen reitit kuluvat ja luonnon rauha häiriintyy. Keskustelussa on ehdotettu muun muassa kävijämäärien rajoittamista ja pääsymaksujen käyttöönottoa, mikä kuitenkin herättää kritiikkiä jokaisenoikeuksien ja alueellisen tasa-arvon näkökulmasta. Laadi argumentoiva essee luontomatkailun ja luonnonsuojelun yhteensovittamisesta.",
+  "bulletsFi": [
+    "Analysoi luontomatkailun kasvun taloudellisia mahdollisuuksia sekä sen aiheuttamaa ekologista kuormitusta.",
+    "Punnitse kävijärajoituksia ja maksuja koskevia vastaväitteitä erityisesti jokaisenoikeuksien ja saavutettavuuden kannalta.",
+    "Esitä kestävä ratkaisumalli, joka turvaa sekä herkän luonnon että alueellisen elinvoiman."
+  ],
+  "rubricFocus": [
+    "Balanced argumentation weighing regional economy against ecological limits",
+    "Engages Finnish legal/cultural norms (everyman's rights) and access equity",
+    "Sophisticated C1–C2 prose with seamless transitions and concrete synthesis"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-19",
+  "level": "Keskitaso",
+  "taskNumber": 19,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Work & entrepreneurship",
+    "my": "အလုပ်အကိုင်နှင့် စွန့်ဦးတီထွင်လုပ်ငန်း"
+  },
+  "taskType": {
+    "en": "Informal advice email to a friend",
+    "my": "သူငယ်ချင်းထံ အကြံပေးစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Neuvo ystävälle oman yrityksen perustamisesta",
+    "en": "Advice to a friend considering starting a business",
+    "my": "ကိုယ်ပိုင်လုပ်ငန်း စတင်ရန် စဉ်းစားနေသော သူငယ်ချင်းထံ အကြံပေးစာ"
+  },
+  "promptFi": "Ystäväsi haaveilee oman pienen yrityksen perustamisesta, mutta häntä jännittävät taloudelliset riskit ja suomalainen byrokratia. Hän kysyy sinulta neuvoa, pitäisikö hänen jättää vakituinen työpaikkansa heti vai aloittaa varovaisemmin. Kirjoita hänelle rohkaiseva ja realistinen sähköposti.",
+  "bulletsFi": [
+    "Kerro, mitä hyviä puolia ja haasteita oman yrityksen perustamiseen liittyy.",
+    "Pohdi, kannattaako aloittaa sivutoimisesti vai siirtyä heti kokopäiväiseksi yrittäjäksi.",
+    "Vinkkaa käytännön askelia ennen päätöstä (esimerkiksi liiketoimintasuunnitelma, neuvontapalvelut tai säästöt).",
+    "Lopeta viesti kannustavasti ja ehdota tapaamista aiheen pohtimiseksi."
+  ],
+  "rubricFocus": [
+    "Warm, supportive informal tone appropriate for a friend",
+    "Weighs entrepreneurship opportunities against financial and administrative risks",
+    "Gives practical preparatory advice using cohesive B1–B2 connectors"
+  ],
+  "source": "RealFinnish"
+}

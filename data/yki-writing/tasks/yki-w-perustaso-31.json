@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-31",
+  "level": "Perustaso",
+  "taskNumber": 31,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Services & Subscriptions",
+    "my": "ဝန်ဆောင်မှုများနှင့် အသင်းဝင်ကြေးများ"
+  },
+  "taskType": {
+    "en": "Cancellation Email",
+    "my": "ပယ်ဖျက်ကြောင်း အီးမေးလ်"
+  },
+  "title": {
+    "fi": "Kuntosalijäsenyyden irtisanominen",
+    "en": "Cancelling a Gym Membership",
+    "my": "အားကစားရုံ အသင်းဝင်အဖြစ်မှ ရပ်ဆိုင်းစာ"
+  },
+  "promptFi": "Muutat toiselle alueelle etkä voi enää käydä vanhalla kuntosalillasi. Kirjoita lyhyt sähköposti kuntosalille ja irtisano jäsenyytesi.",
+  "bulletsFi": [
+    "Kerro nimesi ja asiakas- tai jäsennumerosi (voit keksiä numeron)",
+    "Ilmoita, että haluat lopettaa jäsenyyden ja mistä päivästä alkaen",
+    "Kerro lyhyesti syy (esimerkiksi muutto)",
+    "Pyydä kirjallinen vahvistus irtisanomisesta"
+  ],
+  "rubricFocus": [
+    "Clear, polite formal email suitable for customer service",
+    "Includes member details, cancellation date, brief reason, and confirmation request",
+    "Simple, unambiguous A1–A2 phrasing"
+  ],
+  "source": "RealFinnish"
+}

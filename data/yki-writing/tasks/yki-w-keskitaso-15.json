@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-15",
+  "level": "Keskitaso",
+  "taskNumber": 15,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Environment & daily habits",
+    "my": "ပတ်ဝန်းကျင်နှင့် နေ့စဉ်အလေ့အထများ"
+  },
+  "taskType": {
+    "en": "Opinion piece",
+    "my": "အမြင်သဘောထား ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Ruoan hävikki arjessa – miten sitä voidaan vähentää?",
+    "en": "Food waste in everyday life – how can we reduce it?",
+    "my": "နေ့စဉ်ဘဝတွင် အစားအစာဖြုန်းတီးမှု – မည်သို့လျှော့ချနိုင်မည်နည်း"
+  },
+  "promptFi": "Suomalaisissa kotitalouksissa ja kaupoissa heitetään joka vuosi pois suuri määrä syömäkelpoista ruokaa. Aiheesta keskustellaan vilkkaasti paikallislehdessä sekä ympäristön että ruoan hinnan nousun näkökulmasta. Kirjoita mielipidekirjoitus, jossa pohdit ruokahävikin syitä ja ratkaisuja.",
+  "bulletsFi": [
+    "Kerro, miksi ruokaa menee mielestäsi hukkaan kotona, kaupoissa tai ravintoloissa.",
+    "Perustele, miksi ruokahävikin vähentäminen on tärkeää talouden ja ympäristön kannalta.",
+    "Anna käytännön vinkkejä siihen, miten ihmiset ja yritykset voivat vähentää hävikkiä."
+  ],
+  "rubricFocus": [
+    "Cohesive B1–B2 opinion structure with clear stance and paragraphing",
+    "Connects causes of food waste to both financial and environmental impacts",
+    "Offers practical, convincing recommendations for households and businesses"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-28",
+  "level": "Perustaso",
+  "taskNumber": 28,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Hobbies & Courses",
+    "my": "ဝါသနာများနှင့် သင်တန်းများ"
+  },
+  "taskType": {
+    "en": "Short Inquiry Email",
+    "my": "တိုတောင်းသော စုံစမ်းမေးမြန်းစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Kysymys joogakurssista aloittelijoille",
+    "en": "Asking About a Beginner Yoga Course",
+    "my": "အခြေခံ ယောဂသင်တန်းအကြောင်း စုံစမ်းမေးမြန်းစာ"
+  },
+  "promptFi": "Haluat aloittaa joogan, ja näit ilmoituksen uudesta aloittelijoiden kurssista. Kirjoita lyhyt sähköposti kurssin järjestäjälle ja kysy lisätietoja.",
+  "bulletsFi": [
+    "Kerro, että olet aloittelija ja kiinnostunut kurssista",
+    "Kysy, milloin ja missä kurssi kokoontuu",
+    "Kysy, mitä varusteita tarvitset mukaan (esimerkiksi oma matto)",
+    "Kysy, miten kurssille voi ilmoittautua"
+  ],
+  "rubricFocus": [
+    "Polite inquiry tone suitable for a course organizer",
+    "Covers beginner interest, schedule/venue, equipment, and registration",
+    "Clear basic question forms and hobby vocabulary"
+  ],
+  "source": "RealFinnish"
+}

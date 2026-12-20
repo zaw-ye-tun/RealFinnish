@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-24",
+  "level": "Ylin taso",
+  "taskNumber": 24,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Forestry and Biodiversity",
+    "my": "သစ်တောလုပ်ငန်းနှင့် ဇီဝမျိုးစုံမျိုးကွဲများ"
+  },
+  "taskType": {
+    "en": "Critical Commentary",
+    "my": "ဝေဖန်သုံးသပ်ချက် ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Metsätalous, hiilinielut ja luonnon monimuotoisuus",
+    "en": "Forestry, Carbon Sinks, and Biodiversity",
+    "my": "သစ်တောလုပ်ငန်း၊ ကာဗွန်စုပ်ယူမှုနှင့် ဇီဝမျိုးစုံမျိုးကွဲ ထိန်းသိမ်းရေး"
+  },
+  "promptFi": "Metsien käyttö on yksi Suomen vaikeimmista talous-, ilmasto- ja aluepoliittisista kysymyksistä. Metsäteollisuuden merkitystä vientituloille, työllisyydelle ja uusiutuvien materiaalien tuotannolle pidetään korvaamattomana. Samaan aikaan tutkijat ja ympäristöjärjestöt varoittavat hakkuumäärien heikentävän hiilinieluja ja kiihdyttävän metsälajien uhanalaistumista. Kirjoita kriittinen kommenttipuheenvuoro siitä, miten metsien taloudellinen hyödyntäminen ja luontotavoitteet voidaan sovittaa yhteen.",
+  "bulletsFi": [
+    "Tarkastele metsien taloudellisen arvon, ilmastovaikutusten ja luonnon monimuotoisuuden välisiä jännitteitä.",
+    "Arvioi kriittisesti näkemystä, jonka mukaan korkea hakkuutaso voidaan perustella pelkästään vientituloilla tai fossiilisten korvaamisella.",
+    "Esitä konkreettisia metsäpoliittisia suuntaviivoja, jotka huomioivat myös metsänomistajien ja alueiden aseman."
+  ],
+  "rubricFocus": [
+    "Balanced critical commentary integrating economic, ecological, and climate lenses",
+    "Rigorously assesses substitution claims and biodiversity trade-offs",
+    "Sophisticated C1–C2 Finnish with domain-accurate environmental vocabulary"
+  ],
+  "source": "RealFinnish"
+}

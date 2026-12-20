@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-32",
+  "level": "Perustaso",
+  "taskNumber": 32,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Seasons & Daily Life",
+    "my": "ရာသီဥတုနှင့် နေ့စဉ်ဘဝ"
+  },
+  "taskType": {
+    "en": "Personal Message",
+    "my": "ကိုယ်ရေးကိုယ်တာ စာ"
+  },
+  "title": {
+    "fi": "Viesti kesäsuunnitelmista ystävälle",
+    "en": "Sharing Summer Plans with a Friend",
+    "my": "နွေရာသီ အစီအစဉ်များအကြောင်း သူငယ်ချင်းထံ ပြောပြစာ"
+  },
+  "promptFi": "Kesä on tulossa pian, ja ystäväsi kysyi, mitä aiot tehdä kesälomallasi. Kirjoita hänelle lyhyt viesti ja kerro kesäsuunnitelmistasi.",
+  "bulletsFi": [
+    "Kerro, milloin sinulla on lomaa",
+    "Mainitse 1–2 asiaa, mitä aiot tehdä tai minne aiot matkustaa",
+    "Kerro, mitä odotat kesässä eniten",
+    "Kysy, mitkä ovat ystäväsi omat kesäsuunnitelmat"
+  ],
+  "rubricFocus": [
+    "Friendly, lively informal message tone",
+    "Covers holiday timing, 1–2 summer plans, and what is looked forward to",
+    "Correct near-future verbs and reciprocal closing question"
+  ],
+  "source": "RealFinnish"
+}

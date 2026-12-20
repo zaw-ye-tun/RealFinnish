@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-22",
+  "level": "Ylin taso",
+  "taskNumber": 22,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Science and Democracy",
+    "my": "သိပ္ပံပညာနှင့် ဒီမိုကရေစီ"
+  },
+  "taskType": {
+    "en": "Public Commentary",
+    "my": "အများပြည်သူဆိုင်ရာ သုံးသပ်ချက် ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Tutkimustiedon asema poliittisessa päätöksenteossa",
+    "en": "The Role of Scientific Evidence in Political Decision-Making",
+    "my": "နိုင်ငံရေးဆုံးဖြတ်ချက်များချမှတ်ရာတွင် သုတေသနအထောက်အထားများ၏ အခန်းကဏ္ဍ"
+  },
+  "promptFi": "Yhteiskunnallisesti vaikeiden kysymysten äärellä poliitikot vetoavat yhä useammin tutkittuun tietoon, mutta samalla tutkimustuloksia myös kyseenalaistetaan tai tulkitaan valikoivasti poliittisten tavoitteiden tukemiseksi. Tietopohjaisen päätöksenteon puolustajat vaativat tutkijoille vahvempaa roolia lainvalmistelussa, jotta päätökset perustuisivat tosiasioihin eivätkä lyhytnäköiseen populismiin. Kriitikot kuitenkin muistuttavat, että demokratiassa lopulliset arvovalinnat kuuluvat äänestäjien valitsemille edustajille eikä tiede ole aina yksiselitteistä. Kirjoita julkinen puheenvuoro tieteen ja demokratian suhteesta nykypäivän politiikassa.",
+  "bulletsFi": [
+    "Analysoi, miksi tutkimustiedon hyödyntäminen on välttämätöntä monimutkaisten yhteiskunnallisten ongelmien ratkaisemisessa.",
+    "Arvioi kriittisesti tieteen epävarmuuden, tutkijoiden riippumattomuuden ja demokraattisen arvovallan välistä jännitettä.",
+    "Esitä periaatteita, joiden avulla tutkittu tieto ja avoin poliittinen arvokeskustelu voivat täydentää toisiaan."
+  ],
+  "rubricFocus": [
+    "Intellectually rigorous commentary distinguishing empirical evidence from value choices",
+    "Addresses selective citation, scientific uncertainty, and democratic legitimacy",
+    "Exemplary C1–C2 academic-public register with nuanced argumentation and flow"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-13",
+  "level": "Keskitaso",
+  "taskNumber": 13,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Public healthcare & services",
+    "my": "အများပြည်သူ ကျန်းမာရေးနှင့် ဝန်ဆောင်မှုများ"
+  },
+  "taskType": {
+    "en": "Formal feedback email",
+    "my": "တရားဝင် အကြံပြုတုံ့ပြန်စာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Palaute terveysaseman ajanvarauksesta",
+    "en": "Feedback to a health centre on appointment booking",
+    "my": "ရက်ချိန်းယူခြင်းစနစ်အတွက် ကျန်းမာရေးစင်တာသို့ အကြံပြုစာ"
+  },
+  "promptFi": "Yritit hiljattain varata ajan oman terveysasemasi sairaanhoitajalle, mutta puhelinpalvelussa oli pitkä jono ja verkkoajanvaraus toimi epäselvästi. Tilanne turhautti sinua, ja haluat antaa rakentavaa palautetta palvelun sujuvuudesta. Kirjoita asiallinen sähköposti terveysaseman asiakaspalautteeseen.",
+  "bulletsFi": [
+    "Kerro, milloin yritit varata ajan ja mitä ongelmia kohtasit puhelin- tai verkkopalvelussa.",
+    "Kuvaile, miten tilanne vaikutti asiointiisi tai terveydenhuollon saamiseen.",
+    "Ehdota 1–2 konkreettista tapaa, joilla ajanvarausta ja tiedottamista voitaisiin selkeyttää.",
+    "Kiitä lopuksi ja kerro, että toivot palvelun kehittyvän jatkossa."
+  ],
+  "rubricFocus": [
+    "Constructive, polite formal register appropriate for public healthcare feedback",
+    "Clear description of the booking obstacles and their practical impact",
+    "Realistic, well-structured suggestions for clearer scheduling and communication"
+  ],
+  "source": "RealFinnish"
+}

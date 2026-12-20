@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-30",
+  "level": "Perustaso",
+  "taskNumber": 30,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Work & Friends",
+    "my": "အလုပ်နှင့် သူငယ်ချင်းများ"
+  },
+  "taskType": {
+    "en": "Informal Update",
+    "my": "သတင်းစကားမျှဝေစာ"
+  },
+  "title": {
+    "fi": "Viesti uudesta työpaikasta ystävälle",
+    "en": "Telling a Friend About a New Job",
+    "my": "အလုပ်အသစ်ရရှိကြောင်း သူငယ်ချင်းထံ ပြောပြစာ"
+  },
+  "promptFi": "Sait juuri uuden työpaikan ja olet todella iloinen asiasta. Kirjoita ystävällesi lyhyt viesti ja kerro hyvät uutiset.",
+  "bulletsFi": [
+    "Kerro, millaisen työpaikan sait ja missä se on",
+    "Ilmoita, milloin aloitat uudessa työssä",
+    "Kerro lyhyesti, miksi olet innoissasi työstä",
+    "Kysy lopuksi, mitä ystävällesi kuuluu"
+  ],
+  "rubricFocus": [
+    "Enthusiastic, warm informal tone appropriate for a friend",
+    "Shares job role/place, start date, and positive feelings",
+    "Simple mix of past, present, and future verb forms"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-17",
+  "level": "Keskitaso",
+  "taskNumber": 17,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "School & local safety",
+    "my": "ကျောင်းနှင့် ရပ်ကွက်လုံခြုံရေး"
+  },
+  "taskType": {
+    "en": "Polite email to school",
+    "my": "ကျောင်းသို့ ယဉ်ကျေးသော အီးမေးလ်"
+  },
+  "title": {
+    "fi": "Viesti koululle koulumatkan turvallisuudesta",
+    "en": "Email to a school about safety on the way to school",
+    "my": "ကျောင်းသွားလမ်း လုံခြုံရေးအတွက် ကျောင်းသို့ အကြောင်းကြားစာ"
+  },
+  "promptFi": "Asuinalueesi lähikoulun lähellä on vilkas risteys, jossa autot ajavat aamuisin nopeasti, ja suojatie on pimeällä huonosti valaistu. Olet huolissasi koululaisten turvallisuudesta ja päätät ottaa yhteyttä koulun rehtoriin. Kirjoita kohtelias mutta selkeä sähköposti koululle.",
+  "bulletsFi": [
+    "Kerro, missä vaarallinen kohta sijaitsee ja millaisia tilanteita olet siellä huomannut.",
+    "Selitä, miksi ongelma on erityisen vakava pimeään aikaan tai talvella.",
+    "Ehdota toimenpiteitä (esimerkiksi valaistuksen parantaminen, nopeusrajoitus tai tiedotus vanhemmille).",
+    "Kysy, voiko koulu viedä asiaa eteenpäin kaupungille tai liikenneviranomaisille."
+  ],
+  "rubricFocus": [
+    "Respectful, civic-minded email tone suitable for a school principal",
+    "Clearly describes the hazard, timing, and seasonal safety risks",
+    "Suggests actionable solutions and asks about next steps with the city"
+  ],
+  "source": "RealFinnish"
+}

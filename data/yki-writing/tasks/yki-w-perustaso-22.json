@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-22",
+  "level": "Perustaso",
+  "taskNumber": 22,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Hobbies & Daily Life",
+    "my": "ဝါသနာများနှင့် နေ့စဉ်ဘဝ"
+  },
+  "taskType": {
+    "en": "Informal Update",
+    "my": "သတင်းစကားမျှဝေစာ"
+  },
+  "title": {
+    "fi": "Kuulumiset uudesta harrastuksesta",
+    "en": "Sharing News About a New Hobby",
+    "my": "ဝါသနာအသစ်အကြောင်း သူငယ်ချင်းထံ သတင်းမျှဝေစာ"
+  },
+  "promptFi": "Olet aloittanut äskettäin uuden harrastuksen ja pidät siitä paljon. Kirjoita ystävällesi lyhyt viesti ja kerro uudesta harrastuksestasi.",
+  "bulletsFi": [
+    "Mikä uusi harrastuksesi on ja milloin aloitit sen",
+    "Missä ja kuinka usein harrastat sitä",
+    "Miksi nautit siitä niin paljon",
+    "Kysy lopuksi ystäväsi kuulumisia"
+  ],
+  "rubricFocus": [
+    "Natural, cheerful informal tone appropriate for a friend",
+    "Covers what the hobby is, schedule/location, and why it is enjoyable",
+    "Correct basic present and past verb forms with everyday hobby vocabulary"
+  ],
+  "source": "RealFinnish"
+}

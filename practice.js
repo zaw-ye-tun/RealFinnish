@@ -574,19 +574,37 @@
     closeReading();
     previousHost.replaceChildren();
     read = options.host || $("#readScreen");
-    reading = { passage, mode: options.mode || "read", elapsed: 0, started: null, saved: new Set() };
+    const limitMinutes = Number(options.limitMinutes || 0);
+    const limitMs = limitMinutes > 0 ? limitMinutes * 60_000 : 0;
+    const initialElapsed = Math.max(0, Number(options.initialElapsed || 0));
+    reading = { passage, mode: options.mode || "read", elapsed: initialElapsed, started: null, saved: new Set(), limitMinutes, limitMs, wasPausedForLibrary: false };
     if (reading.mode !== "yki" && isReadingPassageId(passage.id)) loadPassageGlossary(passage.id);
+    const timerMarkup = limitMs > 0
+      ? `<div class="reader-timer yki-reading-timer yki-clock-wrap" id="readerTimer">
+          <svg class="yki-clock-svg" viewBox="0 0 40 40" aria-hidden="true">
+            <circle class="yki-clock-track" cx="20" cy="20" r="16"></circle>
+            <circle class="yki-clock-progress" id="readerClockProgress" cx="20" cy="20" r="16" stroke-dasharray="100.53" stroke-dashoffset="0"></circle>
+            <line class="yki-clock-hand" id="readerClockHand" x1="20" y1="20" x2="20" y2="7"></line>
+            <circle class="yki-clock-pivot" cx="20" cy="20" r="2.1"></circle>
+          </svg>
+          <div class="reader-timer-display">
+            <span id="readerTimerLabel"></span>
+            <span id="readerClock" class="yki-clock-time tabular" role="timer" aria-labelledby="readerTimerLabel"></span>
+          </div>
+          <button type="button" class="quiet-button yki-timer-toggle" id="toggleClock"></button>
+        </div>`
+      : `<div class="reader-timer" id="readerTimer">
+          <div class="reader-timer-display">
+            <span id="readerTimerLabel">Reading timer</span>
+            <span id="readerClock" class="tabular" role="timer" aria-labelledby="readerTimerLabel"></span>
+          </div>
+          <button type="button" class="primary-button" id="toggleClock">Start timer</button>
+        </div>`;
     html(read, `
       <div class="reader" id="reader">
         <div class="reader-tools">
           <button type="button" class="quiet-button" id="allTexts">All texts</button>
-          <div class="reader-timer" id="readerTimer">
-            <div class="reader-timer-display">
-              <span id="readerTimerLabel">Reading timer</span>
-              <span id="readerClock" class="tabular" role="timer" aria-labelledby="readerTimerLabel"></span>
-            </div>
-            <button type="button" class="primary-button" id="toggleClock">Start timer</button>
-          </div>
+          ${timerMarkup}
           <div class="reader-actions">
             <button type="button" class="quiet-button" id="readerLibrary">Library <span id="readerCount">0</span></button>
             <button type="button" class="quiet-button type-button" id="readerType" aria-expanded="false" aria-label="Reading text settings">Aa</button>
@@ -623,10 +641,16 @@
       renderReadList(backLevel);
     };
     $("#readerLibrary").onclick = () => {
-      if (reading.started !== null) stopReadingTimer();
+      if (reading.started !== null) {
+        reading.wasPausedForLibrary = true;
+        stopReadingTimer();
+      }
       resumeFromLibrary = true;
       go("library");
     };
+    if (reading.limitMs > 0) {
+      setCopy($("#toggleClock"), reading.elapsed > 0 ? "Resume" : "Start timer");
+    }
     $("#toggleClock").onclick = () => {
       if (reading.started === null) startReadingTimer();
       else stopReadingTimer();
@@ -658,6 +682,7 @@
     }
     updateClock();
     updateSavedWords();
+    if (options.autoStart) startReadingTimer();
     window.scrollTo(0, 0);
     $("#allTexts").focus({ preventScroll: true });
   }
@@ -738,11 +763,12 @@
   }
 
   function startReadingTimer() {
+    reading.wasPausedForLibrary = false;
     reading.started = performance.now();
     $("#readerTimer").classList.add("is-running");
-    setCopy($("#toggleClock"), "Stop timer");
+    setCopy($("#toggleClock"), reading.limitMs > 0 ? "Pause" : "Stop timer");
     updateClock();
-    clock = setInterval(updateClock, 250);
+    clock = setInterval(updateClock, 200);
   }
 
   function stopReadingTimer() {
@@ -751,7 +777,7 @@
     reading.elapsed = elapsedReading();
     reading.started = null;
     $("#readerTimer").classList.remove("is-running");
-    if (wasRunning) setCopy($("#toggleClock"), "Resume timer");
+    if (wasRunning) setCopy($("#toggleClock"), reading.limitMs > 0 ? "Resume" : "Resume timer");
     updateClock();
     return reading.elapsed;
   }
@@ -761,9 +787,47 @@
     return `${number(Math.floor(seconds / 60))}:${new Intl.NumberFormat(state.language, { minimumIntegerDigits: 2 }).format(seconds % 60)}`;
   }
 
+  function formatLimitClock(ms, { roundUp = false } = {}) {
+    const totalSec = Math.max(0, roundUp ? Math.ceil(ms / 1000) : Math.floor(ms / 1000));
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
   function updateClock() {
     if (!reading) return;
     const display = $("#readerClock");
+    if (reading.limitMs > 0) {
+      const wrap = $("#readerTimer");
+      const label = $("#readerTimerLabel");
+      const handNode = $("#readerClockHand");
+      const ringNode = $("#readerClockProgress");
+      const circumference = 2 * Math.PI * 16;
+      const elapsed = elapsedReading();
+      const remaining = reading.limitMs - elapsed;
+      const overdue = remaining <= 0;
+      const urgent = !overdue && remaining <= 10_000;
+      const nextText = overdue ? `+${formatLimitClock(-remaining)}` : formatLimitClock(remaining, { roundUp: true });
+      const nextLabel = copy(overdue ? "Over limit · {minutes} min" : "YKI limit · {minutes} min", {
+        minutes: number(reading.limitMinutes)
+      });
+      if (display && display.textContent !== nextText) display.textContent = nextText;
+      if (label && label.textContent !== nextLabel) label.textContent = nextLabel;
+      if (wrap) {
+        wrap.classList.toggle("is-urgent", urgent);
+        wrap.classList.toggle("is-overdue", overdue);
+      }
+      if (ringNode) {
+        const dashOffset = overdue ? 0 : circumference * (1 - Math.max(0, Math.min(1, remaining / reading.limitMs)));
+        ringNode.setAttribute("stroke-dashoffset", dashOffset.toFixed(2));
+      }
+      if (handNode) {
+        const secsIntoMin = overdue ? ((-remaining / 1000) % 60) : ((60 - ((remaining / 1000) % 60)) % 60);
+        const angle = (secsIntoMin / 60) * 360;
+        handNode.setAttribute("transform", `rotate(${angle.toFixed(1)} 20 20)`);
+      }
+      return;
+    }
     const time = displayTime(elapsedReading());
     if (display && display.textContent !== time) display.textContent = time;
   }
@@ -2184,16 +2248,22 @@
     reading.elapsed = saved.reading.elapsed;
     reading.saved = new Set(saved.reading.saved);
     if (saved.reading.settingsOpen) { $('#readerSettings').hidden = false; $('#readerType').setAttribute('aria-expanded','true'); }
+    if (reading.limitMs > 0 && (saved.reading.wasRunning || saved.reading.wasPausedForLibrary)) {
+      startReadingTimer();
+    } else if (reading.limitMs > 0) {
+      setCopy($("#toggleClock"), reading.elapsed > 0 ? "Resume" : "Start timer");
+    }
     updateClock(); updateSavedWords();
   }
   Object.assign(window.realFinnishPractice, {
     openReader: openPassage, html, bindCopy, copy, number, record, openAiDialog, saveExternalWord, isExternalWordSaved, readerRoute, restoreReader, registerPassageGlossary,
+    stopReaderTimer: () => (reading ? { elapsedMs: stopReadingTimer(), limitMs: reading.limitMs || 0 } : null),
     closeReader() { const host = read; closeReading(); host.replaceChildren(); },
     captureRoute: () => ({
       readLevel,speakLevel,previewSeconds,libraryView,
       librarySearch:$('#librarySearch')?.value || '',
       returnPath:readerRoute() || libraryReturnPath,
-      reading:reading ? {passageId:reading.passage.id,elapsed:elapsedReading(),saved:[...reading.saved],settingsOpen:!$('#readerSettings')?.hidden} : null,
+      reading:reading ? {passageId:reading.passage.id,elapsed:elapsedReading(),wasRunning:reading.started !== null,wasPausedForLibrary:Boolean(reading.wasPausedForLibrary),saved:[...reading.saved],settingsOpen:!$('#readerSettings')?.hidden} : null,
       drill:drill ? structuredClone(drill) : null
     }),
     async restoreRoute(route, saved, isCurrent = () => true) {

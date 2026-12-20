@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-25",
+  "level": "Ylin taso",
+  "taskNumber": 25,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Media and Public Broadcasting",
+    "my": "မီဒီယာနှင့် အများပြည်သူဆိုင်ရာ အသံလွှင့်လုပ်ငန်း"
+  },
+  "taskType": {
+    "en": "Debate Essay",
+    "my": "အခြေအတင် ဆွေးနွေးသည့် စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Julkisen palvelun median rooli pirstaloituneessa mediakentässä",
+    "en": "The Role of Public Broadcasting in a Fragmented Media Landscape",
+    "my": "ကွဲပြားနေသော မီဒီယာလောကတွင် အများပြည်သူဝန်ဆောင်မှု မီဒီယာ၏ အခန်းကဏ္ဍ"
+  },
+  "promptFi": "Sosiaalisen median, suoratoistopalveluiden ja tekoälytuotannon aikakaudella käydään kiivasta keskustelua julkisen palvelun median laajuudesta ja rahoituksesta. Puolustajien mielestä vahva ja riippumaton yleisradioyhtiö on luotettavan tiedonvälityksen, vähemmistökielten ja kansallisen kulttuurin kulmakivi. Arvostelijat puolestaan katsovat, että verorahoitteinen toimija vääristää kilpailua ja kaventaa kaupallisten uutismedioiden toimintamahdollisuuksia. Laadi mediapoliittinen väittelyessee julkisen palvelun median tulevaisuudesta.",
+  "bulletsFi": [
+    "Punnitse julkisen palvelun median demokraattista ja kulttuurista merkitystä suhteessa markkinakilpailuun.",
+    "Käsittele kriittisesti väitettä, jonka mukaan julkisen median tehtävää tulisi rajata vain kapeisiin markkinapuutteisiin.",
+    "Esitä perusteltu näkemys siitä, miten tasapainoinen ja moniarvoinen mediakenttä voidaan turvata."
+  ],
+  "rubricFocus": [
+    "Sharp comparative evaluation of public-interest and market-competition arguments",
+    "Directly addresses the scope/mandate counterargument with nuance",
+    "Elevated persuasive prose using precise media-policy terminology"
+  ],
+  "source": "RealFinnish"
+}

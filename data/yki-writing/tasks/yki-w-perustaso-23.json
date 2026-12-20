@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-23",
+  "level": "Perustaso",
+  "taskNumber": 23,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Shopping & Secondhand",
+    "my": "ဈေးဝယ်ခြင်းနှင့် တစ်ပတ်ရစ်ပစ္စည်းများ"
+  },
+  "taskType": {
+    "en": "Short Marketplace Message",
+    "my": "တစ်ပတ်ရစ်ပစ္စည်း ရောင်းသူထံ စာတို"
+  },
+  "title": {
+    "fi": "Viesti käytetyn polkupyörän myyjälle",
+    "en": "Message to a Used Bicycle Seller",
+    "my": "စက်ဘီးအဟောင်း ရောင်းသူထံ ပေးပို့သည့် စာတို"
+  },
+  "promptFi": "Näit nettikirpputorilla ilmoituksen käytetystä polkupyörästä, ja haluaisit ostaa sen. Kirjoita myyjälle lyhyt viesti ja kysy lisää pyörästä.",
+  "bulletsFi": [
+    "Kerro, että olet kiinnostunut ilmoituksessa olevasta polkupyörästä",
+    "Kysy, onko pyörä vielä myynnissä ja missä kunnossa se on",
+    "Kysy, milloin ja missä voit tulla katsomaan pyörää",
+    "Lähetä lopuksi ystävälliset terveiset ja nimesi"
+  ],
+  "rubricFocus": [
+    "Polite, natural inquiry message appropriate for an online marketplace",
+    "Asks about availability, condition, and viewing time/location",
+    "Simple, accurate A1–A2 questions and clear closing"
+  ],
+  "source": "RealFinnish"
+}

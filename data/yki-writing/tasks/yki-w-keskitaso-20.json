@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-20",
+  "level": "Keskitaso",
+  "taskNumber": 20,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Local community & public spaces",
+    "my": "ရပ်ရွာအသိုက်အဝန်းနှင့် အများပြည်သူနေရာများ"
+  },
+  "taskType": {
+    "en": "Proposal to municipality",
+    "my": "မြို့တော်စည်ပင်သို့ အကြံပြုစာ"
+  },
+  "title": {
+    "fi": "Ehdotus kaupungille lähipuiston kehittämisestä",
+    "en": "Proposal to the city to improve a local park",
+    "my": "အနီးဝန်းကျင် ပန်းခြံကို အဆင့်မြှင့်တင်ရန် မြို့တော်စည်ပင်သို့ အကြံပြုစာ"
+  },
+  "promptFi": "Asuinalueesi lähipuisto on suosittu paikka perheiden, nuorten ja ikäihmisten keskuudessa, mutta siellä on liian vähän penkkejä, roskakoreja ja kunnon valaistusta. Kaupunki kerää asukkailta ehdotuksia ympäristön parantamiseksi. Kirjoita asiallinen ehdotus kaupungin puistopalveluille.",
+  "bulletsFi": [
+    "Kuvaile, millainen puisto on nyt ja ketkä sitä käyttävät eniten.",
+    "Esitä konkreettisia parannusehdotuksia (esimerkiksi istumapaikat, valaistus, kuntoilulaitteet tai leikkialue).",
+    "Perustele, miten uudistukset lisäisivät asukkaiden viihtyvyyttä ja turvallisuutta.",
+    "Kerro, oletko itse valmis osallistumaan esimerkiksi talkoisiin tai asukaskyselyyn."
+  ],
+  "rubricFocus": [
+    "Clear, polite civic-proposal register addressed to municipal services",
+    "Describes current shortcomings and diverse user needs clearly",
+    "Justifies specific upgrades with community safety and well-being arguments"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-14",
+  "level": "Perustaso",
+  "taskNumber": 14,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Dining & Services",
+    "my": "စားသောက်ဆိုင်နှင့် ဝန်ဆောင်မှုများ"
+  },
+  "taskType": {
+    "en": "Reservation Message",
+    "my": "ကြိုတင်ဘွတ်ကင်လုပ်သည့် စာ"
+  },
+  "title": {
+    "fi": "Pöytävaraus ravintolaan",
+    "en": "Booking a Table at a Restaurant",
+    "my": "စားသောက်ဆိုင်တွင် စားပွဲကြိုတင်မှာကြားခြင်း"
+  },
+  "promptFi": "Haluat varata pöydän ravintolasta perheesi syntymäpäiväillalliselle. Kirjoita lyhyt viesti ravintolaan ja kerro varauksen tärkeät tiedot.",
+  "bulletsFi": [
+    "Minä päivänä ja mihin aikaan haluatte tulla",
+    "Kuinka monta henkilöä tulee syömään",
+    "Kerro, jos jollakulla on allergia tai kasvisruokavalio",
+    "Pyydä ravintolaa vahvistamaan varaus"
+  ],
+  "rubricFocus": [
+    "Polite reservation request with clear greeting and sign-off",
+    "Accurately states date, time, party size, and dietary note",
+    "Clear request for confirmation using basic everyday Finnish"
+  ],
+  "source": "RealFinnish"
+}

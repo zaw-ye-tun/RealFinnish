@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-16",
+  "level": "Keskitaso",
+  "taskNumber": 16,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Workplace & onboarding",
+    "my": "လုပ်ငန်းခွင်နှင့် ဝန်ထမ်းသစ် မိတ်ဆက်လေ့ကျင့်မှု"
+  },
+  "taskType": {
+    "en": "Semi-formal workplace proposal",
+    "my": "လုပ်ငန်းခွင် အကြံပြုစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Ehdotus uusien työntekijöiden perehdytyksen parantamisesta",
+    "en": "Proposal to improve onboarding for new employees",
+    "my": "ဝန်ထမ်းသစ်များအား လုပ်ငန်းမိတ်ဆက်လေ့ကျင့်မှု ပိုမိုကောင်းမွန်စေရန် အကြံပြုစာ"
+  },
+  "promptFi": "Työpaikallasi on aloittanut tänä vuonna useita uusia työntekijöitä, ja olet huomannut, että heidän perehdytyksensä jää usein kiireen vuoksi puutteelliseksi. Haluat ehdottaa tiiminvetäjällesi tapoja, joilla uudet työkaverit pääsisivät helpommin mukaan työhön. Kirjoita asiallinen ja kannustava sähköposti esihenkilöllesi.",
+  "bulletsFi": [
+    "Kuvaile lyhyesti, mitä ongelmia kiireinen tai puutteellinen perehdytys aiheuttaa arjessa.",
+    "Esitä 2–3 konkreettista parannusehdotusta (esimerkiksi tarkistuslista, kummi tai viikoittainen tapaaminen).",
+    "Perustele, miten parempi perehdytys hyödyttää koko tiimiä.",
+    "Tarjoudu halutessasi auttamaan uuden mallin suunnittelussa."
+  ],
+  "rubricFocus": [
+    "Collaborative, solution-oriented semi-formal workplace tone",
+    "Identifies onboarding gaps clearly without blaming colleagues",
+    "Presents practical proposals and explains their team-wide benefits"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-24",
+  "level": "Perustaso",
+  "taskNumber": 24,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Services & Appointments",
+    "my": "ဝန်ဆောင်မှုများနှင့် ရက်ချိန်းယူခြင်း"
+  },
+  "taskType": {
+    "en": "Short Booking Email",
+    "my": "ရက်ချိန်းကြိုတင်ယူစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Kampaaja-ajan varaaminen",
+    "en": "Booking a Haircut Appointment",
+    "my": "ဆံပင်ညှပ်ဆိုင်တွင် ရက်ချိန်းယူခြင်း"
+  },
+  "promptFi": "Haluat varata ajan hiustenleikkaukseen lähialueesi kampaamosta ensi viikolle. Kirjoita lyhyt sähköposti kampaamolle ja kerro toiveesi.",
+  "bulletsFi": [
+    "Kerro, millaisen palvelun haluat (esimerkiksi hiustenleikkaus ja pesu)",
+    "Ehdota päivää ja kellonaikaa, joka sopii sinulle",
+    "Kysy, paljonko palvelu maksaa",
+    "Anna nimesi ja puhelinnumerosi vahvistusta varten"
+  ],
+  "rubricFocus": [
+    "Polite service-booking email with appropriate greeting and sign-off",
+    "States desired service, preferred day/time, price question, and contact info",
+    "Clear basic Finnish expressions for scheduling and prices"
+  ],
+  "source": "RealFinnish"
+}

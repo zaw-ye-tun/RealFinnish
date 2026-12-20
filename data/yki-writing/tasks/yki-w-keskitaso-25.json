@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-25",
+  "level": "Keskitaso",
+  "taskNumber": 25,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Lifestyle & sustainable shopping",
+    "my": "လူနေမှုပုံစံနှင့် ရေရှည်တည်တံ့သော ဈေးဝယ်ခြင်း"
+  },
+  "taskType": {
+    "en": "Opinion piece",
+    "my": "အမြင်သဘောထား ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Käytettyjen vaatteiden ostaminen – trendi vai pysyvä muutos?",
+    "en": "Buying secondhand clothes – a trend or a lasting shift?",
+    "my": "တစ်ပတ်ရစ်အဝတ်အထည် ဝယ်ယူခြင်း – ခေတ်ရေစီးကြောင်းလော ရေရှည်ပြောင်းလဲမှုလော"
+  },
+  "promptFi": "Kirpputorit ja käytettyjen vaatteiden verkkokaupat ovat tulleet erittäin suosituiksi Suomessa. Monet ostavat käytettyä säästääkseen rahaa ja suojellakseen ympäristöä, kun taas osa kuluttajista suosii edelleen uusia vaatteita helppouden ja koon vuoksi. Kirjoita mielipidekirjoitus käytettyjen vaatteiden suosiosta.",
+  "bulletsFi": [
+    "Kerro omia kokemuksiasi tai havaintojasi käytettyjen vaatteiden ostamisesta.",
+    "Vertaile käytettyjen ja uusien vaatteiden ostamisen hyviä ja huonoja puolia.",
+    "Pohdi, jääkö kierrätysmuoti pysyväksi tavaksi vai onko se vain ohimenevä trendi."
+  ],
+  "rubricFocus": [
+    "Engaging B1–B2 opinion article with clear personal perspective",
+    "Compares price, sustainability, convenience, and quality between secondhand and new",
+    "Draws a reasoned conclusion on long-term consumer habits"
+  ],
+  "source": "RealFinnish"
+}

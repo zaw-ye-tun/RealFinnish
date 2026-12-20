@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-28",
+  "level": "Ylin taso",
+  "taskNumber": 28,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Digital Rights and Regulation",
+    "my": "ဒစ်ဂျစ်တယ်အခွင့်အရေးနှင့် စည်းမျဉ်းဥပဒေ"
+  },
+  "taskType": {
+    "en": "Public Commentary",
+    "my": "အများပြည်သူဆိုင်ရာ သုံးသပ်ချက် ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Teknologiajättien valta ja eurooppalainen sääntely",
+    "en": "Big Tech Platform Power and European Regulation",
+    "my": "နည်းပညာကုမ္ပဏီကြီးများ၏ ဩဇာအာဏာနှင့် ဥရောပစည်းမျဉ်းထိန်းကျောင်းမှု"
+  },
+  "promptFi": "Euroopan unioni on viime vuosina kiristänyt merkittävästi suurten digitaalisten alustojen ja tekoälyjärjestelmien sääntelyä kansalaisten oikeuksien ja reilun kilpailun suojaamiseksi. Sääntelyn puolustajat korostavat yksityisyyden, sananvapauden pelisääntöjen ja markkinoiden tasapuolisuuden merkitystä. Arvostelijat sen sijaan varoittavat, että raskas hallinnollinen taakka tukahduttaa eurooppalaisen innovoinnin ja heikentää alueen kilpailukykyä suhteessa Yhdysvaltoihin ja Aasiaan. Kirjoita julkinen puheenvuoro sääntelyn ja innovaation tasapainosta digitaalisessa taloudessa.",
+  "bulletsFi": [
+    "Analysoi, millaisia riskejä suurten alustojen keskittynyt valta aiheuttaa demokratialle ja kilpailulle.",
+    "Arvioi kriittisesti väitettä, jonka mukaan tiukka sääntely väistämättä hidastaa teknologista kehitystä.",
+    "Esitä periaatteita, joiden avulla Eurooppa voi samanaikaisesti suojata perusoikeuksia ja edistää kestävää innovointia."
+  ],
+  "rubricFocus": [
+    "Insightful public commentary examining platform governance and competitiveness",
+    "Directly tests innovation-vs-regulation assumptions with balanced reasoning",
+    "High-register Finnish with crisp transitions and accurate legal/economic lexicon"
+  ],
+  "source": "RealFinnish"
+}

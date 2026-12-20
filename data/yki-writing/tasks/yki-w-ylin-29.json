@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-29",
+  "level": "Ylin taso",
+  "taskNumber": 29,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Urban Mobility and Pricing",
+    "my": "မြို့ပြသွားလာရေးနှင့် ဈေးနှုန်းမူဝါဒ"
+  },
+  "taskType": {
+    "en": "Formal Response Statement",
+    "my": "တရားဝင် သဘောထားတုံ့ပြန်ချက် စာတမ်း"
+  },
+  "title": {
+    "fi": "Lausunto ruuhkamaksujen käyttöönotosta pääkaupunkiseudulla",
+    "en": "Statement on Introducing Congestion Charges in the Capital Region",
+    "my": "မြို့တော်ဒေသတွင် ယာဉ်ကြောပိတ်ဆို့မှု အခကြေးငွေစနစ် ကျင့်သုံးခြင်းဆိုင်ရာ သဘောထားထုတ်ပြန်ချက်"
+  },
+  "promptFi": "Pääkaupunkiseudulla selvitetään ruuhkamaksujen käyttöönottoa liikenteen päästöjen vähentämiseksi, sujuvuuden parantamiseksi ja joukkoliikenneinvestointien rahoittamiseksi. Kannattajien mielestä hinnoittelu ohjaa liikkumista tehokkaasti kestävämpiin muotoihin. Kriitikot kuitenkin pitävät maksuja sosiaalisesti epäoikeudenmukaisina erityisesti pienituloisille ja vuorotyöläisille, joilla ei ole toimivaa joukkoliikenneyhteyttä. Laadi viranomaiselle osoitettu lausunto ruuhkamaksujen vaikutuksista ja toteutusehdoista.",
+  "bulletsFi": [
+    "Arvioi ruuhkamaksujen mahdollisia hyötyjä ilmaston, ilmanlaadun ja liikennejärjestelmän tehokkuuden kannalta.",
+    "Tarkastele kriittisesti maksujen alueellisia ja sosiaalisia jakautumisvaikutuksia.",
+    "Esitä selkeät reunaehdot, kuten poikkeukset tai joukkoliikenteen vahvistaminen, joiden avulla malli olisi oikeudenmukainen."
+  ],
+  "rubricFocus": [
+    "Formal consultation-statement register fitting municipal/state transport reviews",
+    "Integrates environmental efficiency with distributional equity analysis",
+    "Defines concrete mitigation mechanisms and clear implementation conditions"
+  ],
+  "source": "RealFinnish"
+}

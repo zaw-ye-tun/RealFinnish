@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-27",
+  "level": "Ylin taso",
+  "taskNumber": 27,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Food Systems and Agriculture",
+    "my": "စားနပ်ရိက္ခာစနစ်နှင့် စိုက်ပျိုးရေး"
+  },
+  "taskType": {
+    "en": "Formal Policy Proposal",
+    "my": "တရားဝင် မူဝါဒဆိုင်ရာ အဆိုပြုလွှာ"
+  },
+  "title": {
+    "fi": "Kotimaisen ruoantuotannon huoltovarmuus ja kestävyysmurros",
+    "en": "Food Security and Sustainability in Domestic Agriculture",
+    "my": "ပြည်တွင်းစိုက်ပျိုးရေးတွင် စားနပ်ရိက္ခာဖူလုံမှုနှင့် ရေရှည်တည်တံ့သော အသွင်ကူးပြောင်းမှု"
+  },
+  "promptFi": "Geopoliittiset kriisit ja sään ääri-ilmiöt ovat osoittaneet, kuinka haavoittuvia kansainväliset elintarvikeketjut ovat. Samaan aikaan maataloudelta odotetaan sekä kotimaisen huoltovarmuuden turvaamista että merkittäviä päästövähennyksiä ja ravinteiden kierrätystä. Monille maatiloille näiden vaatimusten yhdistäminen on kuitenkin taloudellisesti ylivoimaista heikon kannattavuuden vuoksi. Laadi päättäjille suunnattu muodollinen linjausesitys kestävän ja kannattavan ruoantuotannon turvaamiseksi.",
+  "bulletsFi": [
+    "Perustele, miksi ruoantuotannon kannattavuus ja ilmastokestävyys tulee nähdä toisiaan täydentävinä eikä vastakkaisina tavoitteina.",
+    "Arvioi kriittisesti, millaisia esteitä viljelijöiden siirtymisellä vähäpäästöisempiin menetelmiin on.",
+    "Esitä konkreettisia ohjauskeinoja (esimerkiksi tukipolitiikka, kaupan hinnoittelu tai tutkimusyhteistyö) murroksen vauhdittamiseksi."
+  ],
+  "rubricFocus": [
+    "Formal policy-proposal voice addressing systemic agricultural economics",
+    "Balances food-security imperatives with environmental transition burdens",
+    "Proposes concrete institutional and market-level policy instruments"
+  ],
+  "source": "RealFinnish"
+}

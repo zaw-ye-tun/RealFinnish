@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-21",
+  "level": "Keskitaso",
+  "taskNumber": 21,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Finance & digitalization",
+    "my": "ဘဏ္ဍာရေးနှင့် ဒစ်ဂျစ်တယ်အသွင်ကူးပြောင်းရေး"
+  },
+  "taskType": {
+    "en": "Opinion piece",
+    "my": "အမြင်သဘောထား ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Käteisen rahan katoaminen – etu vai ongelma?",
+    "en": "The disappearance of cash – benefit or problem?",
+    "my": "ငွေသားအသုံးပြုမှု ပျောက်ကွယ်လာခြင်း – အားသာချက်လော ပြဿနာလော"
+  },
+  "promptFi": "Monet kaupat ja kahvilat eivät enää ota vastaan käteistä rahaa, vaan suosivat kortti- ja mobiilimaksuja. Muutos on tehnyt maksamisesta nopeampaa, mutta osa ihmisistä on huolissaan häiriötilanteista ja niiden asemasta, joilla ei ole digitaalisia maksuvälineitä. Kirjoita mielipidekirjoitus käteisen tulevaisuudesta.",
+  "bulletsFi": [
+    "Kerro, mitä hyötyjä kortti- ja mobiilimaksamisessa on arjessa.",
+    "Pohdi, keille käteisettömyys voi aiheuttaa vaikeuksia tai riskejä.",
+    "Esitä oma kantasi: pitäisikö käteisen rahan säilyä maksuvälineenä myös tulevaisuudessa? Perustele."
+  ],
+  "rubricFocus": [
+    "Balanced B1–B2 opinion writing weighing convenience against accessibility",
+    "Addresses vulnerable groups or technical outage risks clearly",
+    "States and defends a clear concluding stance with logical connectors"
+  ],
+  "source": "RealFinnish"
+}

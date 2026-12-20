@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-17",
+  "level": "Perustaso",
+  "taskNumber": 17,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Transport & Lost Property",
+    "my": "သယ်ယူပို့ဆောင်ရေးနှင့် ပျောက်ဆုံးပစ္စည်းများ"
+  },
+  "taskType": {
+    "en": "Short Inquiry",
+    "my": "တိုတောင်းသော စုံစမ်းမေးမြန်းစာ"
+  },
+  "title": {
+    "fi": "Kadonnut reppu bussissa",
+    "en": "Lost Backpack on the Bus",
+    "my": "ဘတ်စ်ကားပေါ်တွင် ကျန်ခဲ့သော ကျောပိုးအိတ်"
+  },
+  "promptFi": "Unohdit eilen reppusi bussiin matkalla kotiin. Kirjoita lyhyt viesti paikallisliikenteen löytötavarapalveluun ja kysy, onko reppu löytynyt.",
+  "bulletsFi": [
+    "Kerro bussin numero ja mihin aikaan matkustit",
+    "Kuvaile, minkä värinen ja millainen reppu on",
+    "Mainitse, mitä repun sisällä oli",
+    "Anna puhelinnumerosi tai sähköpostiosoitteesi"
+  ],
+  "rubricFocus": [
+    "Clear, polite inquiry addressed to lost-and-found service",
+    "Provides bus number, time, backpack description, contents, and contact info",
+    "Correct basic past-tense verbs and descriptive adjectives"
+  ],
+  "source": "RealFinnish"
+}

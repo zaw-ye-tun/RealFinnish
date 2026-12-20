@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-13",
+  "level": "Perustaso",
+  "taskNumber": 13,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Library & Reading",
+    "my": "စာကြည့်တိုက်နှင့် စာဖတ်ခြင်း"
+  },
+  "taskType": {
+    "en": "Short Inquiry Email",
+    "my": "တိုတောင်းသော စုံစမ်းမေးမြန်းစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Kysymys kirjastolle kadonneesta kirjasta",
+    "en": "Asking the Library About a Lost Book",
+    "my": "ပျောက်ဆုံးသွားသော စာအုပ်အတွက် စာကြည့်တိုက်သို့ မေးမြန်းစာ"
+  },
+  "promptFi": "Lainaamasi kirjaston kirja on kadonnut, eikä sitä löydy kotoa. Kirjoita lyhyt sähköposti kirjastolle. Kerro tilanteesta ja kysy, miten sinun pitää toimia.",
+  "bulletsFi": [
+    "Kerro kirjan nimi ja milloin sen eräpäivä on",
+    "Selitä lyhyesti, että olet hukannut kirjan",
+    "Kysy, pitääkö sinun maksaa kirja vai voitko ostaa uuden tilalle",
+    "Anna lopuksi nimesi ja yhteystietosi"
+  ],
+  "rubricFocus": [
+    "Polite, clear email opening and closing suitable for a public library",
+    "Includes book title, due date, loss explanation, and question about fee or replacement",
+    "Simple, accurate A1–A2 sentences with contact details provided"
+  ],
+  "source": "RealFinnish"
+}

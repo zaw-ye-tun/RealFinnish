@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-15",
+  "level": "Ylin taso",
+  "taskNumber": 15,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Immigration and Labour Market",
+    "my": "ရွှေ့ပြောင်းနေထိုင်မှုနှင့် အလုပ်သမားဈေးကွက်"
+  },
+  "taskType": {
+    "en": "Opinion Column",
+    "my": "အမြင်ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Kansainvälisen työvoiman houkuttelu ja kotoutuminen",
+    "en": "Attracting International Talent and Integration Bottlenecks",
+    "my": "နိုင်ငံတကာ ကျွမ်းကျင်လုပ်သားများ ဆွဲဆောင်ခြင်းနှင့် ပေါင်းစည်းနေထိုင်မှု အတားအဆီးများ"
+  },
+  "promptFi": "Suomen huoltosuhteen heikkeneminen edellyttää laajaa yksimielisyyttä siitä, että työperäistä maahanmuuttoa tarvitaan talouskasvun ja hyvinvointipalveluiden turvaamiseksi. Samaan aikaan kansainväliset osaajat raportoivat usein pitkäkestoisista lupaprosesseista, tiukoista kielivaatimuksista sekä haasteista työyhteisöihin pääsemisessä. Toisaalta osa keskustelijoista varoittaa, että kynnysten liiallinen madaltaminen voi heikentää kotoutumisen laatua ja lisätä työmarkkinoiden eriarvoisuutta. Kirjoita valtakunnalliseen lehteen analyyttinen kolumni siitä, miten Suomi voi yhdistää vetovoiman ja kestävän kotoutumisen.",
+  "bulletsFi": [
+    "Erittele keskeisiä rakenteellisia esteitä, jotka heikentävät kansainvälisten osaajien työllistymistä ja maahan jäämistä.",
+    "Arvioi kriittisesti näkemystä, jonka mukaan työmarkkinakynnyksen madaltaminen voisi johtaa kotoutumisen heikkenemiseen.",
+    "Esitä punnittu johtopäätös siitä, millainen vastuunjako valtion, työnantajien ja oppilaitosten välillä tuottaisi kestävimmän lopputuloksen."
+  ],
+  "rubricFocus": [
+    "Sharp, articulate column style synthesizing economic and social dimensions",
+    "Critically evaluates both integration bottlenecks and labour-market safeguards",
+    "Precise formal vocabulary, nuanced hedging, and persuasive concluding synthesis"
+  ],
+  "source": "RealFinnish"
+}

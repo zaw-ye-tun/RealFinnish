@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-14",
+  "level": "Ylin taso",
+  "taskNumber": 14,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Public Health and Funding",
+    "my": "အများပြည်သူကျန်းမာရေးနှင့် ဘဏ္ဍာငွေခွဲဝေမှု"
+  },
+  "taskType": {
+    "en": "Formal Policy Proposal",
+    "my": "တရားဝင် မူဝါဒဆိုင်ရာ အဆိုပြုလွှာ"
+  },
+  "title": {
+    "fi": "Ennaltaehkäisevä terveydenhuolto hyvinvointialueilla",
+    "en": "Preventive Healthcare Under Regional Budget Constraints",
+    "my": "ဒေသန္တရဘတ်ဂျက် ကန့်သတ်ချက်များအောက်မှ ကြိုတင်ကာကွယ်ရေး ကျန်းမာရေးစောင့်ရှောက်မှု"
+  },
+  "promptFi": "Hyvinvointialueiden alijäämät pakottavat päättäjiä etsimään säästöjä samalla, kun väestön ikääntyminen ja mielenterveysongelmat lisäävät palvelutarvetta. Terveysalan asiantuntijat ovat toistuvasti korostaneet, että varhainen tuki ja ennaltaehkäisevä terveydenhuolto hillitsevät kustannuksia pitkällä aikavälillä. Päättäjät kuitenkin joutuvat tasapainoilemaan välittömien hoitojonojen ja tulevaisuuteen kohdistuvien investointien välillä. Laadi hyvinvointialueen päättäjille suunnattu muodollinen linjausesitys ennaltaehkäisevän työn asemasta tiukassa taloustilanteessa.",
+  "bulletsFi": [
+    "Perustele, miksi ennaltaehkäisevien palveluiden karsiminen voi pitkällä aikavälillä lisätä sekä inhimillisiä että taloudellisia kustannuksia.",
+    "Käsittele realistisesti sitä, miksi akuuttien hoitojonojen purkaminen kilpailee samoista rajallisista resursseista.",
+    "Esitä konkreettinen rahoitus- ja yhteistyömalli, jolla ennaltaehkäisevää työtä voidaan turvata ilman kohtuuttomia leikkauksia perustasolta."
+  ],
+  "rubricFocus": [
+    "Authoritative policy-proposal tone suitable for regional decision-makers",
+    "Balances long-term preventive ROI against immediate acute-care pressures",
+    "Clear institutional recommendations with precise healthcare and fiscal terminology"
+  ],
+  "source": "RealFinnish"
+}

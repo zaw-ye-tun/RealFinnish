@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-23",
+  "level": "Ylin taso",
+  "taskNumber": 23,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Education and Equal Opportunity",
+    "my": "ပညာရေးနှင့် တန်းတူအခွင့်အရေး"
+  },
+  "taskType": {
+    "en": "Argumentative Essay",
+    "my": "ကျိုးကြောင်းပြ စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Korkeakoulujen todistusvalinta ja koulutuksellinen tasa-arvo",
+    "en": "Certificate-Based University Admissions and Educational Equity",
+    "my": "အထက်တန်းအောင်လက်မှတ်အမှတ်ဖြင့် တက္ကသိုလ်ဝင်ခွင့်ရွေးချယ်မှုနှင့် ပညာရေးတန်းတူညီမျှမှု"
+  },
+  "promptFi": "Korkeakoulujen opiskelijavalinnoissa on viime vuosina lisätty ylioppilastodistukseen perustuvan valinnan osuutta pääsykokeiden kustannuksella. Uudistuksen kannattajien mukaan se lyhentää välivuosia, vähentää kalliiden valmennuskurssien merkitystä ja ohjaa nuoria aiemmin työelämään. Kriitikot kuitenkin varoittavat, että järjestelmä kasvattaa lukiolaisten suorituspaineita ja heikentää mahdollisuuksia korjata opintopolkua myöhemmin elämässä. Laadi koulutuspoliittinen argumentoiva essee, jossa arvioit todistusvalinnan vaikutuksia koulutukselliseen tasa-arvoon.",
+  "bulletsFi": [
+    "Analysoi todistusvalinnan hyötyjä ja haittoja eri taustoista tulevien hakijoiden näkökulmasta.",
+    "Arvioi kriittisesti pääsykokeiden ja valmennuskurssien merkitystä koskevia vastaväitteitä.",
+    "Esitä perusteltu johtopäätös siitä, millainen valintajärjestelmä turvaisi parhaiten sekä tehokkuuden että toisen mahdollisuuden."
+  ],
+  "rubricFocus": [
+    "Nuanced equity analysis comparing exam-based and certificate-based admissions",
+    "Engages counterarguments around prep courses, late bloomers, and stress",
+    "Formal academic Finnish with cohesive transitions and precise policy terms"
+  ],
+  "source": "RealFinnish"
+}

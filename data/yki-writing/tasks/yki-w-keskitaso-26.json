@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-26",
+  "level": "Keskitaso",
+  "taskNumber": 26,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Workplace & team culture",
+    "my": "လုပ်ငန်းခွင်နှင့် အသင်းအဖွဲ့ယဉ်ကျေးမှု"
+  },
+  "taskType": {
+    "en": "Semi-formal workplace proposal",
+    "my": "လုပ်ငန်းခွင် အကြံပြုစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Ehdotus työpaikan yhteisestä hyvinvointipäivästä",
+    "en": "Proposal for a workplace well-being day",
+    "my": "လုပ်ငန်းခွင် ကျန်းမာပျော်ရွှင်ရေးနေ့ ပြုလုပ်ရန် အကြံပြုစာ"
+  },
+  "promptFi": "Työpaikallasi on ollut kiireinen kevät, ja monilla työntekijöillä on ollut paljon stressiä. Lisäksi tiimiin on tullut uusia ihmisiä, jotka eivät vielä tunne toisiaan kunnolla. Kirjoita esihenkilöllesi ehdotus yhteisen hyvinvointi- tai virkistyspäivän järjestämisestä.",
+  "bulletsFi": [
+    "Perustele, miksi yhteinen hyvinvointipäivä olisi juuri nyt tarpeellinen.",
+    "Ehdota konkreettista ohjelmaa (esimerkiksi liikuntaa, luontoretki, yhteinen lounas tai työpaja).",
+    "Huomioi, miten päivä saataisiin sopimaan erilaisille työntekijöille ja työvuoroille.",
+    "Tarjoudu auttamaan järjestelyissä tai kyselyn tekemisessä."
+  ],
+  "rubricFocus": [
+    "Positive, persuasive semi-formal workplace email register",
+    "Connects stress relief and team bonding to concrete activity ideas",
+    "Shows practical thought for inclusivity and scheduling constraints"
+  ],
+  "source": "RealFinnish"
+}

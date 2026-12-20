@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-13",
+  "level": "Ylin taso",
+  "taskNumber": 13,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Energy Policy and Security",
+    "my": "စွမ်းအင်မူဝါဒနှင့် လုံခြုံရေး"
+  },
+  "taskType": {
+    "en": "Analytical Essay",
+    "my": "ခွဲခြမ်းစိတ်ဖြာ စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Energiantuotannon omavaraisuus ja vihreä siirtymä",
+    "en": "Energy Self-Sufficiency and the Green Transition",
+    "my": "စွမ်းအင်ဖူလုံမှုနှင့် စိမ်းလန်းသော အသွင်ကူးပြောင်းမှု"
+  },
+  "promptFi": "Euroopan turvallisuusympäristön muutos ja ilmastokriisi ovat nostaneet energiantuotannon omavaraisuuden ja toimitusvarmuuden poliittisen keskustelun ytimeen. Monet asiantuntijat painottavat uusiutuvan energian, kuten tuuli- ja aurinkovoiman, nopeaa rakentamista riippuvuuden vähentämiseksi fossiilisesta tuontienergiasta. Kriitikot kuitenkin huomauttavat, että sääriippuvaisen tuotannon kasvu edellyttää merkittäviä säätövoima- ja sähköverkkoinvestointeja eikä yksin takaa vakaata hintaa kuluttajille. Laadi yhteiskunnalliseen julkaisuun analyyttinen essee, jossa punnitset omavaraisuustavoitteen ja vihreän siirtymän välistä suhdetta. Tekstiltä edellytetään jäsenneltyä argumentointia, vastaväitteiden kriittistä arviointia sekä perusteltua johtopäätöstä.",
+  "bulletsFi": [
+    "Analysoi, miten energiantuotannon omavaraisuus ja päästövähennykset voivat joko tukea toisiaan tai ajautua ristiriitaan.",
+    "Arvioi kriittisesti sääriippuvaisen energian kasvuun liittyviä teknisiä ja taloudellisia vastaväitteitä.",
+    "Esitä perusteltu näkemys siitä, millainen energiapoliittinen kokonaisuus turvaa parhaiten sekä ilmastotavoitteet että huoltovarmuuden."
+  ],
+  "rubricFocus": [
+    "Nuanced evaluation of synergies and tensions between climate policy and energy security",
+    "Substantive engagement with grid-stability, cost, and intermittency counterarguments",
+    "Formal analytical Finnish with precise energy-policy vocabulary and cohesive flow"
+  ],
+  "source": "RealFinnish"
+}

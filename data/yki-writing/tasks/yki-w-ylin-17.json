@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-17",
+  "level": "Ylin taso",
+  "taskNumber": 17,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Data Privacy and Digital Governance",
+    "my": "ဒေတာကိုယ်ရေးလုံခြုံမှုနှင့် ဒစ်ဂျစ်တယ်အုပ်ချုပ်ရေး"
+  },
+  "taskType": {
+    "en": "Formal Response Statement",
+    "my": "တရားဝင် သဘောထားတုံ့ပြန်ချက် စာတမ်း"
+  },
+  "title": {
+    "fi": "Lausunto julkisen datan hyödyntämisestä tekoälypalveluissa",
+    "en": "Statement on Using Public-Sector Data for AI Services",
+    "my": "အများပြည်သူဆိုင်ရာ ဒေတာများကို ဉာဏ်ရည်တုဝန်ဆောင်မှုများတွင် အသုံးပြုခြင်းဆိုင်ရာ သဘောထားထုတ်ပြန်ချက်"
+  },
+  "promptFi": "Valtionhallinnossa valmistellaan linjausta, joka laajentaisi julkisen sektorin tietovarantojen hyödyntämistä tekoälypohjaisten palveluiden kehittämisessä ja tutkimuksessa. Hankkeen puolustajat katsovat, että laadukas data mahdollistaa tuottavammat julkiset palvelut ja vahvistaa Suomen kansainvälistä kilpailukykyä. Tietosuojaviranomaiset ja kansalaisjärjestöt ovat kuitenkin ilmaisseet huolensa yksityisyyden suojan rapautumisesta, käyttötarkoitussidonnaisuuden hämärtymisestä sekä kansalaisten luottamuksen heikkenemisestä. Kirjoita lausunto, jossa arvioit ehdotusta oikeudellisesta, eettisestä ja yhteiskunnallisesta näkökulmasta.",
+  "bulletsFi": [
+    "Tarkastele, millaisia hyötyjä ja perusoikeuksellisia riskejä julkisen datan laajempaan hyödyntämiseen liittyy.",
+    "Arvioi kriittisesti, riittävätkö pelkkä anonymisointi ja tekniset suojatoimet turvaamaan kansalaisten luottamuksen.",
+    "Esitä selkeitä reunaehtoja tai valvontamekanismeja, joiden täyttyessä hanke olisi yhteiskunnallisesti hyväksyttävä."
+  ],
+  "rubricFocus": [
+    "Formal institutional response-statement style matching public consultation norms",
+    "Balances innovation and efficiency benefits against privacy and trust risks",
+    "Articulates concrete governance, transparency, and oversight safeguards"
+  ],
+  "source": "RealFinnish"
+}

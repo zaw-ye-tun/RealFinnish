@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-keskitaso-31",
+  "level": "Keskitaso",
+  "taskNumber": 31,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Health & seasonal well-being",
+    "my": "ကျန်းမာရေးနှင့် ရာသီအလိုက် ကိုယ်စိတ်ကျန်းမာရေး"
+  },
+  "taskType": {
+    "en": "Reflective opinion article",
+    "my": "ကိုယ်တွေ့နှင့် အမြင်သဘောထား ဆောင်းပါး"
+  },
+  "title": {
+    "fi": "Miten pitää huolta jaksamisesta pimeänä vuodenaikana?",
+    "en": "How to look after your well-being during the dark winter months?",
+    "my": "မှောင်မိုက်သော ဆောင်းရာသီကာလတွင် ကိုယ်စိတ်ကျန်းမာမှုကို မည်သို့ဂရုစိုက်မည်နည်း"
+  },
+  "promptFi": "Suomen pitkä ja pimeä syksy sekä talvi tuntuvat monien arjessa väsymyksenä ja mielialan laskuna. Lehdessä tai blogissa pyydetään lukijoita jakamaan kokemuksiaan ja vinkkejään pimeässä vuodenajassa jaksamiseen. Kirjoita pohdiskeleva ja kannustava teksti aiheesta.",
+  "bulletsFi": [
+    "Kuvaile, miten pimeä vuodenaika vaikuttaa sinun tai muiden ihmisten arkeen ja energiaan.",
+    "Kerro 2–3 hyväksi havaittua tapaa, jotka auttavat jaksamaan (esimerkiksi ulkoilu, liikunta, uni tai ystävien tapaaminen).",
+    "Pohdi, miten työpaikat tai koulut voisivat huomioida pimeän ajan paremmin."
+  ],
+  "rubricFocus": [
+    "Engaging, relatable reflective article blending personal experience and advice",
+    "Explains seasonal fatigue clearly and shares concrete coping strategies",
+    "Extends reflection constructively to workplace or school practices"
+  ],
+  "source": "RealFinnish"
+}

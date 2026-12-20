@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-perustaso-18",
+  "level": "Perustaso",
+  "taskNumber": 18,
+  "durationMinutes": 15,
+  "minWords": 30,
+  "maxWords": 60,
+  "topic": {
+    "en": "Free Time & Friends",
+    "my": "အားလပ်ချိန်နှင့် သူငယ်ချင်းများ"
+  },
+  "taskType": {
+    "en": "Informal Message",
+    "my": "သူငယ်ချင်းထံ ပေးစာတို"
+  },
+  "title": {
+    "fi": "Kutsu lenkille ja kahville",
+    "en": "Inviting a Friend for a Walk and Coffee",
+    "my": "လမ်းလျှောက်ပြီး ကော်ဖီသောက်ရန် သူငယ်ချင်းကို ဖိတ်ခေါ်စာ"
+  },
+  "promptFi": "Et ole nähnyt ystävääsi Saria vähään aikaan. Kirjoita hänelle lyhyt viesti ja kutsu hänet tällä viikolla kävelylle ja kahville.",
+  "bulletsFi": [
+    "Kysy, mitä ystävällesi kuuluu",
+    "Ehdota päivää ja kellonaikaa tapaamiselle",
+    "Kerro, minne voisitte mennä kävelemään ja kahville",
+    "Kysy, sopiiko suunnitelma hänelle"
+  ],
+  "rubricFocus": [
+    "Friendly, natural informal tone suitable for a close friend",
+    "Suggests a concrete day, time, and meeting place",
+    "Uses simple question forms and everyday invitation phrases"
+  ],
+  "source": "RealFinnish"
+}

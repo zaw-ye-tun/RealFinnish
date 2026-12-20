@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-31",
+  "level": "Ylin taso",
+  "taskNumber": 31,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Workplace Equality and Governance",
+    "my": "လုပ်ငန်းခွင်တန်းတူညီမျှမှုနှင့် အုပ်ချုပ်ရေး"
+  },
+  "taskType": {
+    "en": "Strategic Recommendation Memo",
+    "my": "မဟာဗျူဟာမြောက် အကြံပြုချက် မှတ်တမ်း"
+  },
+  "title": {
+    "fi": "Muistio palkka-avoimuuden toteuttamisesta asiantuntijaorganisaatiossa",
+    "en": "Strategic Memo on Implementing Pay Transparency",
+    "my": "ပညာရှင်အဖွဲ့အစည်းများတွင် လစာပွင့်လင်းမြင်သာမှု အကောင်အထည်ဖော်ရေး မဟာဗျူဟာမှတ်တမ်း"
+  },
+  "promptFi": "EU:n palkka-avoimuusdirektiivi velvoittaa organisaatioita lisäämään palkkauksen läpinäkyvyyttä ja puuttumaan perusteettomiin palkkaeroihin. Organisaatiossasi johto suhtautuu muutokseen varovaisesti peläten sisäistä tyytymättömyyttä, yksityisyyden suojan ongelmia ja hallinnollisen työn kasvua. Osa henkilöstöstä sen sijaan pitää avoimuutta välttämättömänä luottamuksen ja tasa-arvon vahvistamiseksi. Laadi johdolle suunnattu strateginen suositusmuistio palkka-avoimuuden hallitusta toteuttamisesta.",
+  "bulletsFi": [
+    "Analysoi palkka-avoimuuden strategisia hyötyjä sekä organisaatiossa herääviä huolia.",
+    "Arvioi kriittisesti, miten yksityisyys ja sisäinen luottamus voidaan sovittaa yhteen läpinäkyvyysvaatimusten kanssa.",
+    "Esitä vaiheittainen toimeenpanosuunnitelma ja viestintäperiaatteet siirtymävaiheeseen."
+  ],
+  "rubricFocus": [
+    "Executive strategic-memo register with sharp analytical clarity",
+    "Addresses cultural resistance, privacy concerns, and administrative load",
+    "Presents a realistic phased rollout and communication strategy"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "yki-w-keskitaso-28",
+  "level": "Keskitaso",
+  "taskNumber": 28,
+  "durationMinutes": 18,
+  "minWords": 80,
+  "maxWords": 150,
+  "topic": {
+    "en": "Housing & relocation",
+    "my": "အိမ်ရာနှင့် နေရာပြောင်းရွှေ့ခြင်း"
+  },
+  "taskType": {
+    "en": "Informal advice email to a friend",
+    "my": "သူငယ်ချင်းထံ အကြံပေးစာ (အီးမေးလ်)"
+  },
+  "title": {
+    "fi": "Neuvo ystävälle vuokra-asunnon etsimisestä Suomessa",
+    "en": "Advice to a friend looking for a rental apartment in Finland",
+    "my": "ဖင်လန်တွင် အငှားအိမ်ရှာနေသော သူငယ်ချင်းထံ အကြံပေးစာ"
+  },
+  "promptFi": "Ystäväsi on muuttamassa Suomeen opiskelun tai työn vuoksi ja etsii ensimmäistä vuokra-asuntoaan. Hän ei tiedä, mistä asuntoja kannattaa hakea tai mihin vuokrasopimuksessa täytyy kiinnittää huomiota. Kirjoita hänelle hyödyllinen ja ystävällinen sähköposti.",
+  "bulletsFi": [
+    "Kerro, mistä palveluista tai kanavista vuokra-asuntoja kannattaa etsiä.",
+    "Neuvo, mitä asioita asunnon näytössä ja vuokrasopimuksessa pitää tarkistaa (esimerkiksi vuokravakuus, vesi, sähkö ja irtisanomisaika).",
+    "Varoita lyhyesti mahdollisista huijauksista tai kiireen tuomista riskeistä.",
+    "Tarjoudu auttamaan hakemusten tai ilmoitusten lukemisessa."
+  ],
+  "rubricFocus": [
+    "Friendly, reassuring informal advice register",
+    "Covers practical Finnish rental norms (deposit, utilities, notice period, viewing)",
+    "Well-organized paragraphs with clear linking expressions"
+  ],
+  "source": "RealFinnish"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-21",
+  "level": "Ylin taso",
+  "taskNumber": 21,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Transport and Regional Equity",
+    "my": "သယ်ယူပို့ဆောင်ရေးနှင့် ဒေသတွင်းတန်းတူညီမျှမှု"
+  },
+  "taskType": {
+    "en": "Strategic Recommendation Memo",
+    "my": "မဟာဗျူဟာမြောက် အကြံပြုချက် မှတ်တမ်း"
+  },
+  "title": {
+    "fi": "Muistio raideliikenneinvestoinneista ja alueellisesta saavutettavuudesta",
+    "en": "Strategic Memo on Rail Investments and Regional Accessibility",
+    "my": "ရထားလမ်းရင်းနှီးမြှုပ်နှံမှုနှင့် ဒေသတွင်း လမ်းပန်းဆက်သွယ်ရေး လက်လှမ်းမီမှုဆိုင်ရာ မဟာဗျူဟာမှတ်တမ်း"
+  },
+  "promptFi": "Liikennepoliittisessa päätöksenteossa joudutaan valitsemaan suurten, kasvukeskuksia yhdistävien ratahankkeiden ja olemassa olevan rataverkon korjausvelan hoitamisen välillä. Suurten hankkeiden kannattajat perustelevat investointeja työmarkkina-alueiden laajenemisella, päästövähennyksillä ja kansainvälisillä yhteyksillä. Arvostelijat sen sijaan korostavat miljardiluokan kustannusriskejä sekä sitä, että keskittyminen muutamaan päärataan heikentää maakuntien saavutettavuutta ja elinkeinoelämän kilpailukykyä. Laadi liikenneministeriölle suunnattu strateginen suositusmuistio investointien priorisoinnista.",
+  "bulletsFi": [
+    "Vertaile suurten ratahankkeiden ja olemassa olevan infrastruktuurin kunnossapidon taloudellisia sekä ilmastollisia vaikutuksia.",
+    "Arvioi kriittisesti alueelliseen oikeudenmukaisuuteen ja kustannusriskeihin liittyviä vasta-argumentteja.",
+    "Esitä selkeä priorisointimalli ja päätöksenteon kriteerit tuleville hallituskausille."
+  ],
+  "rubricFocus": [
+    "Crisp, executive strategic-memo tone suitable for ministry-level policy",
+    "Substantive trade-off analysis between flagship projects and maintenance backlog",
+    "Clear prioritization criteria backed by cohesive, precise administrative Finnish"
+  ],
+  "source": "RealFinnish"
+}

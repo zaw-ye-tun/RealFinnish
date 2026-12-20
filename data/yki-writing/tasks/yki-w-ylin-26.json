@@ -1,0 +1,33 @@
+{
+  "id": "yki-w-ylin-26",
+  "level": "Ylin taso",
+  "taskNumber": 26,
+  "durationMinutes": 20,
+  "minWords": 160,
+  "maxWords": 250,
+  "topic": {
+    "en": "Social Security and Labour Market",
+    "my": "လူမှုဖူလုံရေးနှင့် အလုပ်သမားဈေးကွက်"
+  },
+  "taskType": {
+    "en": "Analytical Essay",
+    "my": "ခွဲခြမ်းစိတ်ဖြာ စာစီစာကုံး"
+  },
+  "title": {
+    "fi": "Perustulo ja sosiaaliturvan uudistaminen muuttuvassa työelämässä",
+    "en": "Basic Income and Welfare Reform in a Changing Labour Market",
+    "my": "ပြောင်းလဲနေသော အလုပ်သမားဈေးကွက်တွင် အခြေခံဝင်ငွေနှင့် လူမှုဖူလုံရေး ပြုပြင်ပြောင်းလဲမှု"
+  },
+  "promptFi": "Epätyypillisten työsuhteiden, itsensätyöllistämisen ja automaation yleistyessä perinteinen sosiaaliturvajärjestelmä on joutunut uudelleenarvioinnin kohteeksi. Vastikkeettoman perustulon kannattajat näkevät sen keinona purkaa kannustinloukkuja, vähentää byrokratiaa ja lisätä kansalaisten turvallisuudentunnetta. Vastustajat sen sijaan korostavat korkeita rahoituskustannuksia, verotuksen kiristymistä sekä huolta työhön osallistumisen vähenemisestä. Kirjoita analyyttinen essee perustulon mahdollisuuksista ja rajoituksista suomalaisessa hyvinvointivaltiossa.",
+  "bulletsFi": [
+    "Analysoi, millaisiin nykyisen sosiaaliturvan rakenteellisiin ongelmiin perustulo pyrkii vastaamaan.",
+    "Arvioi kriittisesti perustuloon liittyviä julkistaloudellisia ja työllisyyspoliittisia vasta-argumentteja.",
+    "Esitä punnittu näkemys siitä, olisiko perustulo vai asteittainen yleistukimalli kestävämpi ratkaisu."
+  ],
+  "rubricFocus": [
+    "Analytical treatment of welfare incentives, fiscal trade-offs, and labour shifts",
+    "Critically evaluates both universal basic income and targeted reform alternatives",
+    "Cohesive formal Finnish with precise economic and social-policy lexicon"
+  ],
+  "source": "RealFinnish"
+}
