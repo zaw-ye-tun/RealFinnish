@@ -216,10 +216,7 @@ const realFinnishAI = (() => {
 
     if (config.provider === "gemini") {
       const cleanKey = String(config.apiKey || "").trim();
-      const baseUrl = cleanKey.startsWith("AQ.")
-        ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(model)}:generateContent`
-        : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-      const url = `${baseUrl}?key=${encodeURIComponent(cleanKey)}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
       const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
