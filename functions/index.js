@@ -7,11 +7,11 @@ admin.initializeApp();
 const db = admin.firestore();
 
 const GEMINI_API_KEY = defineSecret("GEMINI_API_KEY");
-const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
+const MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const DAILY_USER_LIMIT = Number(process.env.DAILY_USER_LIMIT || 20);
 const DAILY_GLOBAL_LIMIT = Number(process.env.DAILY_GLOBAL_LIMIT || 2000);
-const WRITING_LIGHT_MODEL = process.env.WRITING_LIGHT_MODEL || "gemini-2.5-flash-lite";
-const WRITING_SMART_MODEL = process.env.WRITING_SMART_MODEL || "gemini-2.5-flash";
+const WRITING_LIGHT_MODEL = process.env.WRITING_LIGHT_MODEL || "gemini-3.5-flash-lite";
+const WRITING_SMART_MODEL = process.env.WRITING_SMART_MODEL || "gemini-3.5-flash";
 const WRITING_DAILY_USER_LIMIT = Number(process.env.WRITING_DAILY_USER_LIMIT || 3);
 const WRITING_MONTHLY_GLOBAL_LIMIT = Number(process.env.WRITING_MONTHLY_GLOBAL_LIMIT || 4000);
 const WRITING_MAX_CHARS = {

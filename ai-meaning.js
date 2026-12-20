@@ -16,11 +16,10 @@ const realFinnishAI = (() => {
     },
     gemini: {
       name: "Google Gemini",
-      defaultModel: "gemini-2.5-flash-lite",
+      defaultModel: "gemini-3.5-flash-lite",
       models: [
-        { value: "", label: "Recommended · gemini-2.5-flash-lite" },
-        { value: "gemini-2.5-flash", label: "gemini-2.5-flash" },
-        { value: "gemini-2.0-flash", label: "gemini-2.0-flash" }
+        { value: "", label: "Recommended · gemini-3.5-flash-lite" },
+        { value: "gemini-3.5-flash", label: "gemini-3.5-flash" }
       ],
       keyPlaceholder: "AIza... or AQ...."
     },
