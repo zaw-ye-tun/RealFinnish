@@ -1,8 +1,8 @@
 {
   "counts": {
-    "Perustaso": 70,
-    "Keskitaso": 81,
-    "Ylin taso": 61
+    "Perustaso": 80,
+    "Keskitaso": 91,
+    "Ylin taso": 71
   },
   "levels": {
     "perustaso": [
@@ -495,6 +495,76 @@
         "title": "Kahvila Aurinkoisen lounasetu opiskelijoille",
         "source": "RealFinnish",
         "questionCount": 4
+      },
+      {
+        "id": "perustaso-71",
+        "level": "Perustaso",
+        "title": "Karkuteillä ollut koira löytyi puistosta",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "perustaso-72",
+        "level": "Perustaso",
+        "title": "Uimahallin huoltotauko elokuussa",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "perustaso-73",
+        "level": "Perustaso",
+        "title": "Viesti opettajalta retkipäivästä",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "perustaso-74",
+        "level": "Perustaso",
+        "title": "Taloyhtiön kevätsiivoustalkoot lauantaina",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "perustaso-75",
+        "level": "Perustaso",
+        "title": "Apteekin uudet aukioloajat syksyllä",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "perustaso-76",
+        "level": "Perustaso",
+        "title": "Kutsu ystävän muuttopäivään",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "perustaso-77",
+        "level": "Perustaso",
+        "title": "Kirjastoauton uusi pysäkki koulun edessä",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "perustaso-78",
+        "level": "Perustaso",
+        "title": "Ravintola Meren viikonloppubrunssi",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "perustaso-79",
+        "level": "Perustaso",
+        "title": "Ilmoitus kadonneista silmälaseista junassa",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "perustaso-80",
+        "level": "Perustaso",
+        "title": "Terveysaseman rokotuspäivä ilman ajanvarausta",
+        "source": "RealFinnish",
+        "questionCount": 5
       }
     ],
     "keskitaso": [
@@ -1064,6 +1134,76 @@
         "title": "Kansalaisopistojen kielikursseilla harjoitellaan arjen rohkeutta",
         "source": "RealFinnish",
         "questionCount": 4
+      },
+      {
+        "id": "keskitaso-82",
+        "level": "Keskitaso",
+        "title": "Mielipide: Sähköpotkulautojen pysäköintiin tarvitaan tiukemmat säännöt",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "keskitaso-83",
+        "level": "Keskitaso",
+        "title": "Yöjunien suosio kasvoi taas kesäkaudella",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "keskitaso-84",
+        "level": "Keskitaso",
+        "title": "Näin toimit sähkökatkon aikana kotona",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "keskitaso-85",
+        "level": "Keskitaso",
+        "title": "Työpaikan hiljainen tunti paransi tiimin keskittymistä",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "keskitaso-86",
+        "level": "Keskitaso",
+        "title": "Koirapuiston aitojen kunnostus jakaa asukkaiden mielipiteitä",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "keskitaso-87",
+        "level": "Keskitaso",
+        "title": "Miksi yhä useampi korjauttaa vanhat kenkänsä suutarilla?",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "keskitaso-88",
+        "level": "Keskitaso",
+        "title": "Mielipide: Kauppojen alennuskampanjat houkuttelevat turhaan ostamiseen",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "keskitaso-89",
+        "level": "Keskitaso",
+        "title": "Koulujen iltapäiväkerhot etsivät lisää ohjaajia",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "keskitaso-90",
+        "level": "Keskitaso",
+        "title": "Lähiömetsän luontopolku sai uudet pitkospuut ja opastaulut",
+        "source": "RealFinnish",
+        "questionCount": 5
+      },
+      {
+        "id": "keskitaso-91",
+        "level": "Keskitaso",
+        "title": "Etäkokousten kameraetiketti aiheuttaa työpaikoilla epävarmuutta",
+        "source": "RealFinnish",
+        "questionCount": 5
       }
     ],
     "ylin-taso": [
@@ -1493,6 +1633,76 @@
         "title": "Ikäystävällinen kaupunki hyödyttää lopulta jokaista sukupolvea",
         "source": "RealFinnish",
         "questionCount": 4
+      },
+      {
+        "id": "ylin-taso-62",
+        "level": "Ylin taso",
+        "title": "Asiakaspalvelun automatisointi siirtää työn kuluttajan harteille",
+        "source": "RealFinnish",
+        "questionCount": 6
+      },
+      {
+        "id": "ylin-taso-63",
+        "level": "Ylin taso",
+        "title": "Kulttuuriperinnön digitalisointi avaa arkistoja mutta luo uusia valintakysymyksiä",
+        "source": "RealFinnish",
+        "questionCount": 6
+      },
+      {
+        "id": "ylin-taso-64",
+        "level": "Ylin taso",
+        "title": "Lyhytvideokulttuuri muokkaa käsitystämme syventyvästä oppimisesta",
+        "source": "RealFinnish",
+        "questionCount": 6
+      },
+      {
+        "id": "ylin-taso-65",
+        "level": "Ylin taso",
+        "title": "Sääntelyn purkaminen ei automaattisesti lisää markkinoiden reilua kilpailua",
+        "source": "RealFinnish",
+        "questionCount": 6
+      },
+      {
+        "id": "ylin-taso-66",
+        "level": "Ylin taso",
+        "title": "Yksinäisyys ei ole pelkkä henkilökohtainen tunne vaan kansanterveyskysymys",
+        "source": "RealFinnish",
+        "questionCount": 6
+      },
+      {
+        "id": "ylin-taso-67",
+        "level": "Ylin taso",
+        "title": "Tieteellisen julkaisemisen määrälliset mittarit vääristävät tutkimuksen suuntaa",
+        "source": "RealFinnish",
+        "questionCount": 6
+      },
+      {
+        "id": "ylin-taso-68",
+        "level": "Ylin taso",
+        "title": "Kaupunkiluonnon arvo mitataan vasta silloin, kun helleaallot yleistyvät",
+        "source": "RealFinnish",
+        "questionCount": 6
+      },
+      {
+        "id": "ylin-taso-69",
+        "level": "Ylin taso",
+        "title": "Kriisitietoisuus ja arjen pelko kulkevat hienolla rajalla",
+        "source": "RealFinnish",
+        "questionCount": 6
+      },
+      {
+        "id": "ylin-taso-70",
+        "level": "Ylin taso",
+        "title": "Työelämän ikäsyrjintä kaventaa sekä yksilön että kansantalouden mahdollisuuksia",
+        "source": "RealFinnish",
+        "questionCount": 6
+      },
+      {
+        "id": "ylin-taso-71",
+        "level": "Ylin taso",
+        "title": "Julkisen keskustelun nopeutuminen heikentää kykyä muuttaa mieltään",
+        "source": "RealFinnish",
+        "questionCount": 6
       }
     ]
   }
