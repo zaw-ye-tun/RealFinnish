@@ -316,7 +316,7 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
 .word-card .trash-icon-button { margin-left: auto; }
 .action-3d-icon { width: 1.85rem; height: 1.85rem; display: block; }
 input, textarea, select { font: inherit; }
-#readScreen :is(input:not([type=range]), textarea, select),
+#readScreen :is(input:not([type=range]):not([type=radio]):not([type=checkbox]), textarea, select),
 #speakScreen :is(input, textarea, select), #libraryScreen input {
   min-height: 42px;
   padding: .52rem .6rem;
@@ -533,7 +533,7 @@ input, textarea, select { font: inherit; }
 .yki-question legend { float: left; width: 100%; padding: 0; margin: 0 0 .6rem; font-weight: 620; line-height: 1.45; }
 .yki-question > :not(legend) { clear: both; }
 .yki-option { display: flex; align-items: baseline; gap: .75rem; padding: .65rem 0; cursor: pointer; }
-.yki-option input { width: auto; flex: 0 0 auto; }
+.yki-option input { width: auto; flex: 0 0 auto; min-height: 0; padding: 0; }
 .yki-result { font-size: .9rem; }
 .yki-result p { margin: .7rem 0 0; }
 .yki-verdict { font-weight: 650; }
