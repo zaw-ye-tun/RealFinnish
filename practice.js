@@ -598,7 +598,6 @@
             <span id="readerTimerLabel">Reading timer</span>
             <span id="readerClock" class="tabular" role="timer" aria-labelledby="readerTimerLabel"></span>
           </div>
-          <button type="button" class="primary-button" id="toggleClock">Start timer</button>
         </div>`;
     html(read, `
       <div class="reader" id="reader">
@@ -648,13 +647,14 @@
       resumeFromLibrary = true;
       go("library");
     };
-    if (reading.limitMs > 0) {
-      setCopy($("#toggleClock"), reading.elapsed > 0 ? "Resume" : "Start timer");
+    const toggleClockBtn = $("#toggleClock");
+    if (toggleClockBtn) {
+      setCopy(toggleClockBtn, "Resume");
+      toggleClockBtn.onclick = () => {
+        if (reading.started === null) startReadingTimer();
+        else stopReadingTimer();
+      };
     }
-    $("#toggleClock").onclick = () => {
-      if (reading.started === null) startReadingTimer();
-      else stopReadingTimer();
-    };
     $("#readerType").onclick = () => {
       const panel = $("#readerSettings");
       panel.hidden = !panel.hidden;
@@ -682,7 +682,7 @@
     }
     updateClock();
     updateSavedWords();
-    if (options.autoStart) startReadingTimer();
+    if (options.autoStart !== false) startReadingTimer();
     window.scrollTo(0, 0);
     $("#allTexts").focus({ preventScroll: true });
   }
@@ -763,10 +763,12 @@
   }
 
   function startReadingTimer() {
+    clearInterval(clock);
     reading.wasPausedForLibrary = false;
     reading.started = performance.now();
-    $("#readerTimer").classList.add("is-running");
-    setCopy($("#toggleClock"), reading.limitMs > 0 ? "Pause" : "Stop timer");
+    $("#readerTimer")?.classList.add("is-running");
+    const toggleBtn = $("#toggleClock");
+    if (toggleBtn) setCopy(toggleBtn, "Pause");
     updateClock();
     clock = setInterval(updateClock, 200);
   }
@@ -776,8 +778,9 @@
     clearInterval(clock);
     reading.elapsed = elapsedReading();
     reading.started = null;
-    $("#readerTimer").classList.remove("is-running");
-    if (wasRunning) setCopy($("#toggleClock"), reading.limitMs > 0 ? "Resume" : "Resume timer");
+    $("#readerTimer")?.classList.remove("is-running");
+    const toggleBtn = $("#toggleClock");
+    if (wasRunning && toggleBtn) setCopy(toggleBtn, "Resume");
     updateClock();
     return reading.elapsed;
   }
@@ -2248,10 +2251,16 @@
     reading.elapsed = saved.reading.elapsed;
     reading.saved = new Set(saved.reading.saved);
     if (saved.reading.settingsOpen) { $('#readerSettings').hidden = false; $('#readerType').setAttribute('aria-expanded','true'); }
-    if (reading.limitMs > 0 && (saved.reading.wasRunning || saved.reading.wasPausedForLibrary)) {
+    if (reading.limitMs > 0) {
+      if (saved.reading.wasRunning || saved.reading.wasPausedForLibrary) {
+        startReadingTimer();
+      } else {
+        stopReadingTimer();
+        const toggleBtn = $("#toggleClock");
+        if (toggleBtn) setCopy(toggleBtn, "Resume");
+      }
+    } else {
       startReadingTimer();
-    } else if (reading.limitMs > 0) {
-      setCopy($("#toggleClock"), reading.elapsed > 0 ? "Resume" : "Start timer");
     }
     updateClock(); updateSavedWords();
   }

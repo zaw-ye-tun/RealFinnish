@@ -376,7 +376,7 @@ input, textarea, select { font: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: .9rem;
-  padding: .4rem .45rem .4rem .65rem;
+  padding: .4rem .75rem;
   border: 1px solid var(--line);
   border-radius: 6px;
   background: var(--primary-soft);
@@ -705,6 +705,14 @@ input, textarea, select { font: inherit; }
 .reader-timer.yki-reading-timer.is-overdue .yki-clock-progress { stroke: #c93b41; }
 .reader-timer.yki-reading-timer.is-overdue .yki-clock-hand { stroke: #c93b41; }
 .reader-timer.yki-reading-timer.is-overdue .yki-clock-pivot { fill: #c93b41; }
+:root[data-theme="dark"] .yki-clock-wrap.is-urgent,
+:root[data-theme="dark"] .yki-clock-wrap.is-ended,
+:root[data-theme="dark"] .reader-timer.yki-reading-timer.is-urgent,
+:root[data-theme="dark"] .reader-timer.yki-reading-timer.is-overdue,
+:root[data-theme="dark"] .reader-timer.yki-reading-timer.is-urgent #readerTimerLabel,
+:root[data-theme="dark"] .reader-timer.yki-reading-timer.is-overdue #readerTimerLabel {
+  color: #ff858a;
+}
 @media (max-width: 680px) {
   .reader-timer.yki-reading-timer { width: 100%; justify-content: space-between; }
   .reader-timer.yki-reading-timer .reader-timer-display { flex: 1 1 auto; min-width: 0; }
