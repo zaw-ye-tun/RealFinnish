@@ -546,7 +546,7 @@
   }
 
   function passageMeta(passage) {
-    return [passage.level && copy(passage.level), passage.topic && copy(passage.topic), passage.register && copy(passage.register)].filter(Boolean).join(" · ");
+    return [passage.level && copy(passage.level), passage.topic && copy(passage.topic)].filter(Boolean).join(" · ");
   }
 
   function passageButton(passage, personal = false) {
