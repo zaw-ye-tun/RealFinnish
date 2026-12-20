@@ -91,6 +91,8 @@
   let libraryReturnPath = null;
   let libraryPractice = null;
   const undoTimers = new Map();
+  let lastScrollAt = 0;
+  window.addEventListener("scroll", () => { lastScrollAt = performance.now(); }, { passive: true });
   const translatedNodes = new WeakMap();
   const wordKey = (word) => word.normalize("NFC").toLocaleLowerCase("fi");
 
@@ -853,6 +855,24 @@
   function renderPassageText(passage) {
     const sentences = new Intl.Segmenter("fi", { granularity: "sentence" });
     const body = $("#readingText");
+    let touchStart = null;
+    let suppressWordClickUntil = 0;
+    body.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse") {
+        touchStart = { x: event.clientX, y: event.clientY, scrollY: window.scrollY, moved: false };
+      }
+    }, { passive: true });
+    body.addEventListener("pointermove", (event) => {
+      if (!touchStart) return;
+      if (Math.abs(event.clientX - touchStart.x) > 8 || Math.abs(event.clientY - touchStart.y) > 8 || Math.abs(window.scrollY - touchStart.scrollY) > 4) {
+        touchStart.moved = true;
+        suppressWordClickUntil = performance.now() + 400;
+      }
+    }, { passive: true });
+    body.addEventListener("pointercancel", () => {
+      suppressWordClickUntil = performance.now() + 400;
+      touchStart = null;
+    }, { passive: true });
     passage.text.split(/\n\s*\n/).forEach((paragraph) => {
       const p = element("p");
       for (const { segment: sentence } of sentences.segment(paragraph)) {
@@ -864,7 +884,17 @@
             continue;
           }
           const word = button(segment, (event) => {
-            if (!getReaderSelection()) saveWord(segment, span.dataset.context, event.currentTarget, { toggle: true });
+            const now = performance.now();
+            const scrolledOrMoved = Boolean(
+              touchStart?.moved
+              || (touchStart && Math.abs(window.scrollY - touchStart.scrollY) > 4)
+              || now < suppressWordClickUntil
+              || (event.detail > 0 && now - lastScrollAt < 180)
+            );
+            touchStart = null;
+            if (event.detail > 0) event.currentTarget.blur();
+            if (scrolledOrMoved || getReaderSelection()) return;
+            saveWord(segment, span.dataset.context, event.currentTarget, { toggle: true });
           }, "reader-word", false);
           word.dataset.term = segment;
           setCopy(word, "{word}, save word", { word: segment }, "aria-label");
@@ -1238,11 +1268,17 @@
 
   function updateSavedWords() {
     if (!$("#readerCount") || !reading) return;
-    bindCopy($("#readerCount"), () => number(reading.saved.size));
+    for (const key of [...reading.saved]) {
+      if (!practiceStore.get(key)) reading.saved.delete(key);
+    }
     read.querySelectorAll(".reader-word").forEach((word) => {
-      const saved = Boolean(practiceStore.get(itemKey(word.dataset.term, word.parentElement.dataset.context)));
+      const key = itemKey(word.dataset.term, word.parentElement.dataset.context);
+      const saved = Boolean(practiceStore.get(key));
       word.classList.toggle("is-saved", saved);
+      if (saved) reading.saved.add(key);
+      else reading.saved.delete(key);
     });
+    bindCopy($("#readerCount"), () => number(reading.saved.size));
   }
 
   function animateSave(term, source) {

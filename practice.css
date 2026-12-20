@@ -405,11 +405,13 @@ input, textarea, select { font: inherit; }
 .reader-body { font-family: var(--serif); font-size: var(--reading-size, 1.3125rem); line-height: var(--reading-leading, 1.75); overflow-wrap: anywhere; }
 .reader[data-font="sans"] .reader-body { font-family: inherit; }
 .reader-body p { margin: 1em 0; }
-.reader-word { display: inline; appearance: none; border: 0; border-radius: 3px; background: transparent; color: inherit; line-height: inherit; font-family: inherit; font-size: inherit; padding: 0 .06em; user-select: text; overflow-wrap: anywhere; }
-.reader-word:hover { background: rgba(255, 235, 59, .38); }
+.reader-word { display: inline; appearance: none; border: 0; border-radius: 3px; background: transparent; color: inherit; line-height: inherit; font-family: inherit; font-size: inherit; padding: 0 .06em; user-select: text; touch-action: manipulation; overflow-wrap: anywhere; }
 .reader-word.is-saved { background: #fff066; color: #16232c; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-:root[data-theme="dark"] .reader-word:hover { background: rgba(255, 224, 71, .18); }
 :root[data-theme="dark"] .reader-word.is-saved { background: rgba(255, 224, 71, .34); color: #fff8d6; }
+@media (hover: hover) and (pointer: fine) {
+  .reader-word:hover { background: rgba(255, 235, 59, .38); }
+  :root[data-theme="dark"] .reader-word:hover { background: rgba(255, 224, 71, .18); }
+}
 #saveSelection {
   position: fixed;
   z-index: 12;
