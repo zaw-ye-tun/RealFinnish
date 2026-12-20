@@ -9,7 +9,27 @@ const practiceStore = (() => {
   let cloud;
   let unsubscribe;
   let status = "guest";
+  let lastError = "";
+  let retryTimer = null;
   const writing = new Set();
+  const transientCodes = new Set(["unavailable", "failed-precondition", "aborted", "deadline-exceeded", "cancelled", "resource-exhausted"]);
+
+  function sanitizeForFirestore(value) {
+    if (value === undefined) return null;
+    try {
+      return JSON.parse(JSON.stringify(value));
+    } catch {
+      return null;
+    }
+  }
+
+  function scheduleRetry(delayMs = 3000) {
+    if (retryTimer || !user || !cloud) return;
+    retryTimer = setTimeout(() => {
+      retryTimer = null;
+      if (user && cloud) Object.keys(bucket().pending).forEach((key) => flush(user.uid, key));
+    }, delayMs);
+  }
 
   function diskRead(key, fallback) {
     try {
@@ -131,18 +151,30 @@ const practiceStore = (() => {
       // from undoing a newer change made on another device.
       await fs.runTransaction(db, async (transaction) => {
         const remote = (await transaction.get(ref)).data();
-        const value = mergeValue(key, record.value, remote?.value);
+        const value = sanitizeForFirestore(mergeValue(key, record.value, remote?.value));
+        const nextUpdatedAt = Math.trunc(Math.max(Number(record.updatedAt) || Date.now(), Number(remote?.updatedAt) || 0));
         if (key.startsWith("legacy:") || !remote || record.updatedAt >= remote.updatedAt) {
-          transaction.set(ref, { value, updatedAt: Math.max(record.updatedAt, remote?.updatedAt || 0) });
+          transaction.set(ref, { value, updatedAt: nextUpdatedAt });
         }
       });
       if (data.pending[key] === record) delete data.pending[key];
       persist(uid);
+      if (Object.keys(data.pending).length === 0 && status === "error") {
+        status = "ready";
+        lastError = "";
+      }
       completed = true;
     } catch (error) {
-      if (error.code !== "unavailable" && user?.uid === uid) {
-        status = "error";
-        accountChanged();
+      const code = String(error?.code || "");
+      console.warn("[RealFinnish sync] flush failed:", key, code || error);
+      if (user?.uid === uid) {
+        if (transientCodes.has(code)) {
+          scheduleRetry(3000);
+        } else {
+          status = "error";
+          lastError = code || "unknown";
+          accountChanged();
+        }
       }
     } finally {
       writing.delete(writeKey);
@@ -151,8 +183,54 @@ const practiceStore = (() => {
     }
   }
 
+  function attachSnapshot(uid) {
+    if (!cloud || user?.uid !== uid) return;
+    const { fs, db } = cloud;
+    unsubscribe?.();
+    unsubscribe = fs.onSnapshot(fs.collection(db, "learners", uid, "records"), { includeMetadataChanges: true }, (snapshot) => {
+      if (user?.uid !== uid || snapshot.metadata.fromCache) return;
+      const data = bucket(uid);
+      data.records = Object.fromEntries(snapshot.docs.map((doc) => [doc.id, doc.data()]));
+      Object.assign(data.records, data.pending);
+      persist(uid);
+      lastError = "";
+      status = "ready";
+      Object.keys(data.pending).forEach((key) => flush(uid, key));
+      changed();
+      accountChanged();
+    }, (error) => {
+      const code = String(error?.code || "");
+      console.warn("[RealFinnish sync] snapshot failed:", code || error);
+      unsubscribe = null;
+      if (user?.uid !== uid) return;
+      if (transientCodes.has(code)) {
+        scheduleRetry(3000);
+        return;
+      }
+      status = "error";
+      lastError = code || "unknown";
+      accountChanged();
+    });
+  }
+
   function retry() {
-    if (user) Object.keys(bucket().pending).forEach((key) => flush(user.uid, key));
+    if (!user || !cloud) return;
+    if (retryTimer) {
+      clearTimeout(retryTimer);
+      retryTimer = null;
+    }
+    if (status === "error") {
+      lastError = "";
+      status = "loading";
+      if (!unsubscribe) attachSnapshot(user.uid);
+      accountChanged();
+    }
+    const pendingKeys = Object.keys(bucket().pending);
+    pendingKeys.forEach((key) => flush(user.uid, key));
+    if (!pendingKeys.length && unsubscribe && status === "loading") {
+      status = "ready";
+      accountChanged();
+    }
   }
 
   async function connect() {
@@ -170,6 +248,12 @@ const practiceStore = (() => {
         const previous = user?.uid;
         if (previous !== next?.uid) document.dispatchEvent(new Event("realfinnish:before-identity"));
         unsubscribe?.();
+        unsubscribe = null;
+        if (retryTimer) {
+          clearTimeout(retryTimer);
+          retryTimer = null;
+        }
+        lastError = "";
         user = next;
         status = next ? "loading" : "guest";
         if (previous !== user?.uid) {
@@ -177,27 +261,14 @@ const practiceStore = (() => {
           if (previous) memory.delete(previous);
         }
         if (user) {
-          const { db } = cloud;
-          const uid = user.uid;
-          unsubscribe = fs.onSnapshot(fs.collection(db, "learners", uid, "records"), { includeMetadataChanges: true }, (snapshot) => {
-            if (user?.uid !== uid || snapshot.metadata.fromCache) return;
-            const data = bucket(uid);
-            data.records = Object.fromEntries(snapshot.docs.map((doc) => [doc.id, doc.data()]));
-            Object.assign(data.records, data.pending);
-            persist(uid);
-            status = "ready";
-            retry();
-            changed();
-            accountChanged();
-          }, () => {
-            status = "error";
-            accountChanged();
-          });
-          retry();
+          attachSnapshot(user.uid);
+          Object.keys(bucket(user.uid).pending).forEach((key) => flush(user.uid, key));
         }
         accountChanged();
       });
-    } catch {
+    } catch (error) {
+      console.warn("[RealFinnish sync] connect failed:", error?.code || error);
+      lastError = String(error?.code || "connect-failed");
       status = "error";
       accountChanged();
     }
@@ -241,7 +312,7 @@ const practiceStore = (() => {
     if (!user) changed();
   });
   return {
-    connect, signIn, signOut, getIdToken, canImport, importGuest, get, entries, save, readLegacy, saveLegacy, learnedVocabulary,
-    account: () => ({ user, status, configured: Boolean(window.realFinnishFirebaseConfig), available: Boolean(cloud), pending: Object.keys(bucket().pending).length })
+    connect, signIn, signOut, getIdToken, retry, canImport, importGuest, get, entries, save, readLegacy, saveLegacy, learnedVocabulary,
+    account: () => ({ user, status, error: lastError, configured: Boolean(window.realFinnishFirebaseConfig), available: Boolean(cloud), pending: Object.keys(bucket().pending).length })
   };
 })();

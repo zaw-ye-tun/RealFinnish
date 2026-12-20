@@ -2083,7 +2083,7 @@
 
   function renderAccount() {
     const panel = $("#accountContent");
-    const { user, status, configured, available, pending } = practiceStore.account();
+    const { user, status, error, configured, available, pending } = practiceStore.account();
     panel.replaceChildren();
     if (!configured) {
       panel.append(label("p", "No account needed. Your saved words and practice progress stay in this browser."));
@@ -2094,7 +2094,14 @@
     if (user) {
       panel.append(user.email || user.displayName ? element("p", user.email || user.displayName) : label("p", "Google account"));
       const message = status === "error" ? "Sync needs attention." : pending ? "Changes waiting to sync." : status === "ready" ? "Progress is synced." : "Connecting to your progress…";
-      panel.append(label("p", message, "muted"));
+      const statusEl = label("p", message, "muted");
+      if (status === "error" && error) {
+        bindCopy(statusEl, () => `${copy("Sync needs attention.")} (${error})`);
+      }
+      panel.append(statusEl);
+      if (status === "error") {
+        panel.append(button("Retry sync", () => practiceStore.retry(), "primary-button"));
+      }
       if (practiceStore.canImport()) {
         panel.append(button("Import guest progress", () => practiceStore.importGuest(), "primary-button"));
       }
