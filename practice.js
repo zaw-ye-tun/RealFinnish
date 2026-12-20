@@ -1493,37 +1493,43 @@
     const actions = element("div", undefined, "action-row");
     const statusNote = element("p", "", "feedback");
     statusNote.hidden = true;
-    const aiButton = button("AI meaning", () => fetchAiMeaning());
-    async function fetchAiMeaning() {
-      statusNote.hidden = true;
-      aiButton.disabled = true;
-      setCopy(aiButton, "Getting meaning…");
-      try {
-        const result = await realFinnishAI.lookup({ term: item.term, sentence: item.sentence });
-        const updated = {
-          ...item,
-          ...(result.lemma ? { lemma: result.lemma } : {}),
-          ...(result.en ? { meaning: result.en } : {}),
-          ...(result.my ? { my: result.my } : {}),
-          ai: true
-        };
-        practiceStore.save(key, updated);
-        if (getActiveScreenName() === "library") renderLibrary($("#librarySearch").value);
-        else card.replaceWith(wordCard(key, updated));
-      } catch (error) {
-        aiButton.disabled = false;
-        setCopy(aiButton, "AI meaning");
-        if (["quota_exceeded", "auth_required", "setup_required", "invalid_key"].includes(error?.code)) {
-          openAiDialog({ reason: error.code, limit: error.limit || 20, retry: fetchAiMeaning });
-          return;
+    const hasMeaning = Boolean(meaning || my || localized);
+    const isBuiltInPassage = isYkiPassageId(item.passageId) || isReadingPassageId(item.passageId);
+    const showAiButton = !hasMeaning || (!isBuiltInPassage && !item.ai && !item.custom);
+    if (showAiButton) {
+      const aiButton = button("AI meaning", () => fetchAiMeaning());
+      async function fetchAiMeaning() {
+        statusNote.hidden = true;
+        aiButton.disabled = true;
+        setCopy(aiButton, "Getting meaning…");
+        try {
+          const result = await realFinnishAI.lookup({ term: item.term, sentence: item.sentence });
+          const updated = {
+            ...item,
+            ...(result.lemma ? { lemma: result.lemma } : {}),
+            ...(result.en ? { meaning: result.en } : {}),
+            ...(result.my ? { my: result.my } : {}),
+            ai: true
+          };
+          practiceStore.save(key, updated);
+          if (getActiveScreenName() === "library") renderLibrary($("#librarySearch").value);
+          else card.replaceWith(wordCard(key, updated));
+        } catch (error) {
+          aiButton.disabled = false;
+          setCopy(aiButton, "AI meaning");
+          if (["quota_exceeded", "auth_required", "setup_required", "invalid_key"].includes(error?.code)) {
+            openAiDialog({ reason: error.code, limit: error.limit || 20, retry: fetchAiMeaning });
+            return;
+          }
+          setCopy(statusNote, error?.code === "offline"
+            ? "Connect to the internet to fetch an AI meaning."
+            : "Couldn’t fetch AI meaning right now. Try again.");
+          statusNote.hidden = false;
         }
-        setCopy(statusNote, error?.code === "offline"
-          ? "Connect to the internet to fetch an AI meaning."
-          : "Couldn’t fetch AI meaning right now. Try again.");
-        statusNote.hidden = false;
       }
+      actions.append(aiButton);
     }
-    actions.append(aiButton, button(meaning || my || localized ? "Edit meaning" : "Add meaning", () => {
+    actions.append(button(hasMeaning ? "Edit meaning" : "Add meaning", () => {
       if (card.querySelector("form")) return;
       const form = element("form", undefined, "meaning-form");
       const field = label("label", "Meaning");
@@ -1552,7 +1558,8 @@
       if (getActiveScreenName() === "library") renderLibrary($("#librarySearch")?.value);
       else card.remove();
     }));
-    card.append(actions, statusNote);
+    card.append(actions);
+    if (showAiButton) card.append(statusNote);
     return card;
   }
 
