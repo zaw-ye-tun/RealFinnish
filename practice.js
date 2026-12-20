@@ -11,6 +11,7 @@
       level: "A1",
       slug: "a1",
       tag: "CEFR A1 · YKI 1",
+      durationMinutes: 2,
       name: "Start here",
       summary: "Very short sentences with everyday words.",
       guideTitle: "A1 · Start here (YKI 1)",
@@ -20,6 +21,7 @@
       level: "A2",
       slug: "a2",
       tag: "CEFR A2 · YKI 2",
+      durationMinutes: 3,
       name: "Everyday basics",
       summary: "Short messages, instructions, and daily-life stories.",
       guideTitle: "A2 · Everyday basics (YKI 2)",
@@ -29,6 +31,7 @@
       level: "B1",
       slug: "b1",
       tag: "CEFR B1 · YKI 3",
+      durationMinutes: 4,
       name: "Familiar topics",
       summary: "Main points of stories and explanations on familiar topics.",
       guideTitle: "B1 · Familiar topics (YKI 3)",
@@ -38,6 +41,7 @@
       level: "B2",
       slug: "b2",
       tag: "CEFR B2 · YKI 4",
+      durationMinutes: 5,
       name: "Ideas and viewpoints",
       summary: "Detailed explanations and different viewpoints.",
       guideTitle: "B2 · Ideas and viewpoints (YKI 4)",
@@ -47,6 +51,7 @@
       level: "C1",
       slug: "c1",
       tag: "CEFR C1 · YKI 5",
+      durationMinutes: 6,
       name: "Advanced reading",
       summary: "Demanding texts and implied meaning.",
       guideTitle: "C1 · Advanced reading (YKI 5)",
@@ -54,6 +59,8 @@
     }
   ];
   const readingLevelByName = Object.fromEntries(readingLevelInfo.map((info) => [info.level, info]));
+  const readAttemptKey = (id) => "read-attempt:" + id;
+  const getReadAttempt = (id) => practiceStore.get(readAttemptKey(id)) || { answers: {}, submitted: false };
   const readingWords = new Intl.Segmenter("fi", { granularity: "word" });
   const readingSettings = { size: 21, spacing: 1.75, font: "serif", appearance: "light" };
   const darkDevice = matchMedia("(prefers-color-scheme: dark)");
@@ -157,12 +164,16 @@
         });
       });
     }
-    if (activeReviewPassage && isReadingPassageId(activeReviewPassage.id) && !activeReviewPassage.explanations?.[state.language]) {
+    const translationTarget = activeReviewPassage
+      || (reading?.mode === "read" && isReadingPassageId(reading.passage.id) ? reading.passage : null);
+    if (translationTarget && isReadingPassageId(translationTarget.id) && !translationTarget.explanations?.[state.language]) {
       const targetLang = state.language || "en";
-      loadReadingPassageTranslation(activeReviewPassage.id, targetLang).then((tr) => {
-        if (!activeReviewPassage || !tr) return;
-        activeReviewPassage.explanations = { ...activeReviewPassage.explanations, [targetLang]: tr.explanations };
-        registerPassageGlossary(activeReviewPassage.id, activeReviewPassage.words, targetLang, tr.meanings);
+      loadReadingPassageTranslation(translationTarget.id, targetLang).then((tr) => {
+        if (!tr) return;
+        const stillSame = activeReviewPassage?.id === translationTarget.id || reading?.passage?.id === translationTarget.id;
+        if (!stillSame) return;
+        translationTarget.explanations = { ...translationTarget.explanations, [targetLang]: tr.explanations };
+        registerPassageGlossary(translationTarget.id, translationTarget.words, targetLang, tr.meanings);
         read.querySelectorAll(".yki-explanation").forEach((node) => {
           translatedNodes.get(node)?.forEach((update) => update());
         });
@@ -475,6 +486,7 @@
     }
     readLevel = null;
     html(read, `
+      <div class="yki-level-bar"><button class="quiet-button" type="button" id="readBackLearning">Learning</button></div>
       <div class="practice-heading"><h1>Reading</h1><p>Choose a reading level to see its passages.</p></div>
       <div class="mode-grid yki-level-grid" id="readLevels"></div>
       <div class="reading-level-panel yki-level-panel">
@@ -489,6 +501,7 @@
           <button class="primary-button" type="submit">Save and read</button></form>
       </details>
       <div id="personalTexts"></div>`);
+    $("#readBackLearning").onclick = () => realFinnishNavigation.go("/learning");
     const grid = $("#readLevels");
     const guide = $("#readingLevelGuide");
     for (const item of readingLevelInfo) {
@@ -501,7 +514,10 @@
       bindCopy(tile.querySelector(".tile-tag"), () => copy(item.tag));
       bindCopy(tile.querySelector("strong"), () => `${item.level} · ${copy(item.name)}`);
       bindCopy(tile.querySelector(".yki-level-summary"), () => copy(item.summary));
-      bindCopy(tile.querySelector(".yki-level-count"), () => copy("{count} passages", { count: number(count) }));
+      bindCopy(tile.querySelector(".yki-level-count"), () => copy("{count} passages · {minutes} min", {
+        count: number(count),
+        minutes: number(item.durationMinutes)
+      }));
       tile.onclick = () => renderReadList(item.level);
       grid.append(tile);
 
@@ -538,19 +554,25 @@
     if (personal) {
       group.append(bindCopy(element("strong"), () => passageTitle(passage)));
     } else {
+      const saved = practiceStore.get(readAttemptKey(passage.id));
       const title = bindCopy(element("strong"), () => readingChoiceTitle(passage));
-      const finnishTitle = element("span", passage.title);
+      const finnishTitle = element("span", passage.title, "yki-task-fi-sub");
       finnishTitle.lang = "fi";
       const wordCount = typeof passage.wordCount === "number"
         ? passage.wordCount
         : Array.from(readingWords.segment(passage.text || "")).filter((word) => word.isWordLike).length;
       const qCount = passage.questionCount ?? passage.questions?.length ?? 0;
-      const meta = bindCopy(element("span"), () => [
+      const minutes = readingLevelByName[passage.level]?.durationMinutes || 0;
+      const meta = bindCopy(element("span", undefined, "yki-task-meta"), () => [
         copy(passage.topic),
         copy("{count} words", { count: number(wordCount) }),
-        ...(qCount ? [copy("{count} questions", { count: number(qCount) })] : [])
+        ...(qCount ? [copy("{count} questions", { count: number(qCount) })] : []),
+        ...(minutes ? [copy("{minutes} min", { minutes: number(minutes) })] : [])
       ].join(" · "));
-      group.append(title, finnishTitle, meta);
+      const status = bindCopy(element("span", undefined, "yki-task-status"), () => copy(
+        saved?.submitted ? "Completed · Review answers" : saved ? "Continue practice" : "Start reading"
+      ));
+      group.append(title, finnishTitle, meta, status);
     }
     launch.append(group);
     row.append(launch);
@@ -574,9 +596,28 @@
     closeReading();
     previousHost.replaceChildren();
     read = options.host || $("#readScreen");
-    const limitMinutes = Number(options.limitMinutes || 0);
+    const inlineQuestions = !options.host
+      ? (Array.isArray(passage.questions) && passage.questions.length
+          ? passage.questions
+          : passage.check
+            ? [{ prompt: passage.check[0], options: passage.check[1], answer: passage.check[2] }]
+            : null)
+      : null;
+    const savedAttempt = inlineQuestions ? getReadAttempt(passage.id) : null;
+    const limitMinutes = Number(
+      options.limitMinutes ?? (inlineQuestions ? (readingLevelByName[passage.level]?.durationMinutes || 0) : 0)
+    );
     const limitMs = limitMinutes > 0 ? limitMinutes * 60_000 : 0;
-    const initialElapsed = Math.max(0, Number(options.initialElapsed || 0));
+    const initialElapsed = Math.max(
+      0,
+      Number(options.initialElapsed ?? (inlineQuestions ? (savedAttempt.elapsedMs || 0) : 0))
+    );
+    const shouldAutoStart = options.autoStart !== undefined
+      ? options.autoStart !== false
+      : inlineQuestions
+        ? !savedAttempt.submitted
+        : true;
+    const hideFinish = Boolean(options.hideFinish || inlineQuestions);
     reading = { passage, mode: options.mode || "read", elapsed: initialElapsed, started: null, saved: new Set(), limitMinutes, limitMs, wasPausedForLibrary: false };
     if (reading.mode !== "yki" && isReadingPassageId(passage.id)) loadPassageGlossary(passage.id);
     const timerMarkup = limitMs > 0
@@ -674,15 +715,124 @@
       saveWord(range.toString().trim(), sentence, $("#saveSelection"));
       getSelection().removeAllRanges();
     };
-    if (options.hideFinish) {
+    if (hideFinish) {
       $("#finishReading").remove();
     } else {
       if (options.finishLabel) setCopy($("#finishReading"), options.finishLabel);
       $("#finishReading").onclick = options.onFinish ? () => { stopReadingTimer(); options.onFinish(); } : finishReading;
     }
+    if (inlineQuestions) {
+      const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[c]));
+      const sessionId = crypto.randomUUID();
+      const formWrap = document.createElement("form");
+      formWrap.id = "readQuestions";
+      formWrap.className = "yki-questions";
+      html(formWrap, `<div class="practice-heading"><h2 id="readQuestionTitle" tabindex="-1">Questions</h2></div>
+        <p id="readSummary" class="yki-summary" role="status" tabindex="-1"></p>
+        ${inlineQuestions.map((q, i) => `<fieldset class="yki-question"><legend lang="fi">${i + 1}. ${esc(q.prompt)}</legend>${q.options.map((o, j) => `<label class="yki-option"><input type="radio" name="q${i}" value="${j}" ${String(savedAttempt.answers[i]) === String(j) ? "checked" : ""} aria-describedby="readExplanation${i}" required><span lang="fi">${esc(o)}</span></label>`).join("")}<div class="yki-result" data-result="${i}" hidden><p class="yki-verdict"></p><p class="yki-explanation" id="readExplanation${i}"></p></div></fieldset>`).join("")}
+        <button class="primary-button" type="submit" id="readSubmit"></button>`);
+      read.append(formWrap);
+      const results = [...formWrap.querySelectorAll(".yki-result")];
+      const summaryNode = formWrap.querySelector("#readSummary");
+      const submitBtn = formWrap.querySelector("#readSubmit");
+      const fmtClock = (ms) => {
+        const totalSec = Math.max(0, Math.round(ms / 1000));
+        return `${String(Math.floor(totalSec / 60)).padStart(2, "0")}:${String(totalSec % 60).padStart(2, "0")}`;
+      };
+      const collect = (submitted) => {
+        const data = new FormData(formWrap);
+        const answers = Object.fromEntries(inlineQuestions.map((_, i) => [i, data.get("q" + i) ?? ""]));
+        const prev = getReadAttempt(passage.id);
+        let elapsedMs = typeof prev.elapsedMs === "number" ? prev.elapsedMs : 0;
+        let timing = {};
+        if (submitted) {
+          const stopped = stopReadingTimer();
+          elapsedMs = stopped > 0 ? Math.round(stopped) : elapsedMs;
+          timing = { elapsedMs, limitMs };
+        } else if (typeof prev.elapsedMs === "number") {
+          timing = { elapsedMs: prev.elapsedMs, limitMs: prev.limitMs || limitMs };
+        }
+        practiceStore.save(readAttemptKey(passage.id), { answers, submitted, ...timing, updatedAt: new Date().toISOString() });
+        refreshFeedback();
+        if (submitted) {
+          const correct = inlineQuestions.filter((q, i) => String(answers[i]) === String(q.answer)).length;
+          if (correct === inlineQuestions.length) {
+            record("reading", 1, {
+              passageId: passage.id,
+              durationMs: Math.round(elapsedMs),
+              practiceTimeTracked: true,
+              qualified: true
+            }, sessionId);
+          }
+        }
+      };
+      const refreshFeedback = () => {
+        const current = getReadAttempt(passage.id);
+        inlineQuestions.forEach((q, i) => {
+          const right = String(current.answers[i]) === String(q.answer);
+          const fieldset = results[i].closest("fieldset");
+          results[i].hidden = !current.submitted;
+          if (current.submitted) fieldset.dataset.verdict = right ? "correct" : "wrong";
+          else delete fieldset.dataset.verdict;
+          fieldset.querySelectorAll(".yki-option").forEach((option, j) => {
+            option.classList.toggle("is-correct", current.submitted && right && j === q.answer);
+            option.classList.toggle("is-wrong", current.submitted && !right && String(current.answers[i]) === String(j));
+          });
+          bindCopy(results[i].querySelector(".yki-verdict"), () => {
+            if (!getReadAttempt(passage.id).submitted) return "";
+            return right ? copy("Correct") : copy("Incorrect. Try again.");
+          });
+          const explanation = results[i].querySelector(".yki-explanation");
+          bindCopy(explanation, () => {
+            if (!(getReadAttempt(passage.id).submitted && right)) return "";
+            const lang = state.language || "en";
+            const list = passage.explanations?.[lang] || passage.explanations?.en || [];
+            const text = list[i] || q.explanation?.[lang] || q.explanation?.en || "";
+            return text ? copy("Explanation: {explanation}", { explanation: text }) : "";
+          });
+          bindCopy(explanation, () => (passage.explanations?.[state.language] ? state.language : "en"), "lang");
+        });
+        bindCopy(submitBtn, () => copy(getReadAttempt(passage.id).submitted ? "Check answers again" : "Check answers"));
+        bindCopy(summaryNode, () => {
+          const value = getReadAttempt(passage.id);
+          if (!value.submitted) return "";
+          const correct = inlineQuestions.filter((q, i) => String(value.answers[i]) === String(q.answer)).length;
+          const summaryKey = correct < inlineQuestions.length
+            ? "{correct} / {total} correct · {percent}%. Try the incorrect questions again."
+            : "{correct} / {total} correct · {percent}%. Review the explanations below.";
+          const scoreLine = copy(summaryKey, {
+            correct: number(correct),
+            total: number(inlineQuestions.length),
+            percent: number(Math.round((correct / inlineQuestions.length) * 100))
+          });
+          if (typeof value.elapsedMs === "number" && value.limitMs > 0) {
+            const used = fmtClock(value.elapsedMs);
+            const limitStr = fmtClock(value.limitMs);
+            const paceLine = value.elapsedMs <= value.limitMs
+              ? copy("Time: {used} / {limit} · Within limit", { used, limit: limitStr })
+              : copy("Time: {used} / {limit} · +{over} over limit", { used, limit: limitStr, over: fmtClock(value.elapsedMs - value.limitMs) });
+            return `${scoreLine} ${paceLine}`;
+          }
+          return scoreLine;
+        });
+      };
+      formWrap.onchange = () => collect(false);
+      formWrap.onsubmit = (event) => {
+        event.preventDefault();
+        collect(true);
+        summaryNode.focus();
+      };
+      refreshFeedback();
+    }
     updateClock();
     updateSavedWords();
-    if (options.autoStart !== false) startReadingTimer();
+    if (shouldAutoStart) startReadingTimer();
     window.scrollTo(0, 0);
     $("#allTexts").focus({ preventScroll: true });
   }
@@ -811,7 +961,10 @@
       const overdue = remaining <= 0;
       const urgent = !overdue && remaining <= 10_000;
       const nextText = overdue ? `+${formatLimitClock(-remaining)}` : formatLimitClock(remaining, { roundUp: true });
-      const nextLabel = copy(overdue ? "Over limit · {minutes} min" : "YKI limit · {minutes} min", {
+      const labelKey = overdue
+        ? "Over limit · {minutes} min"
+        : (reading.mode === "yki" ? "YKI limit · {minutes} min" : "Target · {minutes} min");
+      const nextLabel = copy(labelKey, {
         minutes: number(reading.limitMinutes)
       });
       if (display && display.textContent !== nextText) display.textContent = nextText;
@@ -1903,7 +2056,10 @@
     if (!control) return;
     event.preventDefault();
     if (control.dataset.mode === "library" && reading) {
-      if (reading.started !== null) stopReadingTimer();
+      if (reading.started !== null) {
+        reading.wasPausedForLibrary = true;
+        stopReadingTimer();
+      }
       resumeFromLibrary = true;
     }
     if (control.hasAttribute("data-learned-view")) {
