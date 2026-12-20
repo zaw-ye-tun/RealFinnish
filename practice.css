@@ -528,6 +528,7 @@ input, textarea, select { font: inherit; }
 /* YKI uses Learning's reader, passage rows, settings, and save controls. */
 .yki-questions { max-width: 58rem; margin: 2rem auto 0; }
 .yki-questions h2 { scroll-margin-top: 1rem; }
+.yki-task-instruction { margin: .35rem 0 0; font-weight: 560; color: var(--muted); }
 .yki-source { font-size: .75rem; overflow-wrap: anywhere; }
 .yki-question { min-width: 0; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 1rem 1.1rem; display: flow-root; }
 .yki-question legend { float: left; width: 100%; padding: 0; margin: 0 0 .6rem; font-weight: 620; line-height: 1.45; }

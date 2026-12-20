@@ -219,8 +219,18 @@
     // Preserve the live reader and timer when returning from Library.
     if (screen.querySelector('#reader')) return;
     const saved = attempt();
+    const isAllTrueFalse = active.questions.length > 0 && active.questions.every(q =>
+      Array.isArray(q.options) && q.options.length === 2
+      && q.options[0].toLowerCase() === 'oikein'
+      && q.options[1].toLowerCase() === 'väärin'
+    );
+    const taskInstruction = active.instruction || (
+      isAllTrueFalse
+        ? 'Lue teksti. Vastaa, ovatko väitteet oikein vai väärin.'
+        : 'Lue teksti ja valitse oikea vaihtoehto.'
+    );
     html(screen, `<div id="ykiReaderHost"></div>
-      <form id="ykiQuestions" class="yki-questions"><div class="practice-heading"><h2 id="ykiQuestionTitle" tabindex="-1">Questions</h2></div>
+      <form id="ykiQuestions" class="yki-questions"><div class="practice-heading"><h2 id="ykiQuestionTitle" tabindex="-1">Questions</h2><p class="yki-task-instruction" lang="fi">${esc(taskInstruction)}</p></div>
       <p id="ykiSummary" class="yki-summary" role="status" tabindex="-1"></p>
       ${active.questions.map((q,i) => `<fieldset class="yki-question"><legend lang="fi">${i+1}. ${esc(q.prompt)}</legend>${q.options.map((o,j) => `<label class="yki-option"><input type="radio" name="q${i}" value="${j}" ${String(saved.answers[i]) === String(j) ? 'checked' : ''} aria-describedby="ykiExplanation${i}" required><span lang="fi">${esc(o)}</span></label>`).join('')}<div class="yki-result" data-result="${i}" hidden><p class="yki-verdict"></p><p class="yki-explanation" id="ykiExplanation${i}"></p></div></fieldset>`).join('')}
       <button class="primary-button" type="submit" id="ykiSubmit"></button></form>`);
@@ -318,7 +328,7 @@
       screen.querySelector('#ykiSummary').focus();
     };
     refreshFeedback();
-    openReader({...active, text: active.text.replace(/\n/g, ' '), topic: 'YKI Training'}, {
+    openReader({...active, text: active.text.replace(/\r\n/g, '\n'), topic: 'YKI Training'}, {
       host: screen.querySelector('#ykiReaderHost'),
       mode: 'yki',
       backLabel: 'Tasks',
