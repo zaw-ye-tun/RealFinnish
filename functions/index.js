@@ -73,15 +73,26 @@ async function refundQuota(userQuotaRef, aggregateQuotaRef) {
   }
 }
 
-async function callGemini(apiKey, term, sentence) {
+function geminiRequest(apiKey, modelName) {
   const cleanKey = String(apiKey || "").trim();
+  const isVertexExpress = cleanKey.startsWith("AQ.");
+  const url = isVertexExpress
+    ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(modelName)}:generateContent`
+    : `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+  const headers = isVertexExpress
+    ? { "Content-Type": "application/json", "x-goog-api-key": cleanKey }
+    : { "Content-Type": "application/json" };
+  return { url, headers };
+}
+
+async function callGemini(apiKey, term, sentence) {
   const prompt = sentence
     ? `Finnish word/phrase: "${term}"\nSentence: "${sentence}"`
     : `Finnish word/phrase: "${term}"`;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+  const { url, headers } = geminiRequest(apiKey, MODEL);
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: "user", parts: [{ text: prompt }] }],
@@ -181,7 +192,6 @@ function parseWritingJson(text) {
 }
 
 async function callWritingGemini(apiKey, payload) {
-  const cleanKey = String(apiKey || "").trim();
   const isLight = payload.level === "Perustaso";
   const modelName = isLight ? WRITING_LIGHT_MODEL : WRITING_SMART_MODEL;
   const thinkingBudget = isLight ? 256 : 512;
@@ -195,10 +205,10 @@ async function callWritingGemini(apiKey, payload) {
     `\nLearner's Finnish text:\n"""\n${payload.text}\n"""`
   ].filter(Boolean).join("\n");
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(cleanKey)}`;
+  const { url, headers } = geminiRequest(apiKey, modelName);
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: buildWritingSystemPrompt(payload.level, payload.responseLanguage) }] },
       contents: [{ role: "user", parts: [{ text: promptLines }] }],
