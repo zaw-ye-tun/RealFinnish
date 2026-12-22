@@ -810,7 +810,10 @@
     }
   }
 
-  document.addEventListener("realfinnish:identity", () => cleanup());
+  document.addEventListener("realfinnish:identity", (event) => {
+    if (event.detail?.reason === "sign-in") return;
+    cleanup();
+  });
   document.addEventListener("realfinnish:language", () => {
     if (!activeTask) return;
     if (stage === "briefing" || stage === "review" || stage === "timeout") {

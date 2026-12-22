@@ -142,8 +142,8 @@
             </div>
           </section>
           <div class="mode-grid home-practice-grid">
-            <button type="button" class="mode-tile" data-mode="today"><span class="tile-tag">Everyday Finnish</span><strong>Learning</strong><span>Reading and Speech Vocabulary.</span></button>
-            <button type="button" class="mode-tile" data-mode="yki"><span class="tile-tag">Three levels</span><strong>YKI Training</strong><span>YKI Reading comprehension and real-exam Writing with AI feedback.</span></button>
+            <button type="button" class="mode-tile" data-mode="today"><strong>Learning</strong><span>Reading and Speech Vocabulary.</span></button>
+            <button type="button" class="mode-tile" data-mode="yki"><strong>YKI Training</strong><span>YKI Reading comprehension and real-exam Writing with AI feedback.</span></button>
           </div>
         </section>
         <section class="screen" id="ykiScreen" aria-label="YKI training"></section>
@@ -417,6 +417,14 @@
             <button class="quiet-button" type="button" id="aiSettingsButton" aria-haspopup="dialog" aria-controls="aiDialog">API key</button>
             <button class="quiet-button" type="button" id="whyButton" aria-haspopup="dialog" aria-controls="notesDialog" data-i18n="whyButton" hidden>Why?</button>
           </div>
+          <div class="settings-data">
+            <span class="settings-label">Data</span>
+            <div class="settings-data-actions">
+              <button class="quiet-button danger-button" type="button" id="clearSavedWordsButton">Clear saved words</button>
+              <button class="quiet-button danger-button" type="button" id="resetAppButton">Reset to default</button>
+            </div>
+            <p class="feedback" id="settingsDataFeedback" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </dialog>
 
@@ -461,6 +469,7 @@
     <script src="navigation.js" defer></script>
     <script src="app.js" defer></script>
     <script src="ai-meaning.js" defer></script>
+    <script src="pronunciation.js" defer></script>
     <script src="practice-time.js" defer></script>
     <script src="practice.js" defer></script>
     <script src="yki-writing.js" defer></script>

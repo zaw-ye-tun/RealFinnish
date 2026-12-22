@@ -48,6 +48,8 @@ const realFinnishNavigation = (() => {
 
   function save() {
     if (!current || applying) return;
+    const acct = practiceStore.account();
+    if (acct.configured && acct.status === 'loading' && !acct.user) return;
     const snapshot = {
       identity:identity(), scroll:scrollY,
       practice:window.realFinnishPractice?.captureRoute(),
@@ -56,6 +58,17 @@ const realFinnishNavigation = (() => {
     };
     snapshots.set(current.id,snapshot);
     try { sessionStorage.setItem('realfinnish.navigation.'+current.id,JSON.stringify(snapshot)); } catch {}
+  }
+  function clearSnapshots() {
+    snapshots.clear();
+    try {
+      const keys = [];
+      for (let i = 0; i < sessionStorage.length; i++) {
+        const key = sessionStorage.key(i);
+        if (key && key.startsWith('realfinnish.navigation.')) keys.push(key);
+      }
+      keys.forEach(key => sessionStorage.removeItem(key));
+    } catch {}
   }
   function snapshot(entry) {
     let value = snapshots.get(entry.id);
@@ -150,8 +163,30 @@ const realFinnishNavigation = (() => {
     });
     addEventListener('pagehide',save);
     addEventListener('beforeunload',save);
-    document.addEventListener('realfinnish:identity',() => { snapshots.clear(); current = null; void go('/',{replace:true}); });
+    document.addEventListener('realfinnish:identity', (event) => {
+      const reason = event.detail?.reason || 'switch';
+      if (reason === 'sign-in') return;
+      if (reason === 'hydrate') {
+        if (current) {
+          snapshots.delete(current.id);
+          void render(current, true);
+        }
+        return;
+      }
+      snapshots.clear();
+      current = null;
+      void go('/', { replace: true });
+    });
+    document.addEventListener('realfinnish:data', () => {
+      if (!ready || applying || !current) return;
+      if (getActiveScreenName() === 'notFound') {
+        const route = parse(current.path);
+        if (route.mode === 'read' && route.passageId && practiceStore.get('passage:' + route.passageId)) {
+          void render(current, true);
+        }
+      }
+    });
     void render(entry);
   }
-  return {get ready(){return ready;},get applying(){return applying;},go,back,start,screenPath,readPath,ykiPath,ykiWritingPath,vocabularyPath};
+  return {get ready(){return ready;},get applying(){return applying;},go,back,start,clearSnapshots,screenPath,readPath,ykiPath,ykiWritingPath,vocabularyPath};
 })();

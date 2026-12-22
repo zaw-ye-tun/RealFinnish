@@ -1,9 +1,10 @@
-const CACHE_NAME = "realfinnish-v2-routes-39";
+const CACHE_NAME = "realfinnish-v2-routes-42";
 const APP_ASSETS = [
   "./",
   "./index.html",
   "./navigation.js",
   "./ai-meaning.js",
+  "./pronunciation.js",
   "./icons/realfinnish-3d.svg",
   "./style.css",
   "./practice.css",

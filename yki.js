@@ -338,12 +338,16 @@
       onBack: () => realFinnishNavigation.go('/yki/reading/' + levelSlug(active.level)),
       hideFinish: true
     });
-    const source = document.createElement('p'); source.className = 'muted yki-source';
-    bindCopy(source, () => copy('Source: {source}', {source: active.source || 'RealFinnish'}));
-    screen.querySelector('.reader-page').append(source);
+    const externalSource = String(active.source || '').trim();
+    if (externalSource && externalSource.toLowerCase() !== 'realfinnish') {
+      const source = document.createElement('p'); source.className = 'muted yki-source';
+      bindCopy(source, () => copy('Source: {source}', {source: externalSource}));
+      screen.querySelector('.reader-page').append(source);
+    }
   }
 
-  document.addEventListener('realfinnish:identity', () => {
+  document.addEventListener('realfinnish:identity', (event) => {
+    if (event.detail?.reason === 'sign-in') return;
     active = null;
     level = null;
     window.realFinnishYkiWriting?.cleanup?.();

@@ -17,5 +17,8 @@ service cloud.firestore {
     match /ai_meta/{docId} {
       allow read, write: if false;
     }
+    match /tts_cache/{docId} {
+      allow read, write: if false;
+    }
   }
 }

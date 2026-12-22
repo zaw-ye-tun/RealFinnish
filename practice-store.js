@@ -11,8 +11,15 @@ const practiceStore = (() => {
   let status = "guest";
   let lastError = "";
   let retryTimer = null;
+  let lastTimestamp = 0;
+  let authResolved = false;
   const writing = new Set();
   const transientCodes = new Set(["unavailable", "failed-precondition", "aborted", "deadline-exceeded", "cancelled", "resource-exhausted"]);
+
+  function nextTimestamp(prev = 0) {
+    lastTimestamp = Math.max(Date.now(), lastTimestamp + 1, (Number(prev) || 0) + 1);
+    return lastTimestamp;
+  }
 
   function sanitizeForFirestore(value) {
     if (value === undefined) return null;
@@ -73,11 +80,55 @@ const practiceStore = (() => {
   function save(key, value) {
     const uid = user?.uid || guest;
     const data = bucket(uid);
-    const record = { value, updatedAt: Math.max(Date.now(), (data.records[key]?.updatedAt || 0) + 1) };
+    const record = { value, updatedAt: nextTimestamp(data.records[key]?.updatedAt) };
     data.records[key] = record;
     if (user) data.pending[key] = record;
     persist(uid);
     if (user) flush(uid, key);
+    changed();
+  }
+
+  function removeMany(keys) {
+    const list = [...new Set(keys)].filter(Boolean);
+    if (!list.length) return;
+    const uid = user?.uid || guest;
+    const data = bucket(uid);
+    for (const key of list) {
+      const record = { value: null, updatedAt: nextTimestamp(data.records[key]?.updatedAt) };
+      data.records[key] = record;
+      if (user) data.pending[key] = record;
+    }
+    persist(uid);
+    if (user) list.forEach((key) => flush(uid, key));
+    changed();
+  }
+
+  function resetAll() {
+    document.dispatchEvent(new CustomEvent("realfinnish:before-identity", { detail: { reason: "reset" } }));
+    const uid = user?.uid || guest;
+    const data = bucket(uid);
+    const keys = Object.entries(data.records)
+      .filter(([key, record]) => record.value !== null && !(user && key === "imported-by"))
+      .map(([key]) => key);
+    for (const key of keys) {
+      const record = { value: null, updatedAt: nextTimestamp(data.records[key]?.updatedAt) };
+      data.records[key] = record;
+      if (user) data.pending[key] = record;
+    }
+    if (!user) {
+      try {
+        const legacyKeys = [];
+        for (let index = 0; index < localStorage.length; index++) {
+          const key = localStorage.key(index);
+          if (key && /^realfinnish\.(learnedWords|bestScore)\./.test(key)) legacyKeys.push(key);
+        }
+        legacyKeys.forEach((key) => localStorage.removeItem(key));
+      } catch {
+        // Guest reset continues when browser storage is unavailable.
+      }
+    }
+    persist(uid);
+    if (user) keys.forEach((key) => flush(uid, key));
     changed();
   }
 
@@ -89,6 +140,12 @@ const practiceStore = (() => {
     return Object.entries(bucket().records)
       .filter(([key, record]) => key.startsWith(prefix) && record.value !== null)
       .map(([key, record]) => [key, record.value]);
+  }
+
+  function entriesWithMeta(prefix) {
+    return Object.entries(bucket().records)
+      .filter(([key, record]) => key.startsWith(prefix) && record.value !== null)
+      .map(([key, record]) => [key, record.value, Number(record.updatedAt) || 0]);
   }
 
   function readLegacy(key) {
@@ -245,8 +302,20 @@ const practiceStore = (() => {
       const instance = app.initializeApp(window.realFinnishFirebaseConfig);
       cloud = { auth, fs, authClient: auth.getAuth(instance), db: fs.getFirestore(instance) };
       auth.onAuthStateChanged(cloud.authClient, (next) => {
-        const previous = user?.uid;
-        if (previous !== next?.uid) document.dispatchEvent(new Event("realfinnish:before-identity"));
+        const isInitial = !authResolved;
+        authResolved = true;
+        const previous = user?.uid || null;
+        const nextUid = next?.uid || null;
+        const reason = isInitial
+          ? "hydrate"
+          : previous && !nextUid
+            ? "sign-out"
+            : previous && nextUid && previous !== nextUid
+              ? "switch"
+              : "sign-in";
+        if (previous !== nextUid) {
+          document.dispatchEvent(new CustomEvent("realfinnish:before-identity", { detail: { reason, previous, next: nextUid } }));
+        }
         unsubscribe?.();
         unsubscribe = null;
         if (retryTimer) {
@@ -256,8 +325,8 @@ const practiceStore = (() => {
         lastError = "";
         user = next;
         status = next ? "loading" : "guest";
-        if (previous !== user?.uid) {
-          document.dispatchEvent(new Event("realfinnish:identity"));
+        if (previous !== nextUid) {
+          document.dispatchEvent(new CustomEvent("realfinnish:identity", { detail: { reason, previous, next: nextUid } }));
           if (previous) memory.delete(previous);
         }
         if (user) {
@@ -312,7 +381,7 @@ const practiceStore = (() => {
     if (!user) changed();
   });
   return {
-    connect, signIn, signOut, getIdToken, retry, canImport, importGuest, get, entries, save, readLegacy, saveLegacy, learnedVocabulary,
+    connect, signIn, signOut, getIdToken, retry, canImport, importGuest, get, entries, entriesWithMeta, save, removeMany, resetAll, readLegacy, saveLegacy, learnedVocabulary,
     account: () => ({ user, status, error: lastError, configured: Boolean(window.realFinnishFirebaseConfig), available: Boolean(cloud), pending: Object.keys(bucket().pending).length })
   };
 })();

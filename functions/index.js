@@ -19,6 +19,13 @@ const WRITING_MAX_CHARS = {
   Keskitaso: 2200,
   "Ylin taso": 3600
 };
+const TTS_VOICE = process.env.TTS_VOICE || "fi-FI-Wavenet-A";
+const TTS_LANGUAGE = "fi-FI";
+const TTS_MAX_CHARS = 80;
+const TTS_MONTHLY_CHAR_LIMIT = Number(process.env.TTS_MONTHLY_CHAR_LIMIT || 800000);
+const TTS_IP_PER_MINUTE_LIMIT = Number(process.env.TTS_IP_PER_MINUTE_LIMIT || 40);
+const ttsIpHits = new Map();
+let ttsTokenCache = null;
 
 const SYSTEM_PROMPT = [
   "You are a concise Finnish language dictionary assistant.",
@@ -474,6 +481,194 @@ exports.checkWriting = onRequest(
       await refundQuota(userQuotaRef, monthlyQuotaRef);
       console.error("checkWriting failed:", err);
       res.status(502).json({ error: "AI writing tutor error. Please try again." });
+    }
+  }
+);
+
+function normalizeTtsText(value) {
+  return String(value || "")
+    .normalize("NFC")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")
+    .trim();
+}
+
+function ttsCacheKey(text) {
+  const input = `${TTS_VOICE}|${text.toLocaleLowerCase("fi")}`;
+  return crypto.createHash("sha256").update(input).digest("hex").slice(0, 32);
+}
+
+function checkTtsIpLimit(ip) {
+  const key = String(ip || "unknown").split(",")[0].trim() || "unknown";
+  const now = Date.now();
+  const windowStart = now - 60_000;
+  const recent = (ttsIpHits.get(key) || []).filter((ts) => ts > windowStart);
+  if (recent.length >= TTS_IP_PER_MINUTE_LIMIT) {
+    ttsIpHits.set(key, recent);
+    return false;
+  }
+  recent.push(now);
+  ttsIpHits.set(key, recent);
+  if (ttsIpHits.size > 2000) {
+    for (const [entryKey, list] of ttsIpHits) {
+      const alive = list.filter((ts) => ts > windowStart);
+      if (alive.length) ttsIpHits.set(entryKey, alive);
+      else ttsIpHits.delete(entryKey);
+    }
+  }
+  return true;
+}
+
+async function getGoogleAccessToken() {
+  if (ttsTokenCache && Date.now() < ttsTokenCache.expiresAt) {
+    return ttsTokenCache.token;
+  }
+  const tokenObj = await admin.credential.applicationDefault().getAccessToken();
+  const token = tokenObj?.access_token;
+  if (!token) throw new Error("Failed to obtain Google Cloud access token");
+  const expiresIn = Math.max(120, Number(tokenObj.expires_in) || 3600);
+  ttsTokenCache = {
+    token,
+    expiresAt: Date.now() + (expiresIn - 60) * 1000
+  };
+  return token;
+}
+
+async function synthesizeFinnishMp3(text) {
+  const token = await getGoogleAccessToken();
+  const res = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      input: { text },
+      voice: { languageCode: TTS_LANGUAGE, name: TTS_VOICE },
+      audioConfig: { audioEncoding: "MP3", speakingRate: 1.0 }
+    })
+  });
+  if (!res.ok) {
+    const errBody = await res.text().catch(() => "");
+    throw new Error(`Cloud TTS HTTP ${res.status}: ${errBody.slice(0, 300)}`);
+  }
+  const data = await res.json();
+  if (!data?.audioContent) throw new Error("Empty Cloud TTS audioContent");
+  return data.audioContent;
+}
+
+async function refundTtsChars(metaRef, charCount) {
+  try {
+    await db.runTransaction(async (tx) => {
+      const snap = await tx.get(metaRef);
+      if (!snap.exists) return;
+      const data = snap.data() || {};
+      const nextChars = Math.max(0, Number(data.chars || 0) - charCount);
+      const nextCount = Math.max(0, Number(data.count || 0) - 1);
+      tx.set(metaRef, { chars: nextChars, count: nextCount, updatedAt: Date.now() }, { merge: true });
+    });
+  } catch (refundErr) {
+    console.error("Failed to refund TTS quota:", refundErr);
+  }
+}
+
+exports.pronounceWord = onRequest(
+  { region: "europe-north1", cors: true, maxInstances: 10 },
+  async (req, res) => {
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.status(405).json({ error: "Method not allowed" });
+      return;
+    }
+
+    const text = normalizeTtsText(req.query?.text);
+    if (!text) {
+      res.status(400).json({ error: "Missing text parameter." });
+      return;
+    }
+    if (text.length > TTS_MAX_CHARS) {
+      res.status(400).json({ error: `Text exceeds the ${TTS_MAX_CHARS}-character pronunciation limit.` });
+      return;
+    }
+
+    const sendAudio = (audioBase64, cacheStatus) => {
+      const buffer = Buffer.from(audioBase64, "base64");
+      res.set("Content-Type", "audio/mpeg");
+      res.set("Cache-Control", "public, max-age=31536000, immutable");
+      res.set("X-TTS-Cache", cacheStatus);
+      res.set("Content-Length", String(buffer.length));
+      if (req.method === "HEAD") {
+        res.status(200).end();
+        return;
+      }
+      res.status(200).send(buffer);
+    };
+
+    // 1. Check shared Firestore TTS cache first (free, unlimited replays).
+    const key = ttsCacheKey(text);
+    const cacheRef = db.collection("tts_cache").doc(key);
+    try {
+      const cachedSnap = await cacheRef.get();
+      if (cachedSnap.exists && cachedSnap.data()?.audioBase64) {
+        sendAudio(cachedSnap.data().audioBase64, "HIT");
+        return;
+      }
+    } catch (err) {
+      console.error("pronounceWord cache read failed:", err);
+    }
+
+    // 2. Throttle uncached synthesis per IP and enforce monthly free-tier character cap.
+    const clientIp = req.get("x-forwarded-for") || req.ip || "";
+    if (!checkTtsIpLimit(clientIp)) {
+      res.status(429).json({ error: "Too many new pronunciation requests. Please wait a moment." });
+      return;
+    }
+
+    const month = monthUtc();
+    const metaRef = db.collection("ai_meta").doc(`tts_month_${month}`);
+    const charCount = text.length;
+    try {
+      await db.runTransaction(async (tx) => {
+        const snap = await tx.get(metaRef);
+        const data = snap.exists ? snap.data() || {} : {};
+        const usedChars = Number(data.chars || 0);
+        const usedCount = Number(data.count || 0);
+        if (usedChars + charCount > TTS_MONTHLY_CHAR_LIMIT) {
+          const err = new Error("Monthly free pronunciation cap reached.");
+          err.status = 429;
+          throw err;
+        }
+        tx.set(metaRef, {
+          chars: usedChars + charCount,
+          count: usedCount + 1,
+          updatedAt: Date.now()
+        }, { merge: true });
+      });
+    } catch (err) {
+      if (err.status === 429) {
+        res.status(429).json({ error: err.message });
+        return;
+      }
+      console.error("pronounceWord quota error:", err);
+      res.status(500).json({ error: "Could not verify pronunciation quota." });
+      return;
+    }
+
+    // 3. Synthesize once with Google Cloud TTS and save to shared cache for all learners.
+    try {
+      const audioBase64 = await synthesizeFinnishMp3(text);
+      await cacheRef.set({
+        text,
+        voice: TTS_VOICE,
+        chars: charCount,
+        audioBase64,
+        createdAt: Date.now()
+      });
+      sendAudio(audioBase64, "MISS");
+    } catch (err) {
+      await refundTtsChars(metaRef, charCount);
+      console.error("pronounceWord failed:", err);
+      res.status(502).json({ error: "Pronunciation service error. Please try again." });
     }
   }
 );

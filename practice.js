@@ -449,9 +449,9 @@
     chart.replaceChildren(goalLine, barsWrap);
   }
 
-  async function renderReadList(targetLevel = null, isCurrent = () => true) {
+  async function renderReadList(targetLevel = null, isCurrent = () => true, { force = false } = {}) {
     const info = targetLevel && readingLevelByName[targetLevel] ? readingLevelByName[targetLevel] : null;
-    if (realFinnishNavigation.ready && !realFinnishNavigation.applying) {
+    if (!force && realFinnishNavigation.ready && !realFinnishNavigation.applying) {
       return realFinnishNavigation.go(info ? '/learning/reading/' + info.slug : '/learning/reading');
     }
     activeReviewPassage = null;
@@ -465,12 +465,12 @@
         ]);
       }
     } catch {
-      if (!isCurrent()) return;
+      if (!isCurrent() || reading) return;
       html(read, `<div class="practice-heading"><h1>Reading</h1><p>Couldn’t load passages right now. Check your connection and try again.</p><button class="primary-button" type="button" id="readRetryLoad">Try again</button></div>`);
-      $("#readRetryLoad").onclick = () => renderReadList(targetLevel, isCurrent);
+      $("#readRetryLoad").onclick = () => renderReadList(targetLevel, isCurrent, { force: true });
       return;
     }
-    if (!isCurrent()) return;
+    if (!isCurrent() || reading) return;
     if (info) {
       readLevel = info.level;
       const available = index.levels?.[info.slug] || [];
@@ -528,8 +528,7 @@
         label("dd", item.guideBody)
       );
     }
-    const personal = practiceStore.entries("passage:");
-    if (personal.length) $("#personalTexts").append(label("h2", "My texts"), ...personal.map(([, passage]) => passageButton(passage, true)));
+    renderPersonalTexts();
     $("#pasteForm").addEventListener("submit", (event) => {
       event.preventDefault();
       const data = new FormData(event.target);
@@ -539,6 +538,14 @@
       practiceStore.save("passage:" + passage.id, passage);
       openPassage(passage);
     });
+  }
+
+  function renderPersonalTexts() {
+    const container = $("#personalTexts");
+    if (!container) return;
+    const personal = practiceStore.entries("passage:");
+    container.replaceChildren();
+    if (personal.length) container.append(label("h2", "My texts"), ...personal.map(([, passage]) => passageButton(passage, true)));
   }
 
   function passageTitle(passage) {
@@ -581,7 +588,7 @@
     if (personal) row.append(trashButton("Delete", () => {
       if (!window.confirm(copy("Delete “{title}” from My texts?", { title: passageTitle(passage) }))) return;
       practiceStore.save("passage:" + passage.id, null);
-      renderReadList();
+      renderPersonalTexts();
     }));
     return row;
   }
@@ -634,7 +641,7 @@
         ? !savedAttempt.submitted
         : true;
     const hideFinish = Boolean(options.hideFinish || inlineQuestions);
-    reading = { passage, mode: options.mode || "read", elapsed: initialElapsed, started: null, saved: new Set(), limitMinutes, limitMs, wasPausedForLibrary: false };
+    reading = { passage, mode: options.mode || "read", elapsed: initialElapsed, started: null, saved: new Set(), limitMinutes, limitMs, wasPausedForLibrary: false, autoPaused: false };
     if (reading.mode !== "yki" && isReadingPassageId(passage.id)) loadPassageGlossary(passage.id);
     const timerMarkup = limitMs > 0
       ? `<div class="reader-timer yki-reading-timer yki-clock-wrap" id="readerTimer">
@@ -697,7 +704,7 @@
       renderReadList(backLevel);
     };
     $("#readerLibrary").onclick = () => {
-      if (reading.started !== null) {
+      if (reading.started !== null || reading.autoPaused) {
         reading.wasPausedForLibrary = true;
         stopReadingTimer();
       }
@@ -863,7 +870,10 @@
     }
     updateClock();
     updateSavedWords();
-    if (shouldAutoStart) startReadingTimer();
+    if (shouldAutoStart) {
+      if (document.hidden) reading.autoPaused = true;
+      else startReadingTimer();
+    }
     window.scrollTo(0, 0);
     $("#allTexts").focus({ preventScroll: true });
   }
@@ -974,6 +984,7 @@
   function startReadingTimer() {
     clearInterval(clock);
     reading.wasPausedForLibrary = false;
+    reading.autoPaused = false;
     reading.started = performance.now();
     $("#readerTimer")?.classList.add("is-running");
     const toggleBtn = $("#toggleClock");
@@ -982,16 +993,28 @@
     clock = setInterval(updateClock, 200);
   }
 
-  function stopReadingTimer() {
+  function stopReadingTimer({ auto = false } = {}) {
     const wasRunning = reading.started !== null;
     clearInterval(clock);
     reading.elapsed = elapsedReading();
     reading.started = null;
+    reading.autoPaused = Boolean(auto && wasRunning);
     $("#readerTimer")?.classList.remove("is-running");
     const toggleBtn = $("#toggleClock");
     if (wasRunning && toggleBtn) setCopy(toggleBtn, "Resume");
     updateClock();
     return reading.elapsed;
+  }
+
+  function pauseReadingForBackground() {
+    if (!reading || reading.started === null) return;
+    stopReadingTimer({ auto: true });
+  }
+
+  function resumeReadingFromBackground() {
+    if (!reading || !reading.autoPaused || document.hidden) return;
+    if (getActiveScreenName() !== reading.mode || !$("#reader")) return;
+    startReadingTimer();
   }
 
   function displayTime(ms) {
@@ -1278,7 +1301,7 @@
     }
     reading.saved.add(key);
     if (!existing) {
-      practiceStore.save(key, { term, sentence, passageId: passage.id, title: passage.title, ...(reading.mode === "yki" ? { source: "YKI", level: passage.level } : {}), ...definition(term, passage) });
+      practiceStore.save(key, { term, sentence, passageId: passage.id, title: passage.title, savedAt: Date.now(), ...(reading.mode === "yki" ? { source: "YKI", level: passage.level } : {}), ...definition(term, passage) });
       animateSave(term, source);
     }
     updateSavedWords();
@@ -1474,13 +1497,22 @@
     window.scrollTo(0, 0);
   }
 
+  function pronounceRow(tag, text, className = "") {
+    const row = element("div", undefined, className ? `word-speak-row ${className}-row` : "word-speak-row");
+    const node = element(tag, text, className || undefined);
+    node.lang = "fi";
+    row.append(node);
+    if (window.realFinnishSpeech?.createButton) {
+      row.append(window.realFinnishSpeech.createButton(text, { copy, bindCopy }));
+    }
+    return row;
+  }
+
   function wordCard(key, item) {
     const card = element("article", undefined, "word-card");
     const { lemma, meaning, my, localized, example } = wordDetails(item);
-    const heading = element("h3", item.term);
-    heading.lang = "fi";
-    card.append(heading);
-    if (lemma && wordKey(lemma) !== wordKey(item.term)) card.append(element("p", lemma, "word-lemma"));
+    card.append(pronounceRow("h3", item.term));
+    if (lemma && wordKey(lemma) !== wordKey(item.term)) card.append(pronounceRow("p", lemma, "word-lemma"));
     card.append(bindCopy(element("p", undefined, itemMeaning(item) ? "" : "muted"), () => itemMeaning(item) || copy("Meaning needed")));
     if (example) {
       const exampleEl = element("p", example, "word-example");
@@ -1618,9 +1650,7 @@
 
   function learnedCard(items) {
     const card = element("article", undefined, "word-card");
-    const heading = element("h3", items[0].term);
-    heading.lang = "fi";
-    card.append(heading);
+    card.append(pronounceRow("h3", items[0].term));
     const distinct = new Set();
     for (const item of items) {
       const details = wordDetails(item);
@@ -1629,9 +1659,7 @@
       distinct.add(id);
       const row = element("div", undefined, "learned-entry");
       if (details.lemma && wordKey(details.lemma) !== wordKey(item.term)) {
-        const lemma = element("p", details.lemma, "word-lemma");
-        lemma.lang = "fi";
-        row.append(lemma);
+        row.append(pronounceRow("p", details.lemma, "word-lemma"));
       }
       row.append(bindCopy(element("p"), () => itemMeaning(item) || copy("Meaning needed")));
       if (details.example) {
@@ -1656,7 +1684,15 @@
   }
 
   function savedEntries() {
-    return practiceStore.entries("word:").filter(([, item]) => !item.learnedAt).reverse();
+    return practiceStore.entriesWithMeta("word:")
+      .filter(([, item]) => !item.learnedAt)
+      .sort(([, leftItem, leftUpdated], [, rightItem, rightUpdated]) => {
+        const leftTime = Math.max(Number(leftUpdated) || 0, Number(leftItem?.savedAt) || 0);
+        const rightTime = Math.max(Number(rightUpdated) || 0, Number(rightItem?.savedAt) || 0);
+        if (rightTime !== leftTime) return rightTime - leftTime;
+        return String(leftItem.term || "").localeCompare(String(rightItem.term || ""), "fi");
+      })
+      .map(([key, item]) => [key, item]);
   }
 
   function renderLibrary(query = "") {
@@ -1816,10 +1852,8 @@
     for (const [, item] of chosen) {
       const { lemma, meaning, my, localized, example } = wordDetails(item);
       const card = element("article", undefined, "word-card");
-      const heading = element("h3", item.term);
-      heading.lang = "fi";
-      card.append(heading);
-      if (lemma && wordKey(lemma) !== wordKey(item.term)) card.append(element("p", lemma, "word-lemma"));
+      card.append(pronounceRow("h3", item.term));
+      if (lemma && wordKey(lemma) !== wordKey(item.term)) card.append(pronounceRow("p", lemma, "word-lemma"));
       card.append(bindCopy(element("p"), () => itemMeaning(item)));
       if (example) {
         const exampleEl = element("p", example, "word-example");
@@ -1887,8 +1921,17 @@
       setCopy(feedback, correct ? "Correct. Moved to Learned words." : "Still in Saved words.");
       field.readOnly = true;
       const answer = $("#revealedLibraryAnswer");
-      answer.textContent = item.term;
+      const answerText = element("span", item.term);
+      answerText.lang = "fi";
+      answer.replaceChildren(answerText);
+      if (window.realFinnishSpeech?.createButton) {
+        answer.append(window.realFinnishSpeech.createButton(item.term, { copy, bindCopy }));
+      }
       answer.hidden = false;
+      const revealedLemma = wordDetails(item).lemma;
+      if (revealedLemma && wordKey(revealedLemma) !== wordKey(item.term)) {
+        answer.after(pronounceRow("p", revealedLemma, "word-lemma"));
+      }
       const next = button("Next word", () => {
         session.index++;
         renderLibraryPractice();
@@ -2135,7 +2178,7 @@
     if (!control) return;
     event.preventDefault();
     if (control.dataset.mode === "library" && reading) {
-      if (reading.started !== null) {
+      if (reading.started !== null || reading.autoPaused) {
         reading.wasPausedForLibrary = true;
         stopReadingTimer();
       }
@@ -2163,9 +2206,11 @@
       libraryPractice = null;
       library.replaceChildren();
     }
-    if (screen === "read" && !reading) renderReadList();
-    if (screen === "speak" && !drill) renderSpeak();
-    if (screen === "library" && !libraryPractice) renderLibrary();
+    if (!realFinnishNavigation.applying) {
+      if (screen === "read" && !reading) renderReadList();
+      if (screen === "speak" && !drill) renderSpeak();
+      if (screen === "library" && !libraryPractice) renderLibrary();
+    }
     if (screen === "main") renderToday();
   });
 
@@ -2175,12 +2220,29 @@
     renderToday();
     renderBestScore();
     updateSavedWords();
+    if (getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
+      renderLibrary($("#librarySearch")?.value);
+    }
+    if (getActiveScreenName() === "read" && !reading && $("#personalTexts")) {
+      renderPersonalTexts();
+    }
   });
   document.addEventListener("realfinnish:language", () => {
     refreshLanguage();
     updateClock();
   });
-  document.addEventListener("realfinnish:identity", () => {
+  document.addEventListener("realfinnish:identity", (event) => {
+    if (event.detail?.reason === "sign-in") {
+      renderToday();
+      applyTheme();
+      applyReadingSettings();
+      renderBestScore();
+      updateSavedWords();
+      if (getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
+        renderLibrary($("#librarySearch")?.value);
+      }
+      return;
+    }
     state.words = [];
     state.activeCategory = null;
     state.allWords = [];
@@ -2395,7 +2457,14 @@
     $("#aiDialog").showModal();
   }
 
-  $("#settingsButton").onclick = () => settingsDialog.showModal();
+  $("#settingsButton").onclick = () => {
+    const dataFeedback = $("#settingsDataFeedback");
+    if (dataFeedback) {
+      dataFeedback.textContent = "";
+      dataFeedback.className = "feedback";
+    }
+    settingsDialog.showModal();
+  };
   settingsDialog.addEventListener("click", handleDialogBackdropClick);
   $("#aiDialog").addEventListener("click", handleDialogBackdropClick);
   themeInputs.forEach((input) => {
@@ -2403,6 +2472,46 @@
   });
   $("#accountButton").onclick = () => { renderAccount(); $("#accountDialog").showModal(); };
   $("#aiSettingsButton").onclick = () => openAiDialog();
+  $("#clearSavedWordsButton").onclick = () => {
+    const dataFeedback = $("#settingsDataFeedback");
+    const saved = savedEntries();
+    if (!saved.length) {
+      if (dataFeedback) {
+        setCopy(dataFeedback, "No saved words to clear.");
+        dataFeedback.className = "feedback";
+      }
+      return;
+    }
+    if (!window.confirm(copy("Clear all {count} saved words from your Library? Learned words will be kept.", { count: number(saved.length) }))) return;
+    practiceStore.removeMany(saved.map(([key]) => key));
+    if (getActiveScreenName() === "library" && !libraryPractice) renderLibrary($("#librarySearch")?.value);
+    if (dataFeedback) {
+      setCopy(dataFeedback, "Cleared {count} saved words.", { count: number(saved.length) });
+      dataFeedback.className = "feedback is-correct";
+    }
+  };
+  $("#resetAppButton").onclick = () => {
+    if (!window.confirm(copy("Reset RealFinnish to default? This clears your saved and learned words, personal texts, practice history, API key, and resets theme and language to defaults."))) return;
+    practiceStore.resetAll();
+    realFinnishAI.clearConfig();
+    try { localStorage.removeItem("realfinnish.language"); } catch {}
+    setLanguage("en");
+    state.words = [];
+    state.activeCategory = null;
+    state.allWords = [];
+    libraryView = "saved";
+    libraryPractice = null;
+    closeReading();
+    closeDrill();
+    window.realFinnishYkiWriting?.cleanup?.();
+    realFinnishNavigation.clearSnapshots();
+    applyTheme();
+    renderToday();
+    renderBestScore();
+    // Let go('/') close #settingsDialog via syncDialogs([]) while applying=true
+    // so dialog.close listener does not fire a competing history.back().
+    realFinnishNavigation.go("/", { replace: true });
+  };
 
   async function indexVocabulary() {
     const batches = await Promise.allSettled(fallbackCategories.filter((category) => category.enabled).map(loadCategoryWords));
@@ -2439,8 +2548,18 @@
   darkDevice.addEventListener("change", applyTheme);
   applyTheme();
   renderToday();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pauseReadingForBackground();
+    else resumeReadingFromBackground();
+  });
+  window.addEventListener("pagehide", pauseReadingForBackground);
+  window.addEventListener("pageshow", () => {
+    if (!document.hidden) resumeReadingFromBackground();
+  });
+  window.addEventListener("blur", pauseReadingForBackground);
   window.addEventListener("focus", () => {
     if (getActiveScreenName() === "main") renderToday();
+    if (!document.hidden) resumeReadingFromBackground();
   });
   practiceTime.start({
     dayOf: localDay,
@@ -2472,7 +2591,7 @@
     const key = itemKey(term, ctx);
     const existing = practiceStore.get(key);
     if (!existing) {
-      practiceStore.save(key, { term, sentence: ctx, passageId, title, source, ...(level ? { level } : {}) });
+      practiceStore.save(key, { term, sentence: ctx, passageId, title, source, savedAt: Date.now(), ...(level ? { level } : {}) });
     }
     return { saved: true, already: Boolean(existing) };
   }
@@ -2507,7 +2626,7 @@
       readLevel,speakLevel,previewSeconds,libraryView,
       librarySearch:$('#librarySearch')?.value || '',
       returnPath:readerRoute() || libraryReturnPath,
-      reading:reading ? {passageId:reading.passage.id,elapsed:elapsedReading(),wasRunning:reading.started !== null,wasPausedForLibrary:Boolean(reading.wasPausedForLibrary),saved:[...reading.saved],settingsOpen:!$('#readerSettings')?.hidden} : null,
+      reading:reading ? {passageId:reading.passage.id,elapsed:elapsedReading(),wasRunning:reading.started !== null || Boolean(reading.autoPaused),wasPausedForLibrary:Boolean(reading.wasPausedForLibrary),saved:[...reading.saved],settingsOpen:!$('#readerSettings')?.hidden} : null,
       drill:drill ? structuredClone(drill) : null
     }),
     async restoreRoute(route, saved, isCurrent = () => true) {
