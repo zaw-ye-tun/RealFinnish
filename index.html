@@ -33,6 +33,11 @@
       function gtag(){dataLayer.push(arguments);}
       gtag("js", new Date());
       gtag("config", "G-WZ785VQYXX");
+      window.realFinnishTrack = function(name, params) {
+        try {
+          if (typeof gtag === "function") gtag("event", name, params || {});
+        } catch {}
+      };
     </script>
   </head>
   <body>

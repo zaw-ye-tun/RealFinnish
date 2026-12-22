@@ -101,6 +101,7 @@ const realFinnishSpeech = (() => {
     const slow = norm === lastNormalizedText ? !lastSlow : false;
     lastNormalizedText = norm;
     lastSlow = slow;
+    window.realFinnishTrack?.("pronounce_word", { speed: slow ? "slow" : "normal" });
 
     stop();
     const serial = playSerial;

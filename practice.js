@@ -784,6 +784,7 @@
         practiceStore.save(readAttemptKey(passage.id), { answers, submitted, ...timing, updatedAt: new Date().toISOString() });
         refreshFeedback();
         if (submitted) {
+          window.realFinnishTrack?.("reading_completed", { source_mode: "reading", level: passage.level || "" });
           const correct = inlineQuestions.filter((q, i) => String(answers[i]) === String(q.answer)).length;
           if (correct === inlineQuestions.length) {
             record("reading", 1, {
@@ -1302,6 +1303,10 @@
     reading.saved.add(key);
     if (!existing) {
       practiceStore.save(key, { term, sentence, passageId: passage.id, title: passage.title, savedAt: Date.now(), ...(reading.mode === "yki" ? { source: "YKI", level: passage.level } : {}), ...definition(term, passage) });
+      window.realFinnishTrack?.("word_saved", {
+        source_mode: reading.mode === "yki" ? "yki_reading" : (passage.topic === "My text" ? "personal_text" : "reading"),
+        level: passage.level || "custom"
+      });
       animateSave(term, source);
     }
     updateSavedWords();
@@ -1915,6 +1920,7 @@
         const latest = practiceStore.get(key);
         if (latest && !latest.learnedAt) {
           practiceStore.save(key, { ...latest, learnedAt: new Date().toISOString() });
+          window.realFinnishTrack?.("word_learned", { source_mode: "library" });
           session.correct++;
         }
       }
@@ -2469,6 +2475,9 @@
   $("#aiDialog").addEventListener("click", handleDialogBackdropClick);
   $("#betaButton").onclick = () => $("#betaDialog").showModal();
   $("#betaDialog").addEventListener("click", handleDialogBackdropClick);
+  $("#betaFeedbackLink")?.addEventListener("click", () => {
+    window.realFinnishTrack?.("beta_feedback_click", { page_path: location.pathname });
+  });
   themeInputs.forEach((input) => {
     input.addEventListener("change", () => adjustSetting("appearance", input.value));
   });
@@ -2594,6 +2603,7 @@
     const existing = practiceStore.get(key);
     if (!existing) {
       practiceStore.save(key, { term, sentence: ctx, passageId, title, source, savedAt: Date.now(), ...(level ? { level } : {}) });
+      window.realFinnishTrack?.("word_saved", { source_mode: "yki_writing", level: level || "" });
     }
     return { saved: true, already: Boolean(existing) };
   }

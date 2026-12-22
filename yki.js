@@ -257,6 +257,7 @@
         timing = { elapsedMs: prev.elapsedMs, limitMs: prev.limitMs || limitMs };
       }
       practiceStore.save(key(), { answers, submitted, ...timing, updatedAt: new Date().toISOString() });
+      if (submitted) window.realFinnishTrack?.('reading_completed', { source_mode: 'yki_reading', level: active.level || '' });
       refreshFeedback();
     }
     function refreshFeedback() {

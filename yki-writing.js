@@ -473,6 +473,7 @@
         taskId: activeTask.id,
         wordCount: wc
       });
+      window.realFinnishTrack?.("writing_completed", { source_mode: "yki_writing", level: activeTask.level || "" });
       renderTaskView();
     } catch (error) {
       if (!activeTask || stage !== "submitting") return;

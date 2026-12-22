@@ -1038,6 +1038,7 @@ function saveLearnedWord(categoryId, word) {
   });
 
   practiceStore.saveLegacy(getLearnedWordsKey(categoryId), learnedWords);
+  window.realFinnishTrack?.("word_learned", { source_mode: "vocabulary", category: categoryId });
 }
 
 function readLearnedWords(categoryId = "puhekieli") {
