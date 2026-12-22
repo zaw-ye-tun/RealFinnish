@@ -2467,6 +2467,8 @@
   };
   settingsDialog.addEventListener("click", handleDialogBackdropClick);
   $("#aiDialog").addEventListener("click", handleDialogBackdropClick);
+  $("#betaButton").onclick = () => $("#betaDialog").showModal();
+  $("#betaDialog").addEventListener("click", handleDialogBackdropClick);
   themeInputs.forEach((input) => {
     input.addEventListener("change", () => adjustSetting("appearance", input.value));
   });

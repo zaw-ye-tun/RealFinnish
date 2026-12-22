@@ -41,8 +41,9 @@
         <button class="icon-button is-hidden" id="backButton" type="button" aria-label="Go back" data-i18n-aria-label="backLabel">
           <span aria-hidden="true">‹</span>
         </button>
-        <div>
+        <div class="brand-group">
           <a href="#main" class="wordmark" data-mode="main" title="Home"><img class="brand-3d-icon" src="icons/realfinnish-3d.svg" width="40" height="40" alt="" aria-hidden="true"><span class="wordmark-name">Real<span>Finnish</span></span></a>
+          <button class="beta-pill" type="button" id="betaButton" aria-haspopup="dialog" aria-controls="betaDialog" aria-label="Beta feedback" title="Beta feedback">Beta</button>
           <p id="screenTitle" class="sr-only" data-screen-title="home">Learn real-life Finnish</p>
         </div>
         <div class="header-actions">
@@ -442,6 +443,20 @@
           <form method="dialog"><button class="quiet-button" aria-label="Close" type="submit">Close</button></form>
         </div>
         <div class="ai-dialog-content" id="aiDialogContent"></div>
+      </dialog>
+
+      <dialog class="notes-dialog" id="betaDialog" aria-labelledby="betaTitle">
+        <div class="dialog-header">
+          <h2 id="betaTitle">RealFinnish Beta</h2>
+          <form method="dialog"><button class="quiet-button" aria-label="Close" type="submit" autofocus>Close</button></form>
+        </div>
+        <div class="beta-dialog-content">
+          <p>RealFinnish is currently in Beta. We’re actively improving reading passages, pronunciation, and practice tools.</p>
+          <p class="muted">Found a bug, a translation issue, or have an idea? Share quick feedback using our form — you can attach screenshots too.</p>
+          <div class="action-row">
+            <a class="primary-button beta-feedback-link" id="betaFeedbackLink" href="https://docs.google.com/forms/d/e/1FAIpQLSey9w3xa87XnszZ6--H0rrUyQpeCrvJ8OGLuAoLJsTBEOiFnA/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">Send feedback</a>
+          </div>
+        </div>
       </dialog>
 
       <dialog class="notes-dialog" id="notesDialog" aria-labelledby="notesTitle">

@@ -49,8 +49,28 @@ button:focus-visible, a:focus-visible, select:focus-visible, summary:focus-visib
   border-color: var(--line);
   backdrop-filter: none;
 }
+.brand-group { display: inline-flex; align-items: center; gap: .45rem; min-width: 0; }
 .wordmark { display: inline-flex; align-items: center; gap: .45rem; color: var(--text); font-size: clamp(1.05rem, 4.7vw, 1.38rem); font-weight: 720; letter-spacing: -.055em; text-decoration: none; }
 .wordmark-name > span { color: var(--primary-dark); }
+.beta-pill {
+  flex: 0 0 auto;
+  min-height: 24px;
+  padding: .16rem .5rem;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: .7rem;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, transform .12s ease;
+}
+.beta-pill:hover { border-color: var(--primary-dark); }
+.beta-pill:active { transform: scale(.95); }
+.beta-pill:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .brand-3d-icon { flex: 0 0 auto; width: 40px; height: 40px; }
 @media (max-width: 400px) {
   .app-header:has(#backButton:not(.is-hidden)) .wordmark-name { display: none; }
@@ -535,7 +555,10 @@ input, textarea, select { font: inherit; }
 #replyActions { margin-top: .9rem; }
 .account-content { padding: 1rem; }
 .account-content button { margin: .3rem .45rem .15rem 0; }
-.settings-dialog, #accountDialog, #aiDialog { width: min(29rem, calc(100% - 1.5rem)); margin: max(.75rem, env(safe-area-inset-top)) auto auto; border-radius: var(--radius); }
+.settings-dialog, #accountDialog, #aiDialog, #betaDialog { width: min(29rem, calc(100% - 1.5rem)); margin: max(.75rem, env(safe-area-inset-top)) auto auto; border-radius: var(--radius); }
+.beta-dialog-content { display: grid; gap: .8rem; padding: 1rem; }
+.beta-dialog-content p { margin: 0; line-height: 1.55; }
+.beta-feedback-link { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 .app-shell:has(#accountDialog[open], #notesDialog[open], #aiDialog[open]) .settings-dialog,
 .app-shell:has(#accountDialog[open], #notesDialog[open], #aiDialog[open]) .settings-dialog::backdrop { visibility: hidden; }
 .settings-content { display: grid; gap: .85rem; padding: .9rem 1rem 1rem; }
