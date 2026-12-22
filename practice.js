@@ -90,6 +90,7 @@
   let libraryView = "saved";
   let libraryReturnPath = null;
   let libraryPractice = null;
+  let activeWritingReviewId = null;
   const undoTimers = new Map();
   let lastScrollAt = 0;
   window.addEventListener("scroll", () => { lastScrollAt = performance.now(); }, { passive: true });
@@ -181,7 +182,9 @@
         });
       });
     }
-    if (getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
+    if (getActiveScreenName() === "library" && activeWritingReviewId) {
+      renderLibraryWritingReview(activeWritingReviewId);
+    } else if (getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
       renderLibrary($("#librarySearch")?.value);
     }
   }
@@ -1223,7 +1226,7 @@
     }
     if (!jobs.length) return Promise.resolve();
     return Promise.all(jobs).then(() => {
-      if (loadedAny && getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
+      if (loadedAny && getActiveScreenName() === "library" && !libraryPractice && !activeWritingReviewId && !library.querySelector("form")) {
         renderLibrary($("#librarySearch")?.value);
       }
     });
@@ -1700,8 +1703,109 @@
       .map(([key, item]) => [key, item]);
   }
 
+  function writingReviewEntries() {
+    return practiceStore.entriesWithMeta("writing-review:")
+      .sort(([, leftItem, leftUpdated], [, rightItem, rightUpdated]) => {
+        const leftTime = Math.max(Number(leftItem?.savedAt) || 0, Number(leftUpdated) || 0);
+        const rightTime = Math.max(Number(rightItem?.savedAt) || 0, Number(rightUpdated) || 0);
+        return rightTime - leftTime;
+      })
+      .map(([key, item]) => [key, item]);
+  }
+
+  function formatReviewDuration(ms) {
+    const totalSec = Math.max(0, Math.round(Number(ms || 0) / 1000));
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function writingReviewTitle(entry) {
+    const lang = state.language === "my" ? "my" : "en";
+    return entry.title?.[lang] || entry.title?.en || entry.title?.fi || "";
+  }
+
+  function writingReviewCard(key, entry) {
+    const card = element("article", undefined, "word-card writing-review-card");
+    const passed = Boolean(entry.review?.passedLevel);
+    const badge = element("span", undefined, `writing-review-badge${passed ? " is-pass" : " is-work"}`);
+    bindCopy(badge, () => `${copy(passed ? "Meets level target" : "Keep building toward target")} · ${copy(entry.level || "Perustaso")}`);
+    card.append(badge);
+
+    const locTitle = writingReviewTitle(entry);
+    const heading = element("h3", locTitle || entry.title?.fi || "");
+    if (!locTitle && entry.title?.fi) heading.lang = "fi";
+    card.append(heading);
+
+    if (entry.title?.fi && locTitle && locTitle !== entry.title.fi) {
+      const fiSub = element("p", entry.title.fi, "word-lemma");
+      fiSub.lang = "fi";
+      card.append(fiSub);
+    }
+
+    const metaParts = [];
+    const ts = Number(entry.reviewedAt || entry.savedAt) || 0;
+    if (ts) {
+      metaParts.push(new Intl.DateTimeFormat(state.language || "en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(ts)));
+    }
+    const usedMs = Number(entry.elapsedMs) || 0;
+    const durationMin = Number(entry.durationMinutes) || 0;
+    if (usedMs > 0 && durationMin > 0) {
+      metaParts.push(copy("Time: {used} / {limit}", {
+        used: formatReviewDuration(usedMs),
+        limit: formatReviewDuration(durationMin * 60_000)
+      }));
+    }
+    metaParts.push(copy("{count} words", { count: number(Number(entry.wordCount) || 0) }));
+    card.append(bindCopy(element("p", undefined, "muted writing-review-meta"), () => metaParts.join(" · ")));
+
+    if (entry.review?.levelFit) {
+      const preview = element("p", entry.review.levelFit, "writing-review-fit");
+      card.append(preview);
+    }
+
+    const actions = element("div", undefined, "action-row");
+    actions.append(
+      button("Open review", () => realFinnishNavigation.go(realFinnishNavigation.writingReviewPath(entry.id)), "primary-button"),
+      trashButton("Delete", () => {
+        if (!window.confirm(copy("Delete this saved writing review?"))) return;
+        practiceStore.save(key, null);
+        renderLibrary($("#librarySearch")?.value);
+      })
+    );
+    card.append(actions);
+    return card;
+  }
+
+  function renderLibraryWritingReview(reviewId) {
+    const entry = practiceStore.get(`writing-review:${reviewId}`);
+    if (!entry) {
+      activeWritingReviewId = null;
+      showScreen("notFound");
+      return;
+    }
+    libraryView = "writing";
+    activeWritingReviewId = reviewId;
+    window.realFinnishYkiWriting?.renderSavedReview(library, entry, {
+      onBack: () => {
+        activeWritingReviewId = null;
+        libraryView = "writing";
+        realFinnishNavigation.go("/library");
+      },
+      onDelete: () => {
+        practiceStore.save(`writing-review:${entry.id}`, null);
+        activeWritingReviewId = null;
+        libraryView = "writing";
+        realFinnishNavigation.go("/library", { replace: true });
+      }
+    });
+    window.scrollTo(0, 0);
+  }
+
   function renderLibrary(query = "") {
+    activeWritingReviewId = null;
     const learned = libraryView === "learned";
+    const writing = libraryView === "writing";
     html(library, `
       <div class="practice-heading"><h1>My Library</h1><p id="libraryIntro"></p></div>
       <div class="library-controls">
@@ -1714,9 +1818,17 @@
     const search = $("#librarySearch");
     const list = $("#libraryWords");
     search.value = query;
-    setCopy($("#libraryIntro"), learned ? "Speech Vocabulary and Library words you’ve learned, in one place." : "Words and phrases saved in their original context.");
-    setCopy($("#librarySearchLabel"), learned ? "Find a learned word" : "Find a saved word");
-    for (const [view, key] of [["saved", "Saved words"], ["learned", "Learned words"]]) {
+    setCopy($("#libraryIntro"), writing
+      ? "Saved YKI Writing attempts with full AI Tutor feedback and test time."
+      : learned
+        ? "Speech Vocabulary and Library words you’ve learned, in one place."
+        : "Words and phrases saved in their original context.");
+    setCopy($("#librarySearchLabel"), writing
+      ? "Find a saved writing review"
+      : learned
+        ? "Find a learned word"
+        : "Find a saved word");
+    for (const [view, key] of [["saved", "Saved words"], ["learned", "Learned words"], ["writing", "Writing reviews"]]) {
       const control = button(key, () => {
         libraryView = view;
         renderLibrary();
@@ -1725,6 +1837,35 @@
       control.dataset.libraryView = view;
       control.setAttribute("aria-pressed", String(libraryView === view));
       $("#libraryViews").append(control);
+    }
+    if (resumeFromLibrary || libraryReturnPath) library.prepend(button("Back to reading", () => {
+      if (libraryReturnPath) return realFinnishNavigation.go(libraryReturnPath);
+      resumeFromLibrary = false;
+      go(reading?.mode || "read");
+    }));
+    if (writing) {
+      const reviews = writingReviewEntries();
+      const fillReviews = () => {
+        const term = wordKey(search.value.trim());
+        const matches = (entry) => !term || [
+          entry.title?.fi,
+          entry.title?.en,
+          entry.title?.my,
+          entry.level,
+          entry.text,
+          entry.review?.improvedVersion
+        ].filter(Boolean).some((value) => wordKey(value).includes(term));
+        const cards = reviews.filter(([, entry]) => matches(entry)).map(([key, entry]) => writingReviewCard(key, entry));
+        list.replaceChildren(...cards);
+        if (!cards.length) {
+          list.append(label("p", term
+            ? "No matching writing reviews."
+            : "No saved writing reviews yet. After submitting a YKI Writing task, tap Save review to keep it here.", "empty-state"));
+        }
+      };
+      search.addEventListener("input", fillReviews);
+      fillReviews();
+      return;
     }
     const saved = savedEntries();
     const known = learnedEntries();
@@ -1741,11 +1882,6 @@
       $("#libraryActions").prepend(practice);
       $("#libraryPracticeNote").hidden = !saved.length || Boolean(eligible.length);
     }
-    if (resumeFromLibrary || libraryReturnPath) library.prepend(button("Back to reading", () => {
-      if (libraryReturnPath) return realFinnishNavigation.go(libraryReturnPath);
-      resumeFromLibrary = false;
-      go(reading?.mode || "read");
-    }));
     const fill = () => {
       const term = wordKey(search.value.trim());
       const matches = (item) => {
@@ -2210,12 +2346,13 @@
     }
     if (screen !== "library") {
       libraryPractice = null;
+      activeWritingReviewId = null;
       library.replaceChildren();
     }
     if (!realFinnishNavigation.applying) {
       if (screen === "read" && !reading) renderReadList();
       if (screen === "speak" && !drill) renderSpeak();
-      if (screen === "library" && !libraryPractice) renderLibrary();
+      if (screen === "library" && !libraryPractice && !activeWritingReviewId) renderLibrary();
     }
     if (screen === "main") renderToday();
   });
@@ -2226,7 +2363,7 @@
     renderToday();
     renderBestScore();
     updateSavedWords();
-    if (getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
+    if (getActiveScreenName() === "library" && !libraryPractice && !activeWritingReviewId && !library.querySelector("form")) {
       renderLibrary($("#librarySearch")?.value);
     }
     if (getActiveScreenName() === "read" && !reading && $("#personalTexts")) {
@@ -2244,7 +2381,7 @@
       applyReadingSettings();
       renderBestScore();
       updateSavedWords();
-      if (getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
+      if (getActiveScreenName() === "library" && !libraryPractice && !activeWritingReviewId && !library.querySelector("form")) {
         renderLibrary($("#librarySearch")?.value);
       }
       return;
@@ -2253,6 +2390,7 @@
     state.activeCategory = null;
     state.allWords = [];
     libraryView = "saved";
+    activeWritingReviewId = null;
     renderToday();
     applyTheme();
     renderBestScore();
@@ -2495,7 +2633,7 @@
     }
     if (!window.confirm(copy("Clear all {count} saved words from your Library? Learned words will be kept.", { count: number(saved.length) }))) return;
     practiceStore.removeMany(saved.map(([key]) => key));
-    if (getActiveScreenName() === "library" && !libraryPractice) renderLibrary($("#librarySearch")?.value);
+    if (getActiveScreenName() === "library" && !libraryPractice && !activeWritingReviewId) renderLibrary($("#librarySearch")?.value);
     if (dataFeedback) {
       setCopy(dataFeedback, "Cleared {count} saved words.", { count: number(saved.length) });
       dataFeedback.className = "feedback is-correct";
@@ -2512,6 +2650,7 @@
     state.allWords = [];
     libraryView = "saved";
     libraryPractice = null;
+    activeWritingReviewId = null;
     closeReading();
     closeDrill();
     window.realFinnishYkiWriting?.cleanup?.();
@@ -2540,7 +2679,7 @@
         });
       }
     }
-    if (getActiveScreenName() === "library" && !libraryPractice && !library.querySelector("form")) {
+    if (getActiveScreenName() === "library" && !libraryPractice && !activeWritingReviewId && !library.querySelector("form")) {
       renderLibrary($("#librarySearch")?.value);
     }
   }
@@ -2632,6 +2771,12 @@
   }
   Object.assign(window.realFinnishPractice, {
     openReader: openPassage, html, bindCopy, copy, number, record, openAiDialog, saveExternalWord, isExternalWordSaved, readerRoute, restoreReader, registerPassageGlossary,
+    openWritingReviews() {
+      libraryView = "writing";
+      libraryPractice = null;
+      activeWritingReviewId = null;
+      return realFinnishNavigation.go("/library");
+    },
     stopReaderTimer: () => (reading ? { elapsedMs: stopReadingTimer(), limitMs: reading.limitMs || 0 } : null),
     closeReader() { const host = read; closeReading(); host.replaceChildren(); },
     captureRoute: () => ({
@@ -2691,9 +2836,14 @@
         }
       }
       if (route.mode === 'library') {
-        libraryView = saved?.libraryView || libraryView;
         libraryReturnPath = saved?.returnPath || readerRoute();
-        renderLibrary(saved?.librarySearch || '');
+        if (route.writingReviewId) {
+          renderLibraryWritingReview(route.writingReviewId);
+        } else {
+          activeWritingReviewId = null;
+          libraryView = saved?.libraryView || libraryView;
+          renderLibrary(saved?.librarySearch || '');
+        }
       }
       if (route.mode === 'speak') {
         if (route.drill) {

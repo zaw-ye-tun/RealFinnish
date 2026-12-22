@@ -64,6 +64,9 @@
   let draftText = "";
   let deadlineMs = 0;
   let pausedRemainingMs = 0;
+  let elapsedMs = 0;
+  let reviewedAt = 0;
+  let savedReviewId = null;
   let currentReview = null;
   let submitError = null;
 
@@ -104,6 +107,13 @@
     return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   }
 
+  function formatDurationClock(ms) {
+    const totalSec = Math.max(0, Math.round(Number(ms || 0) / 1000));
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
   function stopTimer() {
     if (timerId) {
       clearInterval(timerId);
@@ -119,6 +129,9 @@
     draftText = "";
     deadlineMs = 0;
     pausedRemainingMs = 0;
+    elapsedMs = 0;
+    reviewedAt = 0;
+    savedReviewId = null;
     currentReview = null;
     submitError = null;
   }
@@ -369,6 +382,9 @@
       currentReview = null;
       submitError = null;
       pausedRemainingMs = 0;
+      elapsedMs = 0;
+      reviewedAt = 0;
+      savedReviewId = null;
       deadlineMs = Date.now() + task.durationMinutes * 60_000;
       stage = "exam";
       renderTaskView();
@@ -379,6 +395,9 @@
       lastBtn.onclick = () => {
         draftText = saved.text || "";
         currentReview = saved.review;
+        elapsedMs = Number(saved.elapsedMs) || 0;
+        reviewedAt = Number(saved.reviewedAt) || 0;
+        savedReviewId = saved.savedReviewId && practiceStore.get(`writing-review:${saved.savedReviewId}`) ? saved.savedReviewId : null;
         submitError = null;
         stage = "review";
         renderTaskView();
@@ -434,7 +453,9 @@
     if (cleanText.length < 10) return;
 
     if (stage === "exam") {
-      pausedRemainingMs = Math.max(1000, deadlineMs - Date.now());
+      const totalMs = activeTask.durationMinutes * 60_000;
+      pausedRemainingMs = Math.max(0, deadlineMs - Date.now());
+      elapsedMs = Math.max(0, Math.min(totalMs, totalMs - pausedRemainingMs));
     }
     stopTimer();
     stage = "submitting";
@@ -458,6 +479,8 @@
       });
       if (!activeTask || stage !== "submitting") return;
       currentReview = review;
+      reviewedAt = Date.now();
+      savedReviewId = null;
       stage = "review";
       practiceStore.save(attemptKey(activeTask.id), {
         text: cleanText,
@@ -465,7 +488,9 @@
         passedLevel: Boolean(review.passedLevel),
         status: "reviewed",
         review,
-        reviewedAt: Date.now()
+        elapsedMs,
+        durationMinutes: activeTask.durationMinutes,
+        reviewedAt
       });
       record("yki", 1, {
         skill: "writing",
@@ -645,7 +670,7 @@
     }
   }
 
-  function renderInteractiveFinnishText(container, text, task) {
+  function renderInteractiveFinnishText(container, text, task, noticeHost = screen) {
     container.replaceChildren();
     const clean = String(text || "").trim();
     if (!clean) return;
@@ -667,14 +692,14 @@
             if (isExternalWordSaved?.(seg.segment, para.trim())) btn.classList.add("is-saved");
             btn.onclick = () => {
               const res = saveExternalWord?.(seg.segment, para.trim(), {
-                passageId: task.id,
+                passageId: task.id || task.taskId || "",
                 title: titleFi,
                 source: "YKI Writing",
-                level: task.level
+                level: task.level || ""
               });
               if (res?.saved) {
                 btn.classList.add("is-saved");
-                const fb = screen.querySelector("#ykiReviewSavedNotice");
+                const fb = noticeHost.querySelector("#ykiReviewSavedNotice");
                 if (fb) {
                   fb.hidden = false;
                   fb.textContent = copy(res.already ? "Already saved · {word}" : "Saved · {word}", { word: seg.segment });
@@ -693,32 +718,65 @@
     }
   }
 
-  function renderReview() {
-    const task = activeTask;
-    const rev = currentReview || {};
+  function renderReviewView(host, data, options = {}) {
+    const savedMode = Boolean(options.savedMode);
+    const rev = data.review || {};
     const scores = rev.scores || {};
     const corrections = Array.isArray(rev.corrections) ? rev.corrections : [];
     const suggestions = Array.isArray(rev.suggestions) ? rev.suggestions : [];
-    const backPath = `/yki/writing/${levelSlug(task.level)}`;
-    const wc = countWords(draftText);
+    const level = data.level || "Perustaso";
+    const titleFi = data.title?.fi || "";
+    const text = String(data.text || "");
+    const wc = Number(data.wordCount) || countWords(text);
+    const durationMinutes = Number(data.durationMinutes) || levelByName[level]?.durationMinutes || 0;
+    const usedMs = Number(data.elapsedMs) || 0;
+    const ts = Number(data.reviewedAt || data.savedAt) || 0;
     const lang = langCode();
+    const backPath = `/yki/writing/${levelSlug(level)}`;
+
+    const metaParts = [];
+    if (ts) {
+      metaParts.push(new Intl.DateTimeFormat(state.language || "en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(ts)));
+    }
+    if (usedMs > 0 && durationMinutes > 0) {
+      metaParts.push(copy("Time: {used} / {limit}", {
+        used: formatDurationClock(usedMs),
+        limit: formatDurationClock(durationMinutes * 60_000)
+      }));
+    }
+    metaParts.push(copy("{count} words", { count: number(wc) }));
+
     const metaBadges = [];
-    if (rev.source === "byok") metaBadges.push(copy("Personal API key"));
-    else if (rev.cached) metaBadges.push(copy("Cached review"));
-    else if (typeof rev.remaining === "number") {
-      metaBadges.push(copy("{count} AI writing reviews left today", { count: number(rev.remaining) }));
+    if (!savedMode) {
+      if (rev.source === "byok") metaBadges.push(copy("Personal API key"));
+      else if (rev.cached) metaBadges.push(copy("Cached review"));
+      else if (typeof rev.remaining === "number") {
+        metaBadges.push(copy("{count} AI writing reviews left today", { count: number(rev.remaining) }));
+      }
     }
 
-    html(screen, `<div class="yki-level-bar">
+    const bullets = Array.isArray(data.bulletsFi) ? data.bulletsFi.filter(Boolean) : [];
+    const hasPrompt = savedMode && Boolean(data.promptFi || bullets.length);
+
+    html(host, `<div class="yki-level-bar">
         <button class="quiet-button" type="button" id="ykiReviewBackTasks"></button>
         ${metaBadges.length ? `<span class="muted yki-review-quota">${esc(metaBadges.join(" · "))}</span>` : ""}
       </div>
       <div class="yki-review-shell">
         <div class="yki-review-banner ${rev.passedLevel ? "is-pass" : "is-work"}">
-          <span class="yki-review-badge">${esc(copy(rev.passedLevel ? "Meets level target" : "Keep building toward target"))} · ${esc(copy(task.level))}</span>
-          <h1 lang="fi">${esc(task.title?.fi || "")}</h1>
+          <span class="yki-review-badge">${esc(copy(rev.passedLevel ? "Meets level target" : "Keep building toward target"))} · ${esc(copy(level))}</span>
+          <h1 lang="fi">${esc(titleFi)}</h1>
+          <p class="yki-review-meta">${esc(metaParts.join(" · "))}</p>
           <p class="yki-level-fit" lang="${lang}">${esc(rev.levelFit || "")}</p>
         </div>
+
+        ${hasPrompt ? `<details class="yki-submitted-details">
+          <summary data-copy-key="Original task prompt"></summary>
+          <div class="yki-saved-prompt" lang="fi">
+            ${data.promptFi ? `<p class="yki-prompt-text">${esc(data.promptFi)}</p>` : ""}
+            ${bullets.length ? `<ul class="yki-prompt-bullets">${bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
+          </div>
+        </details>` : ""}
 
         <section class="yki-review-grid">
           <div class="yki-score-card"><h2 data-copy-key="Task completion"></h2><p lang="${lang}">${esc(scores.taskCompletion || "")}</p></div>
@@ -749,9 +807,12 @@
         </section>` : ""}
 
         ${rev.improvedVersion ? `<section class="yki-review-section">
-          <div class="section-bar">
+          <div class="section-bar yki-improved-head">
             <h2 data-copy-key="Improved natural Finnish version"></h2>
-            <span class="muted" data-copy-key="Tap any Finnish word to save it to Library."></span>
+            <div class="yki-improved-tools">
+              <span class="muted" data-copy-key="Tap any Finnish word to save it to Library."></span>
+              <button type="button" class="quiet-button yki-copy-btn" id="ykiCopyImproved"></button>
+            </div>
           </div>
           <div class="yki-improved-text" id="ykiImprovedText"></div>
           <p class="muted yki-saved-notice" id="ykiReviewSavedNotice" hidden role="status"></p>
@@ -759,44 +820,170 @@
 
         <details class="yki-submitted-details">
           <summary>${esc(copy("Your submitted text ({count} words)", { count: number(wc) }))}</summary>
-          <p class="yki-submitted-copy" lang="fi">${esc(draftText)}</p>
+          <p class="yki-submitted-copy" lang="fi">${esc(text)}</p>
         </details>
 
-        <div class="yki-review-actions">
-          <button class="primary-button" type="button" id="ykiPracticeAgain"></button>
-          <button class="quiet-button" type="button" id="ykiOpenLibraryFromWrite"></button>
-          <button class="quiet-button" type="button" id="ykiReviewBackBottom"></button>
-        </div>
+        <div class="yki-review-actions" id="ykiReviewActions"></div>
       </div>`);
 
-    screen.querySelectorAll("[data-copy-key]").forEach((el) => {
+    host.querySelectorAll("[data-copy-key]").forEach((el) => {
       bindCopy(el, () => copy(el.dataset.copyKey));
     });
-    const backTop = screen.querySelector("#ykiReviewBackTasks");
-    bindCopy(backTop, () => copy("Writing tasks"));
-    backTop.onclick = () => realFinnishNavigation.go(backPath);
 
-    const improvedHost = screen.querySelector("#ykiImprovedText");
+    const backTop = host.querySelector("#ykiReviewBackTasks");
+    bindCopy(backTop, () => copy(savedMode ? "Back to Writing reviews" : "Writing tasks"));
+    backTop.onclick = () => (savedMode && options.onBack ? options.onBack() : realFinnishNavigation.go(backPath));
+
+    const improvedHost = host.querySelector("#ykiImprovedText");
     if (improvedHost && rev.improvedVersion) {
-      renderInteractiveFinnishText(improvedHost, rev.improvedVersion, task);
+      renderInteractiveFinnishText(improvedHost, rev.improvedVersion, data, host);
     }
 
-    const againBtn = screen.querySelector("#ykiPracticeAgain");
-    bindCopy(againBtn, () => copy("Practise again"));
-    againBtn.onclick = () => {
-      draftText = "";
-      currentReview = null;
-      stage = "briefing";
-      renderTaskView();
-    };
+    const copyBtn = host.querySelector("#ykiCopyImproved");
+    if (copyBtn && rev.improvedVersion) {
+      bindCopy(copyBtn, () => copy("Copy"));
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(rev.improvedVersion);
+          setCopy(copyBtn, "Copied");
+          setTimeout(() => { if (copyBtn.isConnected) setCopy(copyBtn, "Copy"); }, 1800);
+        } catch {
+          // Clipboard permission may be denied in some browsers.
+        }
+      };
+    }
 
-    const libBtn = screen.querySelector("#ykiOpenLibraryFromWrite");
-    bindCopy(libBtn, () => copy("Open Library"));
-    libBtn.onclick = () => realFinnishNavigation.go("/library");
+    const actions = host.querySelector("#ykiReviewActions");
+    if (savedMode) {
+      if (data.taskId && data.level) {
+        const retryBtn = document.createElement("button");
+        retryBtn.type = "button";
+        retryBtn.className = "primary-button";
+        bindCopy(retryBtn, () => copy("Practise this task again"));
+        retryBtn.onclick = () => realFinnishNavigation.go(realFinnishNavigation.ykiWritingPath({
+          id: data.taskId,
+          level: data.level,
+          title: data.title
+        }));
+        actions.append(retryBtn);
+      }
+      const backBottom = document.createElement("button");
+      backBottom.type = "button";
+      backBottom.className = "quiet-button";
+      bindCopy(backBottom, () => copy("Back to Writing reviews"));
+      backBottom.onclick = () => options.onBack?.();
+      actions.append(backBottom);
+      if (options.onDelete) {
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "quiet-button danger-button";
+        bindCopy(delBtn, () => copy("Delete"));
+        delBtn.onclick = () => {
+          if (!window.confirm(copy("Delete this saved writing review?"))) return;
+          options.onDelete();
+        };
+        actions.append(delBtn);
+      }
+    } else {
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.id = "ykiSaveReview";
+      const isSaved = () => Boolean(savedReviewId && practiceStore.get(`writing-review:${savedReviewId}`));
+      const updateSaveBtn = () => {
+        const savedNow = isSaved();
+        saveBtn.className = savedNow ? "quiet-button" : "primary-button";
+        bindCopy(saveBtn, () => copy(savedNow ? "Saved · View in Library" : "Save review"));
+      };
+      updateSaveBtn();
+      saveBtn.onclick = () => {
+        if (isSaved()) {
+          if (window.realFinnishPractice?.openWritingReviews) window.realFinnishPractice.openWritingReviews();
+          else realFinnishNavigation.go(realFinnishNavigation.writingReviewPath(savedReviewId));
+          return;
+        }
+        const id = crypto.randomUUID();
+        const snapshot = {
+          id,
+          taskId: activeTask.id,
+          level: activeTask.level,
+          title: activeTask.title || {},
+          topic: activeTask.topic || {},
+          taskType: activeTask.taskType || {},
+          promptFi: activeTask.promptFi || "",
+          bulletsFi: Array.isArray(activeTask.bulletsFi) ? activeTask.bulletsFi : [],
+          durationMinutes: activeTask.durationMinutes,
+          minWords: activeTask.minWords,
+          maxWords: activeTask.maxWords,
+          elapsedMs,
+          wordCount: wc,
+          text,
+          review: currentReview,
+          reviewedAt: reviewedAt || Date.now(),
+          savedAt: Date.now()
+        };
+        practiceStore.save(`writing-review:${id}`, snapshot);
+        savedReviewId = id;
+        const prevAttempt = getSavedAttempt(activeTask.id);
+        if (prevAttempt) practiceStore.save(attemptKey(activeTask.id), { ...prevAttempt, savedReviewId: id });
+        window.realFinnishTrack?.("writing_review_saved", { level: activeTask.level || "" });
+        updateSaveBtn();
+      };
+      actions.append(saveBtn);
 
-    const backBottom = screen.querySelector("#ykiReviewBackBottom");
-    bindCopy(backBottom, () => copy("Back to writing tasks"));
-    backBottom.onclick = () => realFinnishNavigation.go(backPath);
+      const againBtn = document.createElement("button");
+      againBtn.type = "button";
+      againBtn.className = "quiet-button";
+      againBtn.id = "ykiPracticeAgain";
+      bindCopy(againBtn, () => copy("Practise again"));
+      againBtn.onclick = () => {
+        draftText = "";
+        currentReview = null;
+        elapsedMs = 0;
+        reviewedAt = 0;
+        savedReviewId = null;
+        stage = "briefing";
+        renderTaskView();
+      };
+      actions.append(againBtn);
+
+      const libBtn = document.createElement("button");
+      libBtn.type = "button";
+      libBtn.className = "quiet-button";
+      libBtn.id = "ykiOpenLibraryFromWrite";
+      bindCopy(libBtn, () => copy("Open Library"));
+      libBtn.onclick = () => realFinnishNavigation.go("/library");
+      actions.append(libBtn);
+
+      const backBottom = document.createElement("button");
+      backBottom.type = "button";
+      backBottom.className = "quiet-button";
+      backBottom.id = "ykiReviewBackBottom";
+      bindCopy(backBottom, () => copy("Back to writing tasks"));
+      backBottom.onclick = () => realFinnishNavigation.go(backPath);
+      actions.append(backBottom);
+    }
+  }
+
+  function renderReview() {
+    renderReviewView(screen, {
+      taskId: activeTask.id,
+      level: activeTask.level,
+      title: activeTask.title,
+      topic: activeTask.topic,
+      taskType: activeTask.taskType,
+      promptFi: activeTask.promptFi,
+      bulletsFi: activeTask.bulletsFi,
+      durationMinutes: activeTask.durationMinutes,
+      elapsedMs,
+      wordCount: countWords(draftText),
+      text: draftText,
+      review: currentReview,
+      reviewedAt
+    }, { savedMode: false });
+  }
+
+  function renderSavedReview(host, savedEntry, { onBack, onDelete } = {}) {
+    renderReviewView(host, savedEntry, { savedMode: true, onBack, onDelete });
   }
 
   function renderTaskView() {
@@ -824,6 +1011,7 @@
 
   window.realFinnishYkiWriting = {
     cleanup,
+    renderSavedReview,
     activePath() {
       if (!activeTask) return null;
       return realFinnishNavigation.ykiWritingPath(activeTask);
@@ -839,6 +1027,9 @@
         draftText,
         deadlineMs,
         pausedRemainingMs,
+        elapsedMs,
+        reviewedAt,
+        savedReviewId,
         currentReview
       };
     },
@@ -889,6 +1080,9 @@
         draftText = saved.draftText || "";
         deadlineMs = saved.deadlineMs || 0;
         pausedRemainingMs = saved.pausedRemainingMs || 0;
+        elapsedMs = Number(saved.elapsedMs) || 0;
+        reviewedAt = Number(saved.reviewedAt) || 0;
+        savedReviewId = saved.savedReviewId || null;
         currentReview = saved.currentReview || null;
         submitError = null;
       } else if (!activeTask || activeTask.id !== task.id) {
@@ -898,6 +1092,9 @@
         draftText = "";
         deadlineMs = 0;
         pausedRemainingMs = 0;
+        elapsedMs = 0;
+        reviewedAt = 0;
+        savedReviewId = null;
         currentReview = null;
         submitError = null;
       }

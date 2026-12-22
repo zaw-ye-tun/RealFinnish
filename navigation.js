@@ -8,6 +8,7 @@ const realFinnishNavigation = (() => {
   const ykiPath = passage => `/yki/reading/${passage.level === 'Ylin taso' ? 'ylin-taso' : passage.level.toLowerCase()}/${slug(passage.title)}-${passage.id.split('-').at(-1)}`;
   const ykiWritingPath = task => `/yki/writing/${task.level === 'Ylin taso' ? 'ylin-taso' : task.level.toLowerCase()}/${slug(task.title?.fi || task.id)}-${task.id.split('-').at(-1)}`;
   const readPath = passage => '/learning/reading/' + encodeURIComponent(passage.id);
+  const writingReviewPath = id => '/library/writing/' + encodeURIComponent(id);
   const vocabularyPath = (category, stage = 'setup') => '/learning/vocabulary/' + encodeURIComponent(category) + (stage === 'setup' ? '' : '/' + stage);
 
   function parse(value) {
@@ -39,6 +40,10 @@ const realFinnishNavigation = (() => {
       const id = decodeURIComponent(path.slice(paths.read.length+1));
       if (['a1', 'a2', 'b1', 'b2', 'c1'].includes(id.toLowerCase())) return {mode:'read', path, level: id.toUpperCase()};
       if (id) return {mode:'read',path,passageId:id};
+    }
+    if (path.startsWith(paths.library + '/writing/')) {
+      const writingReviewId = decodeURIComponent(path.slice((paths.library + '/writing/').length));
+      if (writingReviewId) return {mode:'library', path, writingReviewId};
     }
     if (path === '/learning/speaking/practice') return {mode:'speak',path,drill:true};
     const match = path.match(/^\/learning\/vocabulary\/([^/]+)(?:\/(study|practice|result))?$/);
@@ -183,10 +188,12 @@ const realFinnishNavigation = (() => {
         const route = parse(current.path);
         if (route.mode === 'read' && route.passageId && practiceStore.get('passage:' + route.passageId)) {
           void render(current, true);
+        } else if (route.mode === 'library' && route.writingReviewId && practiceStore.get('writing-review:' + route.writingReviewId)) {
+          void render(current, true);
         }
       }
     });
     void render(entry);
   }
-  return {get ready(){return ready;},get applying(){return applying;},go,back,start,clearSnapshots,screenPath,readPath,ykiPath,ykiWritingPath,vocabularyPath};
+  return {get ready(){return ready;},get applying(){return applying;},go,back,start,clearSnapshots,screenPath,readPath,ykiPath,ykiWritingPath,writingReviewPath,vocabularyPath};
 })();
